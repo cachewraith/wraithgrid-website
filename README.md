@@ -22,12 +22,17 @@ bun run lint && bun run typecheck && bun run test
 - `src/content.ts`: all page copy (features, FAQ, shortcuts, install). Facts come from the app's
   README and `docs/WHATS-NEW.md`.
 - `src/docs/pages.ts`: the `/docs` pages, as data.
+- `src/lib/pages.ts`: the standalone pages, `/git` (builds `wraithgrid://clone` links; rules in
+  `src/lib/git-link.ts`) and `/changelog` (every release's notes, rendered by
+  `src/lib/markdown.ts` as React elements). Their titles are `PAGES` in `src/content.ts`.
 - `scripts/prerender.mjs`: static HTML per page plus `robots.txt`, `sitemap.xml`, `llms.txt`.
 - `scripts/screenshots.cjs`: retakes `public/screenshots/` from an app build next to this repo,
   then `bun run assets` writes the WebP versions.
 
-The version and download links come from the GitHub Releases API (in the browser, and at build
-time for SEO), so redeploy after each app release.
+The version, download links and `/changelog` notes come from the GitHub Releases API (in the
+browser, and at build time for SEO), so redeploy after each app release. The build call is
+unauthenticated unless `GITHUB_TOKEN` is set; when GitHub doesn't answer, the build still
+succeeds and the changelog fills in from the browser's own call.
 
 ## Deploy
 

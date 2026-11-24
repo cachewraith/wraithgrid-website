@@ -1,4 +1,5 @@
 /** Page copy and data. Product facts come from the app's README and WHATS-NEW; don't invent others. */
+import type { PageId } from './lib/pages'
 import type { Platform, Release } from './lib/release'
 
 export const SHOT_WIDTH = 1920
@@ -216,7 +217,7 @@ export const FEATURES: readonly Feature[] = [
   },
   {
     title: 'Projects and layouts',
-    body: 'New project picks a folder, an account and a machine in one step. Each project has a screen with its open chats and History, so a closed chat carries on where it stopped. One pane, two, 2×2 or three columns; drag to resize or swap. The layout adapts down to a 640 px window.',
+    body: 'New project picks a folder, an account and a machine in one step, or clones a Git repository from its URL (v2.5.0 and later). Each project has a screen with its open chats and History, so a closed chat carries on where it stopped. One pane, two, 2×2 or three columns; drag to resize or swap. The layout adapts down to a 640 px window.',
     group: 'parallel',
   },
   {
@@ -307,7 +308,7 @@ export const STEPS: readonly Step[] = [
   },
   {
     title: 'Open a project',
-    body: 'Pick a folder, the account its chats use and the machine it runs on: this computer, or one from your ~/.ssh/config.',
+    body: 'Pick a folder (or a Git repository to clone), the account its chats use and the machine it runs on: this computer, or one from your ~/.ssh/config.',
   },
   {
     title: 'Run them side by side',
@@ -398,6 +399,14 @@ export const FAQS: readonly Faq[] = [
   {
     q: 'Does it work with claude mods?',
     a: 'Yes, since v1.7. Mods run inside each claude pane, and the Mods screen lists what every account has installed, lets you search, install, update and uninstall for every account, manages marketplaces, and loads a mod folder you are building into every pane. Wraithgrid asks the account’s own claude for all of it. Pictures a mod draws show as their text description.',
+  },
+  {
+    q: 'Can I work on my projects from a browser?',
+    a: 'Yes, from v2.5.0, free: sign in at app.wraithgrid.cachewraith.com with your Wraithgrid account, then pair that browser once from the desktop app (Settings → General → Web access → Pair a browser, then Open in browser). You see your projects with their folders and chats, live, and can send messages, start a chat in a project or stop one. The chats still run on your computer, in the project folder, with your own CLI accounts, so Wraithgrid has to be open there. Messages are end to end encrypted: our server passes them on but can’t read them. Tool approvals stay on the computer.',
+  },
+  {
+    q: 'Can I open a Git repository I haven’t cloned yet?',
+    a: 'Yes, from v2.5.0: New project → Start from: A Git repository takes an https://, ssh:// or git@host:path URL (or GitHub’s owner/repo) and an optional branch, clones it into a folder you pick and makes it a project. A link from the Ask about a Git repo page on this site opens the same dialog filled in; nothing is cloned until you press Clone and create, and a question you add waits in the first chat’s message box until you press Enter.',
   },
   {
     q: 'Can I chat with an agent instead of using its terminal?',
@@ -513,3 +522,35 @@ export const VERIFY_COMMAND = 'sha256sum -c SHA256SUMS.txt --ignore-missing'
 /** scripts/install.sh in the app repo (since v1.9): picks the package, checks SHA256SUMS. */
 export const INSTALL_SCRIPT =
   'curl -fsSL https://raw.githubusercontent.com/cachewraith/wraithgrid/main/scripts/install.sh | sh'
+
+export interface PageMeta {
+  id: PageId
+  /** Short name in the nav. */
+  nav: string
+  title: string
+  description: string
+}
+
+/** The standalone pages (lib/pages.ts): their nav label, <title> and meta description. */
+export const PAGES: readonly PageMeta[] = [
+  {
+    id: 'git',
+    nav: 'Ask a repo',
+    title: 'Ask about a Git repo in Wraithgrid',
+    description:
+      'Paste a Git repository URL and a question to get a link that opens Wraithgrid with the repository ready to clone and your question waiting in the first chat.',
+  },
+  {
+    id: 'changelog',
+    nav: 'Changelog',
+    title: 'Wraithgrid changelog',
+    description:
+      'Every published Wraithgrid version for Windows, macOS and Linux, newest first, with the date and the release notes: what is new and what was fixed.',
+  },
+]
+
+export function pageMeta(id: PageId): PageMeta {
+  const page = PAGES.find((p) => p.id === id)
+  if (!page) throw new Error(`No page "${id}" in PAGES`)
+  return page
+}

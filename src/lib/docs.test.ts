@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { DOCS } from '../docs/pages'
 import { APP_THEMES } from './app-themes'
 import { docFromPath, docsPath, internalLinks, parseInline } from './docs'
+import { PAGE_IDS } from './pages'
 import { SECTION_IDS } from './sections'
 
 describe('docs routes', () => {
@@ -65,6 +66,7 @@ describe('docs pages', () => {
     const ok = new Set([
       ...DOCS.map((d) => docsPath(d.slug, '/')),
       ...SECTION_IDS.map((s) => `/${s}`),
+      ...PAGE_IDS.map((p) => `/${p}`),
       '/',
     ])
     for (const href of internalLinks(DOCS)) expect(ok, href).toContain(href)

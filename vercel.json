@@ -8,6 +8,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/:page(git|changelog)",
+      "destination": "/:page/index.html"
+    },
+    {
       "source": "/docs",
       "destination": "/docs/index.html"
     },

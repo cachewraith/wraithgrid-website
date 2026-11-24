@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
+import { pageMeta } from '../content'
 import type { ThemeMode } from '../lib/theme'
-import { SOURCE_URL } from '../lib/release'
+import { SOURCE_URL, WEB_APP_URL } from '../lib/release'
 import { docsPath } from '../lib/docs'
+import { pagePath, type PageId } from '../lib/pages'
 import { sectionPath } from '../lib/sections'
 import { ExternalLink } from './ExternalLink'
 import { GitHubIcon, MenuIcon } from './icons'
@@ -9,28 +11,33 @@ import { ThemeToggle } from './ThemeToggle'
 
 const BASE = import.meta.env.BASE_URL
 
-const LINKS = [
-  [sectionPath('features', BASE), 'Features'],
-  [docsPath('', BASE), 'Docs'],
-  [sectionPath('install', BASE), 'Install'],
-  [sectionPath('faq', BASE), 'FAQ'],
-] as const
+type Current = 'docs' | PageId
+
+/** [href, label, the page that marks it current]. */
+const LINKS: readonly (readonly [string, string, Current | null])[] = [
+  [sectionPath('features', BASE), 'Features', null],
+  [docsPath('', BASE), 'Docs', 'docs'],
+  [pagePath('git', BASE), pageMeta('git').nav, 'git'],
+  [pagePath('changelog', BASE), pageMeta('changelog').nav, 'changelog'],
+  [sectionPath('install', BASE), 'Install', null],
+  [sectionPath('faq', BASE), 'FAQ', null],
+]
 
 interface Props {
-  /** The docs pages mark their nav link as current. */
-  current?: 'docs'
+  /** The docs and the standalone pages mark their nav link as current. */
+  current?: Current
   themeMode: ThemeMode
   onThemeChange: (mode: ThemeMode) => void
 }
 
-function Links({ current, onPick }: { current: 'docs' | undefined; onPick?: () => void }) {
+function Links({ current, onPick }: { current: Current | undefined; onPick?: () => void }) {
   return (
     <ul>
-      {LINKS.map(([href, label]) => (
+      {LINKS.map(([href, label, page]) => (
         <li key={href}>
           <a
             href={href}
-            aria-current={current === 'docs' && label === 'Docs' ? 'page' : undefined}
+            aria-current={current !== undefined && current === page ? 'page' : undefined}
             onClick={onPick}
           >
             {label}
@@ -47,7 +54,8 @@ export function Nav({ current, themeMode, onThemeChange }: Props) {
   // The phone menu closes on Escape, and when the window grows past the phone layout.
   useEffect(() => {
     if (!open) return
-    const wide = window.matchMedia('(min-width: 720px)')
+    // Matches the breakpoint in sections.css where the links move into the bar.
+    const wide = window.matchMedia('(min-width: 880px)')
     const close = () => {
       setOpen(false)
     }
@@ -78,6 +86,10 @@ export function Nav({ current, themeMode, onThemeChange }: Props) {
             <span className="visually-hidden">Source code on GitHub</span>
           </ExternalLink>
           <ThemeToggle mode={themeMode} onChange={onThemeChange} />
+          {/* The web app: chat with the projects on your computer from any browser. */}
+          <a className="btn btn-primary nav-signin" href={`${WEB_APP_URL}/login`}>
+            Sign in
+          </a>
           <button
             type="button"
             className="icon-button nav-menu-button"
@@ -99,6 +111,9 @@ export function Nav({ current, themeMode, onThemeChange }: Props) {
             setOpen(false)
           }}
         />
+        <a className="btn btn-primary nav-menu-signin" href={`${WEB_APP_URL}/login`}>
+          Sign in to the web app
+        </a>
       </nav>
     </header>
   )

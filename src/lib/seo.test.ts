@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { FAQS } from '../content'
+import { FAQS, PAGES } from '../content'
 import { DOCS } from '../docs/pages'
-import { buildJsonLd, buildLlmsTxt, buildRobotsTxt, buildSitemap, jsonLdScript } from './seo'
+import {
+  buildJsonLd,
+  buildLlmsTxt,
+  buildPageJsonLd,
+  buildRobotsTxt,
+  buildSitemap,
+  jsonLdScript,
+  pageUrl,
+} from './seo'
 
 const SITE = 'https://wraithgrid.example.org/'
 
@@ -60,6 +68,22 @@ describe('buildLlmsTxt', () => {
   })
 })
 
+describe('standalone pages', () => {
+  it('have clean URLs, a WebPage node and breadcrumbs back to the site', () => {
+    expect(pageUrl(SITE, { id: 'changelog' })).toBe(`${SITE}changelog`)
+    const page = PAGES[0]
+    if (!page) throw new Error('no pages')
+    const nodes = (buildPageJsonLd(SITE, page) as { '@graph': Node[] })['@graph']
+    expect(byType(nodes, 'WebPage')?.url).toBe(pageUrl(SITE, page))
+    expect(byType(nodes, 'BreadcrumbList')).toBeDefined()
+  })
+
+  it('are linked from llms.txt', () => {
+    const txt = buildLlmsTxt(SITE, null)
+    for (const p of PAGES) expect(txt).toContain(`(${pageUrl(SITE, p)})`)
+  })
+})
+
 describe('buildRobotsTxt', () => {
   it('allows everyone, names AI crawlers and links the sitemap', () => {
     const txt = buildRobotsTxt(SITE)
@@ -72,9 +96,11 @@ describe('buildRobotsTxt', () => {
 })
 
 describe('buildSitemap', () => {
-  it('lists the page once with its date and screenshots, then every docs page', () => {
+  it('lists the page once with its date and screenshots, then every docs and standalone page', () => {
     const xml = buildSitemap(SITE, '2026-10-08')
-    expect(xml.match(/<loc>/g)).toHaveLength(1 + DOCS.length)
+    expect(xml.match(/<loc>/g)).toHaveLength(1 + DOCS.length + PAGES.length)
+    expect(xml).toContain(`<loc>${SITE}git</loc>`)
+    expect(xml).toContain(`<loc>${SITE}changelog</loc>`)
     expect(xml).toContain(`<loc>${SITE}docs</loc>`)
     expect(xml).toContain(`<loc>${SITE}docs/themes</loc>`)
     expect(xml).toContain(`<loc>${SITE}</loc>`)

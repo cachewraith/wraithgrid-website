@@ -96,6 +96,18 @@
   margin-left: auto;
 }
 
+/* Sign in to the web app (app.wraithgrid.cachewraith.com). */
+.nav-signin {
+  margin-left: 6px;
+  padding: 6px 14px;
+  font-size: 14px;
+}
+.nav-menu-signin {
+  display: flex;
+  justify-content: center;
+  margin: 12px 0 4px;
+}
+
 /* Phones: the section links live in a menu under the bar. */
 .nav-menu {
   border-top: 1px solid var(--line);
@@ -128,7 +140,8 @@
   }
 }
 
-@media (min-width: 720px) {
+/* Six links fit beside the brand and the buttons from 880px. */
+@media (min-width: 880px) {
   .nav-links {
     display: block;
   }

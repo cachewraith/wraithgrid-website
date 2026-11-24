@@ -2,6 +2,7 @@
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { App } from './App'
+import type { ReleaseNote } from './lib/release'
 
 export {
   buildLlmsTxt,
@@ -10,15 +11,19 @@ export {
   docJsonLdScript,
   docUrl,
   jsonLdScript,
+  pageJsonLdScript,
+  pageUrl,
 } from './lib/seo'
 
+export { PAGES } from './content'
 export { DOCS } from './docs/pages'
 export { docsPath } from './lib/docs'
+export { API_URL, parseReleaseNotes, releaseDataScript } from './lib/release'
 
-export function render(path: string): string {
+export function render(path: string, releases: readonly ReleaseNote[] | null = null): string {
   return renderToString(
     <StrictMode>
-      <App path={path} />
+      <App path={path} releases={releases} />
     </StrictMode>,
   )
 }

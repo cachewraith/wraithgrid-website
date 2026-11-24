@@ -9,11 +9,14 @@ import {
   GALLERY,
   HERO_ALT,
   INSTALL_TABS,
+  PAGES,
   SHORTCUTS,
+  type PageMeta,
   type ShotName,
 } from '../content'
 import { DOCS } from '../docs/pages'
 import { docsPath, type DocPage } from './docs'
+import { pagePath } from './pages'
 import { REPO_URL, RELEASES_URL, SOURCE_URL } from './release'
 
 export const SITE_NAME = 'Wraithgrid'
@@ -159,6 +162,42 @@ export function docJsonLdScript(site: string, page: DocPage): string {
   return ldScript(buildDocJsonLd(site, page))
 }
 
+/** A standalone page's absolute URL, e.g. https://…/changelog. */
+export function pageUrl(site: string, page: Pick<PageMeta, 'id'>): string {
+  return `${site.replace(/\/$/, '')}${pagePath(page.id, '/')}`
+}
+
+/** A standalone page: a WebPage about the app, and where it sits (breadcrumbs). */
+export function buildPageJsonLd(site: string, page: PageMeta): object {
+  const url = pageUrl(site, page)
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#page`,
+        name: page.title,
+        description: page.description,
+        url,
+        inLanguage: 'en',
+        about: { '@id': `${site}#app` },
+        isPartOf: { '@id': `${site}#website` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: SITE_NAME, item: site },
+          { '@type': 'ListItem', position: 2, name: page.nav, item: url },
+        ],
+      },
+    ],
+  }
+}
+
+export function pageJsonLdScript(site: string, page: PageMeta): string {
+  return ldScript(buildPageJsonLd(site, page))
+}
+
 /** https://llmstxt.org: a plain-Markdown brief for AI assistants and answer engines. */
 export function buildLlmsTxt(site: string, version: string | null): string {
   const lines = [
@@ -214,6 +253,7 @@ export function buildLlmsTxt(site: string, version: string | null): string {
     '## Links',
     '',
     `- [Website](${site})`,
+    ...PAGES.map((p) => `- [${p.title}](${pageUrl(site, p)}): ${p.description}`),
     `- [Downloads and README](${REPO_URL})`,
     `- [Source code (MIT)](${SOURCE_URL})`,
     `- [Releases and changelog](${REPO_URL}/releases)`,
@@ -245,7 +285,8 @@ function xml(text: string): string {
     .replace(/"/g, '&quot;')
 }
 
-/** The page (its section paths are the same page, canonical to it) with its screenshots, then the docs. */
+/** The page (its section paths are the same page, canonical to it) with its screenshots, then
+ * the docs and the standalone pages. */
 // Google dropped image:caption/title in 2022; only image:loc is read.
 export function buildSitemap(site: string, lastmod: string): string {
   const shots: ShotName[] = ['grid-dark', ...GALLERY.map((s) => s.name)]
@@ -259,12 +300,14 @@ export function buildSitemap(site: string, lastmod: string): string {
       (name) => `    <image:image><image:loc>${xml(shot(site, name))}</image:loc></image:image>`,
     ),
     '  </url>',
-    ...DOCS.flatMap((d) => [
-      '  <url>',
-      `    <loc>${xml(docUrl(site, d))}</loc>`,
-      `    <lastmod>${lastmod}</lastmod>`,
-      '  </url>',
-    ]),
+    ...[...DOCS.map((d) => docUrl(site, d)), ...PAGES.map((p) => pageUrl(site, p))].flatMap(
+      (url) => [
+        '  <url>',
+        `    <loc>${xml(url)}</loc>`,
+        `    <lastmod>${lastmod}</lastmod>`,
+        '  </url>',
+      ],
+    ),
     '</urlset>',
     '',
   ].join('\n')
