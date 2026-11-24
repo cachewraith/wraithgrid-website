@@ -1,5 +1,6 @@
 import { RELEASES_URL, SOURCE_URL } from '../lib/release'
 import { docsPath } from '../lib/docs'
+import { pagePath } from '../lib/pages'
 import { sectionPath } from '../lib/sections'
 import { ExternalLink } from './ExternalLink'
 
@@ -30,6 +31,12 @@ export function Footer() {
                 <a href={sectionPath('install', BASE)}>Install</a>
               </li>
               <li>
+                <a href={pagePath('changelog', BASE)}>Changelog</a>
+              </li>
+              <li>
+                <a href={pagePath('git', BASE)}>Ask about a repo</a>
+              </li>
+              <li>
                 <a href={sectionPath('shortcuts', BASE)}>Shortcuts</a>
               </li>
               <li>
@@ -45,6 +52,9 @@ export function Footer() {
               </li>
               <li>
                 <a href={docsPath('chat', BASE)}>Chat</a>
+              </li>
+              <li>
+                <a href={docsPath('git', BASE)}>Git repositories</a>
               </li>
               <li>
                 <a href={docsPath('accounts', BASE)}>Accounts</a>

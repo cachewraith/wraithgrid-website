@@ -2,14 +2,23 @@ import { describe, expect, it, vi } from 'vitest'
 import {
   API_URL,
   CACHE_KEY,
+  MAX_NOTES_LENGTH,
   RELEASES_URL,
+  cleanNotesBody,
   downloadHref,
   fetchReleaseInfo,
   formatDownloads,
+  formatReleaseDate,
   isAllowedDownloadUrl,
   matchPlatform,
   parseRelease,
   parseReleaseList,
+  parseReleaseNote,
+  parseReleaseNotes,
+  readReleaseData,
+  releaseAnchor,
+  releaseDataScript,
+  releaseTagUrl,
 } from './release'
 
 const DL = 'https://github.com/cachewraith/wraithgrid/releases/download/v1.1.0/'
@@ -404,5 +413,93 @@ describe('fetchReleaseInfo', () => {
     }
     const fetchImpl = vi.fn(() => Promise.resolve(jsonResponse(list())))
     expect((await fetchReleaseInfo({ fetchImpl, storage }))?.latest?.version).toBe('1.1.0')
+  })
+})
+
+describe('release notes', () => {
+  const body =
+    '## A branch per pane\r\n\r\n| New | What changed |\n|---|---|\n| Git button | Click it |'
+  const footer =
+    '\n<!-- wraithgrid:footer -->\n\n<details><summary>PRs</summary>\n\n* #1\n</details>'
+
+  it('keeps every published release, newest first, with its notes', () => {
+    const info = parseReleaseList([
+      entry('v1.27.0-beta.1', { 'wraithgrid-1.27.0-beta.1-amd64.deb': 1 }, { prerelease: true }),
+      entry('v1.26.0', { 'wraithgrid-1.26.0-amd64.deb': 2 }, { body: body + footer }),
+      entry('v9.0.0', { 'wraithgrid-9.0.0-amd64.deb': 3 }, { draft: true, body: 'secret' }),
+      entry('v1.25.0', { 'wraithgrid-1.25.0-amd64.deb': 4 }, { body: null }),
+    ])
+    expect(info?.notes.map((n) => [n.version, n.prerelease])).toEqual([
+      ['1.27.0-beta.1', true],
+      ['1.26.0', false],
+      ['1.25.0', false],
+    ])
+    expect(info?.notes[1]?.body).toBe(
+      '## A branch per pane\n\n| New | What changed |\n|---|---|\n| Git button | Click it |',
+    )
+    expect(info?.notes[2]?.body).toBe('')
+    expect(info?.notes[1]?.publishedAt).toBe('2026-09-30T04:00:38Z')
+  })
+
+  it('cuts the generated footer and caps the length', () => {
+    expect(cleanNotesBody(`notes${footer}`)).toBe('notes')
+    expect(cleanNotesBody('x'.repeat(MAX_NOTES_LENGTH + 50))).toHaveLength(MAX_NOTES_LENGTH)
+  })
+
+  it.each([
+    null,
+    'v1.0.0',
+    { tag_name: '<script>' },
+    { tag_name: 'v1.0.0', draft: true },
+    { tag_name: 1 },
+  ])('rejects malformed entry %#', (data) => {
+    expect(parseReleaseNote(data)).toBeNull()
+  })
+
+  it('drops a published date that is not an ISO time', () => {
+    const note = parseReleaseNote({ tag_name: 'v1.0.0', published_at: 'yesterday<b>' })
+    expect(note?.publishedAt).toBeNull()
+  })
+
+  it('anchors, links and dates each version the same way everywhere', () => {
+    expect(releaseAnchor('2.4.0')).toBe('v2-4-0')
+    expect(releaseAnchor('2.5.0-beta.1')).toBe('v2-5-0-beta-1')
+    expect(releaseTagUrl('v2.4.0')).toBe(
+      'https://github.com/cachewraith/wraithgrid/releases/tag/v2.4.0',
+    )
+    expect(formatReleaseDate('2026-11-21T03:13:22Z')).toBe('November 21, 2026')
+    expect(formatReleaseDate('2026-11-21T23:59:59Z')).toBe('November 21, 2026')
+  })
+
+  it('round-trips through the data the build embeds, with < escaped', () => {
+    const notes = parseReleaseNotes([
+      { tag_name: 'v1.0.0', published_at: null, body: '</script><script>alert(1)</script>' },
+    ])
+    if (!notes) throw new Error('no notes')
+    const script = releaseDataScript(notes)
+    const json = script.slice(script.indexOf('>') + 1, script.lastIndexOf('</script>'))
+    expect(json).not.toContain('<')
+    expect(readReleaseData(json)).toEqual(notes)
+    expect(readReleaseData('{broken')).toBeNull()
+    expect(readReleaseData(null)).toBeNull()
+    expect(parseReleaseNotes({})).toBeNull()
+  })
+
+  it('caches the notes with the rest, and refetches when they were tampered with', async () => {
+    const storage = new MemoryStorage()
+    const fetchImpl = vi.fn(() =>
+      Promise.resolve(
+        jsonResponse([entry('v1.3.0', { 'wraithgrid-1.3.0-amd64.deb': 1 }, { body })]),
+      ),
+    )
+    expect((await fetchReleaseInfo({ fetchImpl, storage }))?.notes[0]?.version).toBe('1.3.0')
+    const again = await fetchReleaseInfo({ fetchImpl, storage })
+    expect(again?.notes[0]?.body).toContain('Git button')
+    expect(fetchImpl).toHaveBeenCalledOnce()
+
+    const cached = JSON.parse(storage.getItem(CACHE_KEY) ?? '') as { data: object }
+    storage.setItem(CACHE_KEY, JSON.stringify({ ok: true, data: { ...cached.data, notes: 'x' } }))
+    expect((await fetchReleaseInfo({ fetchImpl, storage }))?.notes).toHaveLength(1)
+    expect(fetchImpl).toHaveBeenCalledTimes(2)
   })
 })

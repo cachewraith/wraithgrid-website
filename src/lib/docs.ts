@@ -7,7 +7,8 @@ export type Block =
   | { p: string }
   | { list: readonly string[] }
   | { steps: readonly string[] }
-  | { code: string; label?: string }
+  /** prompt: the `$` before a one-line shell command; off for links and other one-liners. */
+  | { code: string; label?: string; prompt?: boolean }
   | { table: { head: readonly string[]; rows: readonly (readonly string[])[] } }
   | { note: string }
   /** The built-in theme cards, drawn in their own colors. */

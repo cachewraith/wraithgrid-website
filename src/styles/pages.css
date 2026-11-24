@@ -1,0 +1,455 @@
+/* The standalone pages: /git (components/GitPage.tsx) and /changelog
+   (components/ChangelogPage.tsx), plus the release notes' Markdown (components/Markdown.tsx). */
+.page {
+  padding-block: 40px 80px;
+}
+
+.page-head {
+  max-width: 70ch;
+}
+
+.page-head h1 {
+  margin-top: 12px;
+  font-size: clamp(32px, 4.4vw, 44px);
+  letter-spacing: -0.03em;
+}
+
+.page-lede {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.page-head .more-link {
+  margin-top: 16px;
+}
+
+/* ---------- Ask about a Git repo ---------- */
+.git-layout {
+  display: grid;
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.git-layout > * {
+  min-width: 0;
+}
+
+.git-form,
+.git-result {
+  padding: 24px;
+}
+
+.git-form {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+
+.git-form .btn {
+  justify-self: start;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.field-req,
+.field-opt {
+  margin-left: 6px;
+  color: var(--faint);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  transition:
+    border-color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease);
+}
+
+/* 16px, so phones don't zoom into the field on focus. */
+.field input {
+  font-family: var(--font-mono);
+  font-size: 16px;
+}
+
+.field textarea {
+  min-height: 112px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--faint);
+  opacity: 1;
+}
+
+.field input:hover,
+.field textarea:hover {
+  border-color: var(--faint);
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.field-hint {
+  color: var(--faint);
+  font-size: 13.5px;
+}
+
+.field-error {
+  color: var(--danger);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.git-result h2 {
+  font-size: 20px;
+}
+
+.git-result h3 {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+}
+
+.git-result h3 + .field-hint {
+  margin-top: 6px;
+}
+
+.git-open {
+  margin-top: 16px;
+}
+
+.git-result .code {
+  margin-block: 14px 8px;
+}
+
+/* A link can be long: it wraps instead of scrolling, so all of it is readable. */
+.git-result .code pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.git-empty {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--faint);
+  font-size: 14.5px;
+}
+
+.git-notes {
+  display: grid;
+  gap: 6px;
+  margin-top: 18px;
+  padding-left: 1.2em;
+  color: var(--muted);
+  font-size: 14.5px;
+  list-style: disc;
+}
+
+.git-notes li::marker {
+  color: var(--faint);
+}
+
+.git-notes strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.git-download {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+@media (min-width: 960px) {
+  .git-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .git-form,
+  .git-result {
+    padding: 28px;
+  }
+}
+
+/* ---------- Changelog ---------- */
+.changelog-status {
+  max-width: 70ch;
+  margin-top: 24px;
+  color: var(--muted);
+}
+
+.changelog-status:empty {
+  display: none;
+}
+
+.changelog-layout {
+  display: grid;
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.changelog-layout > * {
+  min-width: 0;
+}
+
+.changelog-toc {
+  display: none;
+}
+
+.changelog-toc ul {
+  display: grid;
+  gap: 2px;
+}
+
+.changelog-toc a {
+  display: block;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-decoration: none;
+  transition:
+    color var(--fast) var(--ease),
+    background-color var(--fast) var(--ease);
+}
+
+.changelog-toc a:hover {
+  background: var(--raise);
+  color: var(--text);
+}
+
+.releases {
+  display: grid;
+}
+
+.releases > li + li {
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.release-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.release-head h2 {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: -0.01em;
+}
+
+.release-tag {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.release-tag.is-pre {
+  background: var(--raise);
+  color: var(--muted);
+}
+
+.release-date {
+  color: var(--faint);
+  font-size: 14px;
+}
+
+.release-empty,
+.release-link {
+  margin-top: 14px;
+  color: var(--faint);
+  font-size: 14px;
+}
+
+@media (min-width: 900px) {
+  .changelog-layout {
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 48px;
+  }
+
+  /* The version list stays beside the notes, and scrolls itself when it is long. */
+  .changelog-toc {
+    display: block;
+    position: sticky;
+    top: calc(var(--nav-h) + 24px);
+    align-self: start;
+    max-height: calc(100vh - var(--nav-h) - 48px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+/* ---------- Release notes (Markdown) ---------- */
+.md {
+  max-width: 76ch;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.md > * + *,
+.md li > * + *,
+.md blockquote > * + * {
+  margin-top: 14px;
+}
+
+.md > :first-child {
+  margin-top: 16px;
+}
+
+.md :is(h3, h4, h5, h6) {
+  color: var(--text);
+}
+
+.md h3 {
+  margin-top: 24px;
+  font-size: 18px;
+}
+
+.md :is(h4, h5, h6) {
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.md strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.md ul,
+.md ol {
+  padding-left: 1.3em;
+}
+
+.md ul {
+  list-style: disc;
+}
+
+.md ol {
+  list-style: decimal;
+}
+
+.md li + li {
+  margin-top: 6px;
+}
+
+.md li::marker {
+  color: var(--faint);
+}
+
+.md blockquote {
+  margin: 0;
+  padding: 4px 16px;
+  border-left: 3px solid var(--line-strong);
+}
+
+.md hr {
+  height: 0;
+  margin-block: 24px;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.md-code {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--terminal);
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.6;
+  scrollbar-width: thin;
+}
+
+.md-table {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.md-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.md-table th,
+.md-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.md-table th {
+  background: var(--bg2);
+  color: var(--faint);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.md-table td:first-child {
+  min-width: 9em;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.md-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.md-table .md-center {
+  text-align: center;
+}
+
+.md-table .md-right {
+  text-align: right;
+}

@@ -1,6 +1,6 @@
 /**
- * The docs pages. Facts come from the app (README, docs/WHATS-NEW.md, docs/THEMES.md, v2.4.0);
- * don't add any the app doesn't have. Inline text: `code`, **bold**, [label](/path), ⟦key⟧.
+ * The docs pages. Facts come from the app (README, docs/WHATS-NEW.md, docs/THEMES.md, v2.4.0;
+ * Git repositories is v2.5.0); don't add any the app doesn't have. Inline text: `code`, **bold**, [label](/path), ⟦key⟧.
  */
 import type { DocPage } from '../lib/docs'
 import { THEME_EXAMPLE } from '../lib/app-themes'
@@ -79,7 +79,7 @@ export const DOCS: readonly DocPage[] = [
         blocks: [
           {
             steps: [
-              'In the sidebar, **+** next to **Projects** opens **New project**: pick the folder (it fills in the name), the account its chats use and the machine it runs on.',
+              'In the sidebar, **+** next to **Projects** opens **New project**: pick the folder (it fills in the name), the account its chats use and the machine it runs on. To start from a repository you don’t have yet, under **Start from** pick **A Git repository** instead ([Git repositories](/docs/git)).',
               'Press **New chat** (⟦Ctrl⟧ ⟦Shift⟧ ⟦N⟧): the project’s account and folder are picked already, so ⟦Enter⟧ starts it. **More options** has **Work on a new branch**, which gives the chat its own git worktree.',
               'Type your request and press ⟦Enter⟧.',
             ],
@@ -96,6 +96,7 @@ export const DOCS: readonly DocPage[] = [
           {
             list: [
               '[The chat view](/docs/chat): model, effort, modes, approvals and / commands.',
+              '[Git repositories](/docs/git): clone a repository as a project, open one from a link, and the README badge.',
               '[Themes](/docs/themes): the five built-in themes, the editor, community themes, and how to make your own.',
               '[Scheduled chats, teams and preview](/docs/scheduled): chats on a schedule, Send later, a team per project, the web preview.',
               '[Usage](/docs/usage): your plan limits and what chats cost.',
@@ -235,6 +236,74 @@ export const DOCS: readonly DocPage[] = [
         blocks: [
           {
             p: 'Each project has a screen: click it in the sidebar. **Open** lists its chats with what they are doing; **History** keeps chats you closed (the last 100), with search. Clicking one carries on the conversation where it stopped; the trash button deletes it after asking. A chat is named after its first message until you rename it.',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'git',
+    nav: 'Git repositories',
+    title: 'Git repositories',
+    description:
+      'Clone a Git repository as a Wraithgrid project, open one from a wraithgrid://clone link with a question ready in the first chat, and add an Ask in Wraithgrid badge to your README.',
+    sections: [
+      {
+        id: 'clone',
+        title: 'Clone from Git',
+        blocks: [
+          {
+            steps: [
+              'In the sidebar, **+** next to **Projects** opens **New project**. Under **Start from**, pick **A Git repository**.',
+              'Paste the repository’s URL: `https://…`, `ssh://…`, `git@host:owner/repo.git`, or GitHub’s short `owner/repo`. Private repositories use your git credential helper or SSH key.',
+              'Type a branch if you want one other than the repository’s default. **Clone into** shows where it lands (a folder named after the repository); **Change** picks another parent folder.',
+              'Press **Clone and create**: Wraithgrid clones the repository and makes it a project on this computer, ready for its first chat. If that folder already holds a clone of the same repository, it is used as it is.',
+            ],
+          },
+          { note: 'Cloning from Git needs Wraithgrid v2.5.0 or later.' },
+        ],
+      },
+      {
+        id: 'link',
+        title: 'Open a repository from a link',
+        blocks: [
+          {
+            p: 'Wraithgrid opens `wraithgrid://clone` links. Opening one brings up **New project** filled in for that repository, in Git mode. Nothing is cloned until you press **Clone and create**, and when the link has a question, the first chat opens with it in the message box: it is sent only when you press ⟦Enter⟧.',
+          },
+          {
+            code: 'wraithgrid://clone?repo=<URL-encoded git URL>&branch=<optional>&prompt=<optional, URL-encoded question>',
+            label: 'Link format',
+            prompt: false,
+          },
+          {
+            table: {
+              head: ['Parameter', 'What it is'],
+              rows: [
+                ['`repo`', 'The repository URL, URL-encoded. Required.'],
+                ['`branch`', 'The branch to clone. Optional; without it, the default branch.'],
+                ['`prompt`', 'A question for the first chat, URL-encoded. Optional.'],
+              ],
+            },
+          },
+          {
+            code: 'wraithgrid://clone?repo=https%3A%2F%2Fgithub.com%2Fowner%2Frepo.git&prompt=Explain%20how%20authentication%20works%20in%20this%20repo',
+            label: 'Example link',
+            prompt: false,
+          },
+          {
+            p: 'The [Ask about a Git repo](/git) page builds the link for you from a URL, a branch and a question, and checks them first.',
+          },
+        ],
+      },
+      {
+        id: 'badge',
+        title: 'A badge for your README',
+        blocks: [
+          {
+            p: 'GitHub and most other sites don’t keep `wraithgrid://` links in a README, so a badge links to the [Ask about a Git repo](/git) page instead, filled in from its address: `/git?repo=…`, plus `&branch=…` and `&prompt=…` if you like. Readers press **Open in Wraithgrid** there.',
+          },
+          {
+            p: 'To get the Markdown, paste your repository’s URL on that page and copy the badge snippet under the link.',
           },
         ],
       },

@@ -34,7 +34,13 @@ function BlockView({ b }: { b: Block }) {
       </ol>
     )
   if ('code' in b)
-    return <CodeBlock code={b.code} label={b.label ?? 'Example'} prompt={!b.code.includes('\n')} />
+    return (
+      <CodeBlock
+        code={b.code}
+        label={b.label ?? 'Example'}
+        prompt={b.prompt ?? !b.code.includes('\n')}
+      />
+    )
   if ('note' in b)
     return (
       <p className="docs-note">

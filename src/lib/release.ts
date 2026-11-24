@@ -1,8 +1,9 @@
 /**
- * Release lookup for the download buttons and the download counter.
+ * Release lookup for the download buttons, the download counter and the changelog page.
  *
- * One request to the release list gives both the latest release and the installer download
- * total, so a visitor costs one call against GitHub's unauthenticated rate limit, not two.
+ * One request to the release list gives the latest release, the installer download total and
+ * every version's notes, so a visitor costs one call against GitHub's unauthenticated rate
+ * limit, not three. The build makes the same call (scripts/prerender.mjs) for the static HTML.
  *
  * Every failure path (network error, timeout, 403/404/429, malformed JSON, no matching asset)
  * resolves to `null`, and callers fall back to RELEASES_URL and hide the counter. The page
@@ -15,12 +16,20 @@ export const REPO_URL = 'https://github.com/cachewraith/wraithgrid'
 /** The app's source code (MIT). Linked as "Source code" only; never for downloads, because its
  * tags include old development versions. */
 export const SOURCE_URL = 'https://github.com/cachewraith/wraithgrid-app'
+/** The web app: sign in, then chat with the projects on your own computer (wraithgrid-web). */
+export const WEB_APP_URL: string =
+  (import.meta.env.VITE_WEB_APP_URL as string | undefined) ??
+  'https://app.wraithgrid.cachewraith.com'
 export const RELEASES_URL = `${REPO_URL}/releases/latest`
 /** Newest first. Releases past the 100 most recent are not counted. */
 export const API_URL = 'https://api.github.com/repos/cachewraith/wraithgrid/releases?per_page=100'
 export const DOWNLOAD_PREFIX = `${REPO_URL}/releases/download/`
-export const CACHE_KEY = 'wraithgrid:release:v2'
+export const CACHE_KEY = 'wraithgrid:release:v3'
 export const TIMEOUT_MS = 5000
+/** The PR list the app's release workflow appends after this marker; the notes end there. */
+export const NOTES_FOOTER_MARKER = '<!-- wraithgrid:footer -->'
+/** Longer notes are cut, so one huge body can't bloat the page or the session cache. */
+export const MAX_NOTES_LENGTH = 20_000
 
 export type Platform = 'windows' | 'macArm' | 'macIntel' | 'deb' | 'rpm' | 'pacman' | 'appimage'
 
@@ -61,11 +70,24 @@ export interface Release {
   checksums: Asset | null
 }
 
+/** One published version for the changelog: drafts never are. */
+export interface ReleaseNote {
+  /** Version without the leading "v", e.g. "2.4.0". */
+  version: string
+  tag: string
+  publishedAt: string | null
+  prerelease: boolean
+  /** Markdown, without the generated footer; rendered as React elements, never HTML. */
+  body: string
+}
+
 export interface ReleaseInfo {
   /** The newest non-prerelease, or null when it has no installer the page can link to. */
   latest: Release | null
   /** Installer downloads summed over every listed release, pre-releases included. */
   totalDownloads: number
+  /** Every listed release, newest first. */
+  notes: ReleaseNote[]
 }
 
 /** Only files attached to this repo's releases are ever linked. */
@@ -126,6 +148,91 @@ export function parseRelease(data: unknown): Release | null {
   return Object.keys(release.assets).length > 0 ? release : null
 }
 
+const ISO_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/
+
+/** A release body without the generated footer, size-capped. */
+export function cleanNotesBody(body: string): string {
+  const text = body.replace(/\r\n?/g, '\n')
+  const cut = text.indexOf(NOTES_FOOTER_MARKER)
+  return (cut >= 0 ? text.slice(0, cut) : text).trim().slice(0, MAX_NOTES_LENGTH)
+}
+
+/** Validates one release-list entry for the changelog. Drafts and odd tags give null. */
+export function parseReleaseNote(data: unknown): ReleaseNote | null {
+  if (!isRecord(data) || data.draft === true) return null
+  const { tag_name: tag, published_at: publishedAt, body } = data
+  if (typeof tag !== 'string') return null
+  const version = VERSION_PATTERN.exec(tag)?.[1]
+  if (version === undefined) return null
+  return {
+    version,
+    tag,
+    publishedAt: typeof publishedAt === 'string' && ISO_TIME.test(publishedAt) ? publishedAt : null,
+    prerelease: data.prerelease === true,
+    body: typeof body === 'string' ? cleanNotesBody(body) : '',
+  }
+}
+
+/** Every valid entry of a release list, newest first as GitHub sends them; null if not a list. */
+export function parseReleaseNotes(data: unknown): ReleaseNote[] | null {
+  if (!Array.isArray(data)) return null
+  return data.map(parseReleaseNote).filter((n): n is ReleaseNote => n !== null)
+}
+
+/** Back into the API's shape, for the session cache and the data the build embeds in the page. */
+export function notesApiShape(notes: readonly ReleaseNote[]): unknown[] {
+  return notes.map((n) => ({
+    tag_name: n.tag,
+    published_at: n.publishedAt,
+    prerelease: n.prerelease,
+    body: n.body,
+  }))
+}
+
+/** The element the build puts the changelog's release list in, for hydration. */
+export const RELEASE_DATA_ID = 'release-data'
+
+/**
+ * The build's release list as an inert JSON <script> (not run, so the CSP allows it), with `<`
+ * escaped so a note can't close the tag.
+ */
+export function releaseDataScript(notes: readonly ReleaseNote[]): string {
+  const json = JSON.stringify(notesApiShape(notes)).replace(/</g, '\\u003c')
+  return `<script type="application/json" id="${RELEASE_DATA_ID}">${json}</script>`
+}
+
+/** Reads that script back, validated like a fresh response; null when absent or broken. */
+export function readReleaseData(text: string | null | undefined): ReleaseNote[] | null {
+  if (!text) return null
+  try {
+    return parseReleaseNotes(JSON.parse(text))
+  } catch {
+    return null
+  }
+}
+
+/** "2.4.0" → "v2-4-0": the version's anchor on the changelog page. */
+export function releaseAnchor(version: string): string {
+  return `v${version.toLowerCase().replace(/[^0-9a-z]+/g, '-')}`
+}
+
+/** A version's GitHub page. Built from the validated tag, never taken from a response. */
+export function releaseTagUrl(tag: string): string {
+  return `${REPO_URL}/releases/tag/${encodeURIComponent(tag)}`
+}
+
+const DATE_FORMAT = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+})
+
+/** "2026-11-21T03:13:22Z" → "November 21, 2026", the same at build time and in any browser. */
+export function formatReleaseDate(iso: string): string {
+  return DATE_FORMAT.format(new Date(iso))
+}
+
 function isCount(value: unknown): value is number {
   return Number.isSafeInteger(value) && (value as number) >= 0
 }
@@ -153,17 +260,17 @@ export function parseReleaseList(data: unknown): ReleaseInfo | null {
   // undefined until the newest non-prerelease is reached; GitHub's "latest" is that release.
   let latest: Release | null | undefined
   let totalDownloads = 0
-  let valid = 0
+  const notes: ReleaseNote[] = []
   for (const raw of data) {
-    if (!isRecord(raw) || raw.draft === true) continue
-    const { tag_name: tag, assets } = raw
-    if (typeof tag !== 'string' || !VERSION_PATTERN.test(tag) || !Array.isArray(assets)) continue
-    valid++
-    if (latest === undefined && raw.prerelease !== true) latest = parseRelease(raw)
-    totalDownloads += installerDownloads(assets)
+    if (!isRecord(raw) || !Array.isArray(raw.assets)) continue
+    const note = parseReleaseNote(raw)
+    if (!note) continue
+    notes.push(note)
+    if (latest === undefined && !note.prerelease) latest = parseRelease(raw)
+    totalDownloads += installerDownloads(raw.assets)
   }
-  if (valid === 0 || !isCount(totalDownloads)) return null
-  return { latest: latest ?? null, totalDownloads }
+  if (notes.length === 0 || !isCount(totalDownloads)) return null
+  return { latest: latest ?? null, totalDownloads, notes }
 }
 
 /** Serialises a Release back into the API shape, so cached data goes through parseRelease again. */
@@ -176,12 +283,15 @@ function toApiShape(release: Release): unknown {
 
 type CacheEntry = { ok: true; data: unknown } | { ok: false }
 
-/** Cached entries are user-editable, so both fields are validated like a fresh response. */
+/** Cached entries are user-editable, so every field is validated like a fresh response. */
 function parseCached(data: unknown): ReleaseInfo | null {
   if (!isRecord(data) || !isCount(data.totalDownloads)) return null
-  if (data.latest === null) return { latest: null, totalDownloads: data.totalDownloads }
+  const notes = parseReleaseNotes(data.notes)
+  if (!notes) return null
+  const info = { totalDownloads: data.totalDownloads, notes }
+  if (data.latest === null) return { latest: null, ...info }
   const latest = parseRelease(data.latest)
-  return latest ? { latest, totalDownloads: data.totalDownloads } : null
+  return latest ? { latest, ...info } : null
 }
 
 /** undefined = nothing cached; null = a failure was cached; ReleaseInfo = a hit. */
@@ -205,6 +315,7 @@ function writeCache(storage: Storage | undefined, info: ReleaseInfo | null): voi
         data: {
           latest: info.latest && toApiShape(info.latest),
           totalDownloads: info.totalDownloads,
+          notes: notesApiShape(info.notes),
         },
       }
     : { ok: false }

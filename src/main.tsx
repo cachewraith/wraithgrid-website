@@ -5,16 +5,20 @@ import './styles/base.css'
 import './styles/sections.css'
 import './styles/themes.css'
 import './styles/docs.css'
+import './styles/pages.css'
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { App } from './App'
+import { RELEASE_DATA_ID, readReleaseData } from './lib/release'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('#root is missing from index.html')
 
+// The changelog's prerendered release list, so hydration renders exactly what the build did.
+const releases = readReleaseData(document.getElementById(RELEASE_DATA_ID)?.textContent)
 const app = (
   <StrictMode>
-    <App path={location.pathname} />
+    <App path={location.pathname} releases={releases} />
   </StrictMode>
 )
 // Builds ship prerendered HTML (scripts/prerender.mjs) to hydrate; the dev server doesn't.

@@ -1,7 +1,8 @@
 import { AGENT_CLIS, HERO_ALT } from '../content'
 import type { OS } from '../lib/os'
-import { REPO_URL, RELEASES_URL, downloadHref, formatDownloads, type Release } from '../lib/release'
+import { downloadHref, formatDownloads, releaseAnchor, type Release } from '../lib/release'
 import { docsPath } from '../lib/docs'
+import { pagePath } from '../lib/pages'
 import { formatUsers } from '../lib/stats'
 import { sectionPath } from '../lib/sections'
 import { ExternalLink } from './ExternalLink'
@@ -19,6 +20,7 @@ interface Props {
 
 const BASE = import.meta.env.BASE_URL
 const INSTALL = sectionPath('install', BASE)
+const CHANGELOG = pagePath('changelog', BASE)
 
 /** Windows has one installer to link straight to; macOS and Linux pick theirs under Install. */
 export function PrimaryDownload({ os, release }: Pick<Props, 'os' | 'release'>) {
@@ -46,17 +48,17 @@ export function Hero({ os, release, downloads, users }: Props) {
       <div className="container hero-copy">
         <p className="hero-release" data-intro="1">
           {release ? (
-            <ExternalLink className="pill" href={`${REPO_URL}/releases/tag/${release.tag}`}>
+            <a className="pill" href={`${CHANGELOG}#${releaseAnchor(release.version)}`}>
               <span className="pill-tag">v{release.version}</span>
               <span className="pill-text">See what’s new in this release</span>
               <ArrowIcon />
-            </ExternalLink>
+            </a>
           ) : (
-            <ExternalLink className="pill" href={RELEASES_URL}>
+            <a className="pill" href={CHANGELOG}>
               <span className="pill-tag">Latest</span>
               <span className="pill-text">See what’s new in the latest release</span>
               <ArrowIcon />
-            </ExternalLink>
+            </a>
           )}
         </p>
         <h1 id="hero-title" data-intro="2">
