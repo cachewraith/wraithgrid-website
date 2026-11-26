@@ -115,6 +115,94 @@
   font-size: 14px;
 }
 
+/* A release's notes like the app's About: title, intro, NEW as cards, FIXED as rows. */
+.release-title {
+  margin: 10px 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.release-group {
+  margin-top: 22px;
+}
+
+.release-label {
+  margin-bottom: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.release-label.is-new {
+  color: var(--accent-text);
+}
+
+.release-label.is-fixed {
+  color: var(--ok);
+}
+
+.release-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.release-card {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.release-card h4 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.release-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.release-fixes {
+  margin: 0;
+}
+
+.release-fixes > div {
+  display: grid;
+  grid-template-columns: minmax(120px, max-content) 1fr;
+  gap: 4px 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.release-fixes > div:last-child {
+  border-bottom: 0;
+}
+
+.release-fixes dt {
+  font-weight: 600;
+}
+
+.release-fixes dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .release-fixes > div {
+    grid-template-columns: 1fr;
+  }
+}
+
 .release-empty,
 .release-link {
   margin-top: 14px;

@@ -2,7 +2,7 @@ import { Fragment } from 'react'
 import type { Align, MdBlock, MdInline } from '../lib/markdown'
 import { ExternalLink } from './ExternalLink'
 
-function Inlines({ nodes }: { nodes: readonly MdInline[] }) {
+export function Inlines({ nodes }: { nodes: readonly MdInline[] }) {
   return (
     <>
       {nodes.map((n, i) => {
