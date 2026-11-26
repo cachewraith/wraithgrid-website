@@ -406,7 +406,7 @@ export const FAQS: readonly Faq[] = [
   },
   {
     q: 'Can I open a Git repository I haven’t cloned yet?',
-    a: 'Yes, from v2.5.0. In the desktop app, New project → Start from: A Git repository takes an https://, ssh:// or git@host:path URL (or GitHub’s owner/repo) and an optional branch, clones it into a folder you pick and makes it a project. From a browser, log in to the web app and use Chat with a repo: your paired computer clones it, opens it as a project and starts a chat with your question.',
+    a: 'Yes, from v2.5.0. In the desktop app, New project → Start from: A Git repository takes an https://, ssh:// or git@host:path URL (or GitHub’s owner/repo) and an optional branch, clones it into a folder you pick and makes it a project.',
   },
   {
     q: 'Can I chat with an agent instead of using its terminal?',
