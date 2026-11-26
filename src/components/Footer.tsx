@@ -1,4 +1,4 @@
-import { RELEASES_URL, SOURCE_URL } from '../lib/release'
+import { RELEASES_URL, SOURCE_URL, WEB_APP_URL } from '../lib/release'
 import { docsPath } from '../lib/docs'
 import { pagePath } from '../lib/pages'
 import { sectionPath } from '../lib/sections'
@@ -34,7 +34,7 @@ export function Footer() {
                 <a href={pagePath('changelog', BASE)}>Changelog</a>
               </li>
               <li>
-                <a href={pagePath('git', BASE)}>Ask about a repo</a>
+                <a href={`${WEB_APP_URL}/login`}>Web app</a>
               </li>
               <li>
                 <a href={sectionPath('shortcuts', BASE)}>Shortcuts</a>

@@ -22,9 +22,10 @@ bun run lint && bun run typecheck && bun run test
 - `src/content.ts`: all page copy (features, FAQ, shortcuts, install). Facts come from the app's
   README and `docs/WHATS-NEW.md`.
 - `src/docs/pages.ts`: the `/docs` pages, as data.
-- `src/lib/pages.ts`: the standalone pages, `/git` (builds `wraithgrid://clone` links; rules in
-  `src/lib/git-link.ts`) and `/changelog` (every release's notes, rendered by
-  `src/lib/markdown.ts` as React elements). Their titles are `PAGES` in `src/content.ts`.
+- `src/lib/pages.ts`: the standalone page `/changelog` (every release's notes, rendered by
+  `src/lib/markdown.ts` as React elements). Its title is in `PAGES` in `src/content.ts`.
+- Log in / Sign up in the nav go to the web app (`WEB_APP_URL` in `src/lib/release.ts`,
+  `VITE_WEB_APP_URL` overrides it); chatting with a Git repo lives there, after log-in.
 - `scripts/prerender.mjs`: static HTML per page plus `robots.txt`, `sitemap.xml`, `llms.txt`.
 - `scripts/screenshots.cjs`: retakes `public/screenshots/` from an app build next to this repo,
   then `bun run assets` writes the WebP versions.

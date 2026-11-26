@@ -96,7 +96,7 @@ export const DOCS: readonly DocPage[] = [
           {
             list: [
               '[The chat view](/docs/chat): model, effort, modes, approvals and / commands.',
-              '[Git repositories](/docs/git): clone a repository as a project, open one from a link, and the README badge.',
+              '[Git repositories](/docs/git): clone a repository as a project, chat with one from the web app, open one from a link, and the README badge.',
               '[Themes](/docs/themes): the five built-in themes, the editor, community themes, and how to make your own.',
               '[Scheduled chats, teams and preview](/docs/scheduled): chats on a schedule, Send later, a team per project, the web preview.',
               '[Usage](/docs/usage): your plan limits and what chats cost.',
@@ -246,7 +246,7 @@ export const DOCS: readonly DocPage[] = [
     nav: 'Git repositories',
     title: 'Git repositories',
     description:
-      'Clone a Git repository as a Wraithgrid project, open one from a wraithgrid://clone link with a question ready in the first chat, and add an Ask in Wraithgrid badge to your README.',
+      'Clone a Git repository as a Wraithgrid project, chat with one from the web app after you log in (your computer clones it), open one from a wraithgrid://clone link, and add a badge to your README.',
     sections: [
       {
         id: 'clone',
@@ -261,6 +261,27 @@ export const DOCS: readonly DocPage[] = [
             ],
           },
           { note: 'Cloning from Git needs Wraithgrid v2.5.0 or later.' },
+        ],
+      },
+      {
+        id: 'web',
+        title: 'Chat with a repo from the browser',
+        blocks: [
+          {
+            p: 'The web app at app.wraithgrid.cachewraith.com works on your own computer: the repository is cloned there and the chat runs there, with your agent accounts. Log in first; nothing is cloned on our servers.',
+          },
+          {
+            steps: [
+              '**Log in** at app.wraithgrid.cachewraith.com with your Wraithgrid account (or **Sign up**).',
+              'Pair the browser once: in the desktop app, **Settings → General → Web access → Pair a browser**, then **Open in browser**.',
+              'In the web app, press **Chat with a repo** at the top of the sidebar.',
+              'Enter the repository (`https://…`, `ssh://…`, `git@host:owner/repo.git` or GitHub’s `owner/repo`), a branch if you want one, and your question, then press ⟦Enter⟧.',
+              'Your computer clones it into its default folder (**Settings → General → Default working directory**), opens it as a project (or uses the project already on that folder) and starts the chat with your question.',
+            ],
+          },
+          {
+            note: 'Wraithgrid has to be open on that computer. Private repositories use the git sign-in or SSH key set up there.',
+          },
         ],
       },
       {
@@ -290,9 +311,6 @@ export const DOCS: readonly DocPage[] = [
             label: 'Example link',
             prompt: false,
           },
-          {
-            p: 'The [Ask about a Git repo](/git) page builds the link for you from a URL, a branch and a question, and checks them first.',
-          },
         ],
       },
       {
@@ -300,10 +318,12 @@ export const DOCS: readonly DocPage[] = [
         title: 'A badge for your README',
         blocks: [
           {
-            p: 'GitHub and most other sites don’t keep `wraithgrid://` links in a README, so a badge links to the [Ask about a Git repo](/git) page instead, filled in from its address: `/git?repo=…`, plus `&branch=…` and `&prompt=…` if you like. Readers press **Open in Wraithgrid** there.',
+            p: 'A badge opens **Chat with a repo** in the web app with your repository filled in: `/chat?view=repo&repo=…`, plus `&branch=…` and `&prompt=…` if you like. Readers log in first, then their own computer clones it.',
           },
           {
-            p: 'To get the Markdown, paste your repository’s URL on that page and copy the badge snippet under the link.',
+            code: '[![Chat about this repo in Wraithgrid](https://wraithgrid.cachewraith.com/badge.svg)](https://app.wraithgrid.cachewraith.com/chat?view=repo&repo=OWNER%2FREPO)',
+            label: 'README badge (Markdown)',
+            prompt: false,
           },
         ],
       },

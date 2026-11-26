@@ -17,7 +17,6 @@ type Current = 'docs' | PageId
 const LINKS: readonly (readonly [string, string, Current | null])[] = [
   [sectionPath('features', BASE), 'Features', null],
   [docsPath('', BASE), 'Docs', 'docs'],
-  [pagePath('git', BASE), pageMeta('git').nav, 'git'],
   [pagePath('changelog', BASE), pageMeta('changelog').nav, 'changelog'],
   [sectionPath('install', BASE), 'Install', null],
   [sectionPath('faq', BASE), 'FAQ', null],
@@ -86,9 +85,13 @@ export function Nav({ current, themeMode, onThemeChange }: Props) {
             <span className="visually-hidden">Source code on GitHub</span>
           </ExternalLink>
           <ThemeToggle mode={themeMode} onChange={onThemeChange} />
-          {/* The web app: chat with the projects on your computer from any browser. */}
-          <a className="btn btn-primary nav-signin" href={`${WEB_APP_URL}/login`}>
-            Sign in
+          {/* The web app (work on your computer's projects from a browser): Log in / Sign up,
+              as Claude and ChatGPT put them. */}
+          <a className="nav-login" href={`${WEB_APP_URL}/login`}>
+            Log in
+          </a>
+          <a className="btn btn-primary nav-signup" href={`${WEB_APP_URL}/signup`}>
+            Sign up
           </a>
           <button
             type="button"
@@ -111,9 +114,14 @@ export function Nav({ current, themeMode, onThemeChange }: Props) {
             setOpen(false)
           }}
         />
-        <a className="btn btn-primary nav-menu-signin" href={`${WEB_APP_URL}/login`}>
-          Sign in to the web app
-        </a>
+        <div className="nav-menu-auth">
+          <a className="btn btn-secondary" href={`${WEB_APP_URL}/login`}>
+            Log in
+          </a>
+          <a className="btn btn-primary" href={`${WEB_APP_URL}/signup`}>
+            Sign up
+          </a>
+        </div>
       </nav>
     </header>
   )

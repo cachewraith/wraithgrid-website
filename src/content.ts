@@ -406,7 +406,7 @@ export const FAQS: readonly Faq[] = [
   },
   {
     q: 'Can I open a Git repository I haven’t cloned yet?',
-    a: 'Yes, from v2.5.0: New project → Start from: A Git repository takes an https://, ssh:// or git@host:path URL (or GitHub’s owner/repo) and an optional branch, clones it into a folder you pick and makes it a project. A link from the Ask about a Git repo page on this site opens the same dialog filled in; nothing is cloned until you press Clone and create, and a question you add waits in the first chat’s message box until you press Enter.',
+    a: 'Yes, from v2.5.0. In the desktop app, New project → Start from: A Git repository takes an https://, ssh:// or git@host:path URL (or GitHub’s owner/repo) and an optional branch, clones it into a folder you pick and makes it a project. From a browser, log in to the web app and use Chat with a repo: your paired computer clones it, opens it as a project and starts a chat with your question.',
   },
   {
     q: 'Can I chat with an agent instead of using its terminal?',
@@ -534,13 +534,6 @@ export interface PageMeta {
 /** The standalone pages (lib/pages.ts): their nav label, <title> and meta description. */
 export const PAGES: readonly PageMeta[] = [
   {
-    id: 'git',
-    nav: 'Ask a repo',
-    title: 'Ask about a Git repo in Wraithgrid',
-    description:
-      'Paste a Git repository URL and a question to get a link that opens Wraithgrid with the repository ready to clone and your question waiting in the first chat.',
-  },
-  {
     id: 'changelog',
     nav: 'Changelog',
     title: 'Wraithgrid changelog',
@@ -550,7 +543,8 @@ export const PAGES: readonly PageMeta[] = [
 ]
 
 export function pageMeta(id: PageId): PageMeta {
-  const page = PAGES.find((p) => p.id === id)
+  // A plain string compare: with one page the ids' union has a single member.
+  const page = PAGES.find((p) => (p.id as string) === id)
   if (!page) throw new Error(`No page "${id}" in PAGES`)
   return page
 }

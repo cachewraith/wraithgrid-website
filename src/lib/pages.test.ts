@@ -7,15 +7,14 @@ import { sectionFromUrl } from './sections'
 
 describe('pagePath', () => {
   it('joins the base and the id', () => {
-    expect(pagePath('git', '/')).toBe('/git')
+    expect(pagePath('changelog', '/')).toBe('/changelog')
     expect(pagePath('changelog', '/site/')).toBe('/site/changelog')
   })
 })
 
 describe('pageFromPath', () => {
   it.each([
-    ['/git', '/', 'git'],
-    ['/git/', '/', 'git'],
+    ['/changelog/', '/', 'changelog'],
     ['/changelog', '/', 'changelog'],
     ['/site/changelog', '/site/', 'changelog'],
   ] as const)('%s (base %s) → %s', (path, base, id) => {
@@ -26,7 +25,8 @@ describe('pageFromPath', () => {
     ['/', '/'],
     ['/install', '/'],
     ['/docs/git', '/'],
-    ['/git/extra', '/'],
+    ['/git', '/'],
+    ['/changelog/extra', '/'],
     ['/changelog', '/site/'],
   ])('%s (base %s) → null', (path, base) => {
     expect(pageFromPath(path, base)).toBeNull()

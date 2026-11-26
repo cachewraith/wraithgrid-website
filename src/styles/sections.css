@@ -96,16 +96,50 @@
   margin-left: auto;
 }
 
-/* Sign in to the web app (app.wraithgrid.cachewraith.com). */
-.nav-signin {
-  margin-left: 6px;
+/* Log in / Sign up to the web app (app.wraithgrid.cachewraith.com). */
+.nav-login {
+  margin-left: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.nav-login:hover {
+  background: var(--panel);
+}
+.nav-signup {
+  min-height: 34px;
   padding: 6px 14px;
   font-size: 14px;
 }
-.nav-menu-signin {
-  display: flex;
-  justify-content: center;
+.nav-menu-auth {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
   margin: 12px 0 4px;
+}
+/* Buttons, not menu rows: undo `.nav-menu a` (block, underline border, text color). */
+.nav-menu .nav-menu-auth a {
+  display: inline-flex;
+  justify-content: center;
+  padding: 8px 16px;
+  font-size: 15px;
+}
+.nav-menu .nav-menu-auth .btn-secondary {
+  border-bottom: 1px solid var(--line-strong);
+}
+.nav-menu .nav-menu-auth .btn-primary {
+  border-bottom: 1px solid transparent;
+  color: var(--on-solid);
+}
+/* Phones: Log in / Sign up move into the menu. */
+@media (max-width: 879px) {
+  .nav-login,
+  .nav-signup {
+    display: none;
+  }
 }
 
 /* Phones: the section links live in a menu under the bar. */

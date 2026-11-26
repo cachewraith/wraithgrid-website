@@ -1,17 +1,17 @@
 /**
- * The standalone pages next to the landing page and the docs: "/git" (ask about a Git repo) and
- * "/changelog" (every release's notes). Each is prerendered to its own HTML file. Pure
+ * The standalone pages next to the landing page and the docs: "/changelog" (every release's
+ * notes). Each is prerendered to its own HTML file. Pure
  * functions, so routing is unit-tested.
  */
 
-export const PAGE_IDS = ['git', 'changelog'] as const
+export const PAGE_IDS = ['changelog'] as const
 export type PageId = (typeof PAGE_IDS)[number]
 
 function isPageId(value: string): value is PageId {
   return (PAGE_IDS as readonly string[]).includes(value)
 }
 
-/** "/" + "git" → "/git"; base is Vite's BASE_URL, always ending in "/". */
+/** "/" + "changelog" → "/changelog"; base is Vite's BASE_URL, always ending in "/". */
 export function pagePath(id: PageId, base: string): string {
   return `${base}${id}`
 }

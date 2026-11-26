@@ -99,7 +99,7 @@ describe('buildSitemap', () => {
   it('lists the page once with its date and screenshots, then every docs and standalone page', () => {
     const xml = buildSitemap(SITE, '2026-10-08')
     expect(xml.match(/<loc>/g)).toHaveLength(1 + DOCS.length + PAGES.length)
-    expect(xml).toContain(`<loc>${SITE}git</loc>`)
+    expect(xml).not.toContain(`<loc>${SITE}git</loc>`)
     expect(xml).toContain(`<loc>${SITE}changelog</loc>`)
     expect(xml).toContain(`<loc>${SITE}docs</loc>`)
     expect(xml).toContain(`<loc>${SITE}docs/themes</loc>`)

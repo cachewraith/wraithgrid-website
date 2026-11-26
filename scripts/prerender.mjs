@@ -97,7 +97,7 @@ for (const doc of ssr.DOCS) {
   })
 }
 
-// /git and /changelog. The changelog carries the release list it was rendered from, so the
+// /changelog. It carries the release list it was rendered from, so the
 // browser hydrates the same notes before it fetches fresh ones.
 for (const meta of ssr.PAGES) {
   const url = ssr.pageUrl(site, meta)

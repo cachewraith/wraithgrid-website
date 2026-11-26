@@ -5,7 +5,6 @@ import { Features } from './components/Features'
 import { FinalCta } from './components/FinalCta'
 import { Footer } from './components/Footer'
 import { Gallery } from './components/Gallery'
-import { GitPage } from './components/GitPage'
 import { Hero } from './components/Hero'
 import { HowItWorks } from './components/HowItWorks'
 import { Install } from './components/Install'
@@ -28,7 +27,7 @@ import { detectOS, type OS } from './lib/os'
 const noSubscribe = () => () => undefined
 
 interface Props {
-  /** The URL path: the landing page, a docs page under /docs, or /git or /changelog. */
+  /** The URL path: the landing page, a docs page under /docs, or /changelog. */
   path: string
   /** The release list the build fetched and embedded in /changelog; null elsewhere. */
   releases?: readonly ReleaseNote[] | null
@@ -78,11 +77,7 @@ export function App({ path, releases = null }: Props) {
     const { title, description } = pageMeta(page)
     return (
       <Shell current={page} theme={theme}>
-        {page === 'git' ? (
-          <GitPage title={title} description={description} />
-        ) : (
-          <ChangelogPage title={title} description={description} initial={releases} info={info} />
-        )}
+        <ChangelogPage title={title} description={description} initial={releases} info={info} />
       </Shell>
     )
   }
