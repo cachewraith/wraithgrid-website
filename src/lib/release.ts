@@ -1,13 +1,13 @@
 /**
- * Release lookup for the download buttons, the download counter and the changelog page.
+ * Release lookup for the download buttons and the changelog page.
  *
  * One request to the release list gives the latest release, the installer download total and
  * every version's notes, so a visitor costs one call against GitHub's unauthenticated rate
  * limit, not three. The build makes the same call (scripts/prerender.mjs) for the static HTML.
  *
  * Every failure path (network error, timeout, 403/404/429, malformed JSON, no matching asset)
- * resolves to `null`, and callers fall back to RELEASES_URL and hide the counter. The page
- * therefore never renders a download button without a working link, or a made-up count.
+ * resolves to `null`, and callers fall back to RELEASES_URL. The page
+ * therefore never renders a download button without a working link.
  */
 
 /** The releases repo: installers, release notes and the update feed. Every download and
@@ -371,12 +371,6 @@ export async function fetchReleaseInfo(options: FetchOptions = {}): Promise<Rele
   }
   writeCache(storage, info)
   return info
-}
-
-const COUNT_FORMAT = new Intl.NumberFormat('en-US')
-
-export function formatDownloads(count: number): string {
-  return `${COUNT_FORMAT.format(count)} ${count === 1 ? 'download' : 'downloads'}`
 }
 
 /** The link for a platform's download button: the exact file, or the releases page. */

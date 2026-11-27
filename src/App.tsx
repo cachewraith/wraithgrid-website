@@ -89,7 +89,7 @@ export function App({ path, releases = null }: Props) {
       </a>
       <Nav themeMode={theme.mode} onThemeChange={theme.setMode} />
       <main id="main" tabIndex={-1}>
-        <Hero os={os} release={release} downloads={info?.totalDownloads ?? null} users={users} />
+        <Hero os={os} release={release} users={users} />
         <HowItWorks />
         <Spotlights />
         <Features />

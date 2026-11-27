@@ -1,6 +1,6 @@
 import { AGENT_CLIS, HERO_ALT } from '../content'
 import type { OS } from '../lib/os'
-import { downloadHref, formatDownloads, releaseAnchor, type Release } from '../lib/release'
+import { downloadHref, releaseAnchor, type Release } from '../lib/release'
 import { docsPath } from '../lib/docs'
 import { pagePath } from '../lib/pages'
 import { formatUsers } from '../lib/stats'
@@ -12,8 +12,6 @@ import { Screenshot } from './Screenshot'
 interface Props {
   os: OS
   release: Release | null
-  /** Installer downloads over all releases; null while loading or when GitHub can't be read. */
-  downloads: number | null
   /** People with a Wraithgrid account; null while loading or when the server can't be read. */
   users: number | null
 }
@@ -41,7 +39,7 @@ export function PrimaryDownload({ os, release }: Pick<Props, 'os' | 'release'>) 
   )
 }
 
-export function Hero({ os, release, downloads, users }: Props) {
+export function Hero({ os, release, users }: Props) {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-bg" aria-hidden="true" />
@@ -80,11 +78,6 @@ export function Hero({ os, release, downloads, users }: Props) {
           <span>Windows, macOS and Linux</span>
           <span>Free and open source</span>
           <span>No telemetry</span>
-          {downloads !== null && (
-            <span title="Installer downloads across every release, from GitHub">
-              {formatDownloads(downloads)}
-            </span>
-          )}
           {users !== null && users > 0 && (
             <span title="People with a Wraithgrid account">{formatUsers(users)}</span>
           )}

@@ -6,7 +6,7 @@ let pending: Promise<ReleaseInfo | null> | null = null
 
 /**
  * undefined while loading, null after any failure. Until it resolves, buttons link to the
- * releases page, the download counter stays hidden and the changelog shows the build's copy.
+ * releases page and the changelog shows the build's copy.
  */
 export function useReleaseInfo(): ReleaseInfo | null | undefined {
   const [info, setInfo] = useState<ReleaseInfo | null | undefined>(undefined)

@@ -7,7 +7,6 @@ import {
   cleanNotesBody,
   downloadHref,
   fetchReleaseInfo,
-  formatDownloads,
   formatReleaseDate,
   isAllowedDownloadUrl,
   matchPlatform,
@@ -267,17 +266,6 @@ describe('parseReleaseList', () => {
       expect(parseReleaseList(data)).toBeNull()
     },
   )
-})
-
-describe('formatDownloads', () => {
-  it.each([
-    [0, '0 downloads'],
-    [1, '1 download'],
-    [3, '3 downloads'],
-    [12345, '12,345 downloads'],
-  ])('%i → %s', (count, text) => {
-    expect(formatDownloads(count)).toBe(text)
-  })
 })
 
 describe('downloadHref', () => {
