@@ -26,6 +26,8 @@ bun run lint && bun run typecheck && bun run test
   `src/lib/markdown.ts` as React elements). Its title is in `PAGES` in `src/content.ts`.
 - Log in / Sign up in the nav go to the web app (`WEB_APP_URL` in `src/lib/release.ts`,
   `VITE_WEB_APP_URL` overrides it); chatting with a Git repo lives there, after log-in.
+- `feedback.html` + `src/feedback.ts`: the feedback form, sent to the server's `POST /v1/feedback`
+  (its `WEBSITE_ORIGINS` must list this site); pictures only when its config says it takes them.
 - `scripts/prerender.mjs`: static HTML per page plus `robots.txt`, `sitemap.xml`, `llms.txt`.
 - `scripts/screenshots.cjs`: retakes `public/screenshots/` from an app build next to this repo,
   then `bun run assets` writes the WebP versions.

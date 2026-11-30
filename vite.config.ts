@@ -63,6 +63,7 @@ export default defineConfig({
     target: 'es2022',
     // Keep fonts as files: CSP has no font-src data: allowance.
     assetsInlineLimit: 0,
+    rollupOptions: { input: ['index.html', 'feedback.html'] },
   },
   test: {
     environment: 'node',

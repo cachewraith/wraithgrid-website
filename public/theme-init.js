@@ -16,7 +16,7 @@
   document.documentElement.setAttribute('data-theme', theme)
 
   var script = document.currentScript
-  if (!script || !script.src) return
+  if (!script || !script.src || script.hasAttribute('data-no-preload')) return
   var shot = function (size) {
     return new URL('screenshots/grid-' + theme + '-' + size + '.webp', script.src).href
   }

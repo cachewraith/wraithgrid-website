@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self' https://api.wraithgrid.cachewraith.com; img-src 'self' blob:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Send feedback · Wraithgrid</title>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <!-- Sets data-theme before first paint, same as the main site; no hero image here. -->
+    <script src="%BASE_URL%theme-init.js" data-no-preload></script>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="%BASE_URL%">← Back to Wraithgrid</a>
+      <h1>Send feedback</h1>
+      <p class="lede">
+        Found a bug, or have an idea for the UI? Tell us what you saw.
+        <span data-shots hidden>
+          Screenshots help a lot: paste them straight in with <kbd>Ctrl</kbd>+<kbd>V</kbd>.
+        </span>
+      </p>
+
+      <form id="form" novalidate>
+        <fieldset>
+          <legend>What kind of feedback?</legend>
+          <div class="chips">
+            <input type="radio" name="type" id="t-bug" value="bug" checked />
+            <label for="t-bug">Bug</label>
+            <input type="radio" name="type" id="t-ui" value="ui" />
+            <label for="t-ui">UI / design</label>
+            <input type="radio" name="type" id="t-idea" value="idea" />
+            <label for="t-idea">Feature idea</label>
+            <input type="radio" name="type" id="t-other" value="other" />
+            <label for="t-other">Other</label>
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="title">Summary</label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            maxlength="120"
+            placeholder="e.g. Pane header overlaps the tab bar at 125% zoom"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="details">Details</label>
+          <textarea
+            id="details"
+            name="details"
+            maxlength="5000"
+            placeholder="What happened, what you expected, and how to reproduce it."
+            required
+          ></textarea>
+        </div>
+
+        <div data-shots hidden>
+          <label id="shots-label">Screenshots <span class="optional">(optional)</span></label>
+          <div
+            class="drop"
+            id="drop"
+            role="button"
+            tabindex="0"
+            aria-labelledby="shots-label"
+            aria-describedby="shots-hint"
+          >
+            <span><strong>Paste</strong>, drop, or <strong>click to choose</strong> images</span>
+            <span class="hint" id="shots-hint"
+              >PNG, JPEG, WebP or GIF · up to 5 images, 5 MB each</span
+            >
+          </div>
+          <input type="file" id="file" accept=".png,.jpg,.jpeg,.webp,.gif" multiple hidden />
+          <ul class="thumbs" id="thumbs" aria-live="polite"></ul>
+        </div>
+
+        <div>
+          <label id="rating-label"
+            >How is Wraithgrid so far? <span class="optional">(optional)</span></label
+          >
+          <div class="stars" id="stars" role="radiogroup" aria-labelledby="rating-label">
+            <button type="button" role="radio" aria-checked="false" aria-label="1 of 5">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m12 3 2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"
+                />
+              </svg>
+            </button>
+            <button type="button" role="radio" aria-checked="false" aria-label="2 of 5">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m12 3 2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"
+                />
+              </svg>
+            </button>
+            <button type="button" role="radio" aria-checked="false" aria-label="3 of 5">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m12 3 2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"
+                />
+              </svg>
+            </button>
+            <button type="button" role="radio" aria-checked="false" aria-label="4 of 5">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m12 3 2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"
+                />
+              </svg>
+            </button>
+            <button type="button" role="radio" aria-checked="false" aria-label="5 of 5">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m12 3 2.7 5.8 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.3-.8z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="version">Wraithgrid version <span class="optional">(optional)</span></label>
+            <input
+              type="text"
+              id="version"
+              name="version"
+              maxlength="40"
+              placeholder="e.g. 1.23.0"
+            />
+          </div>
+          <div>
+            <label for="os">Operating system</label>
+            <select id="os" name="os">
+              <option>Windows</option>
+              <option>macOS</option>
+              <option>Linux</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="email">Email <span class="optional">(optional)</span></label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" />
+          <p class="hint">Only if you'd like a reply. We won't use it for anything else.</p>
+        </div>
+
+        <div class="trap" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" id="submit">Send feedback</button>
+          <p class="status" id="status" role="status"></p>
+        </div>
+      </form>
+
+      <div class="done" id="done" hidden>
+        <h2>Thanks, that's sent</h2>
+        <p>We read every message. If you left an email, we'll get back to you there.</p>
+        <button type="button" class="btn" id="again">Send more feedback</button>
+      </div>
+    </main>
+
+    <dialog id="preview" aria-label="Screenshot preview">
+      <img alt="" />
+    </dialog>
+
+    <script type="module" src="/src/feedback.ts"></script>
+  </body>
+</html>
