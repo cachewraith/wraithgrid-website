@@ -4,7 +4,6 @@ import { Faq } from './components/Faq'
 import { Features } from './components/Features'
 import { FinalCta } from './components/FinalCta'
 import { Footer } from './components/Footer'
-import { Gallery } from './components/Gallery'
 import { Hero } from './components/Hero'
 import { HowItWorks } from './components/HowItWorks'
 import { Install } from './components/Install'
@@ -12,6 +11,7 @@ import { Nav } from './components/Nav'
 import { Shortcuts } from './components/Shortcuts'
 import { Spotlights } from './components/Spotlights'
 import { Themes } from './components/Themes'
+import { Tour } from './components/Tour'
 import { DocsPage } from './components/docs/DocsPage'
 import { pageMeta } from './content'
 import { DOCS } from './docs/pages'
@@ -92,9 +92,9 @@ export function App({ path, releases = null }: Props) {
         <Hero os={os} release={release} users={users} />
         <HowItWorks />
         <Spotlights />
+        <Tour />
         <Features />
         <Themes />
-        <Gallery />
         {/* Keyed so the default tab follows the OS once it's known. */}
         <Install key={os} os={os} release={release} />
         <Shortcuts />

@@ -1,4 +1,5 @@
 /** Page copy and data. Product facts come from the app's README and WHATS-NEW; don't invent others. */
+import type { DemoPane } from './lib/demo'
 import type { PageId } from './lib/pages'
 import type { Platform, Release } from './lib/release'
 
@@ -26,63 +27,63 @@ export interface Shot {
 }
 
 export const HERO_ALT =
-  'Wraithgrid with four panes in a 2×2 grid: three claude chats (adding rate limiting to a login route, with tool cards and a code block; bumping a staging node pool with terraform; writing tests) and a Gemini CLI terminal. Each has its own account, folder and git branch. The sidebar shows the work account at 42% of its 5-hour limit and 58% of its week, and the main project’s chats as a tree.'
+  'Wraithgrid with four claude chats in a 2×2 grid in one project: rate limiting a login route with a code block, fixing a theme flash, a Terraform node-pool plan with a before/after table, and one still working on a flaky test with its running command. The sidebar lists projects and their chats, and the work account at 42% of its 5-hour limit and 58% of its week, switching to client-acme at 95%.'
 
 export const GALLERY: readonly Shot[] = [
   {
     name: 'chat',
     title: 'Chat',
-    alt: 'One claude chat zoomed: the request, steps for reading a file, installing a package, editing and running the tests, and the answer with a code block. Under the message box: the account (work), the model (Opus 5.5), effort and mode buttons, attach and Send later.',
+    alt: 'One claude chat zoomed: the request, its steps opened on a timeline with how long each took (read, search, edit with +13 −1, run the tests), then the finished answer with a code block and the turn’s time and cost. Under the message box: the account, the model (Opus 5.5), effort, mode and the branch.',
   },
   {
     name: 'slash',
     title: '/ commands',
-    alt: 'Typing /re in a chat lists matching commands: the code-review and skill-creator skills, /security-review, frontend-design and the superpowers test-driven-development skill, each with what it does.',
+    alt: 'Typing / in a chat lists that account’s slash commands and skills, each with what it does.',
   },
   {
     name: 'usage',
     title: 'Usage',
-    alt: 'The Usage screen: per account, the current session and weekly limits as bars with the percentage and reset time (one account at 91%, almost out), how many panes each has open, and what Gemini and Antigravity accounts can’t report.',
+    alt: 'The Usage screen: each account’s current session and weekly limits as bars with reset times, one account at 83% of its session in amber, then 30 days of spend per day, per project and per chat.',
   },
   {
     name: 'settings',
     title: 'Themes',
-    alt: 'Settings → Appearance: Browse community, Customize and Import theme, the five built-in themes (Wraith, Midnight, Clay, Daylight, Paper) as live previews, following the OS light or dark setting, interface size, accent and terminal colors.',
+    alt: 'Settings → Appearance: Browse community, Customize and Import theme, the eleven built-in themes (Graphite, Iris and Sand in dark and light, Wraith, Midnight, Clay, Daylight, Paper) as live previews, following the OS setting, and accent colors.',
   },
   {
     name: 'diff',
     title: 'Changes',
-    alt: 'The Changes panel open next to the grid, showing the git diff of the api-server chat: package.json and src/routes/auth.ts with added and removed lines, one untracked test file, and a commit message box with Commit all, Pull, Push and Pull request buttons.',
+    alt: 'The Changes panel beside the grid: the branch’s diff file by file with added and removed lines, a commit message box, and Commit all, Pull, Push and Pull request buttons.',
   },
   {
     name: 'scheduled',
     title: 'Scheduled',
-    alt: 'The Scheduled page: four jobs as cards, each with its project and account, the prompt, the schedule (weekdays 09:00, every 6 hours, when a limit resets, Fridays), the next run and the last result: done, waiting at a limit, or missed while one job is switched off.',
+    alt: 'The Scheduled page: jobs that run on weekdays at 09:00, every 6 hours, or when an account’s limit resets, each with its project, account, prompt, next run and last result.',
   },
   {
     name: 'mods',
     title: 'Mods',
-    alt: 'The Mods screen: the mods the claude accounts have installed as one list, each with Update, Uninstall and an on/off switch, and below them a searchable catalog of the marketplace with install counts and an Install button per mod.',
+    alt: 'The Mods screen: installed plugins with on/off switches and Add to all accounts, and a marketplace browser sorted by installs.',
   },
   {
     name: 'accounts',
     title: 'Accounts',
-    alt: 'The Accounts page: five accounts running claude, gemini or agy, grouped into a Work folder, each with its config folder, login state and open panes. One claude account still needs to sign in and shows a Login button.',
+    alt: 'Settings → Accounts: Claude Code, Codex and Antigravity logins, grouped in folders, each with its sign-in state and open panes; the Antigravity one still needs to sign in.',
   },
   {
     name: 'palette',
     title: 'Search',
-    alt: 'The search palette (Ctrl+Shift+P) listing every pane of the work account across projects, with its folder, branch and status.',
+    alt: 'The search palette (Ctrl+Shift+P): open chats with their account, project, branch and status, and app commands.',
   },
   {
     name: 'new-pane',
-    title: 'New chat',
-    alt: 'The New chat dialog: the account to use (claude, gemini and agy accounts with their plans), the project’s folder with its git branch and recent folders, More options, and Start chat.',
+    title: 'First screen',
+    alt: 'A new chat’s first screen: the message box near the top, the folder and branch, uncommitted files with Review and Commit, the latest commits, earlier chats in this folder, and starters such as Explain this repo and Write tests.',
   },
   {
     name: 'grid-light',
     title: 'Light theme',
-    alt: 'The same four-pane grid in the Daylight theme.',
+    alt: 'The same four-chat grid in the Daylight theme.',
   },
 ]
 
@@ -119,7 +120,7 @@ export const FEATURE_GROUPS: readonly FeatureGroup[] = [
   {
     id: 'private',
     title: 'Private and yours',
-    blurb: 'Separate logins, no telemetry, and a look you choose.',
+    blurb: 'Separate logins, counts-only statistics you can switch off, and a look you choose.',
   },
 ]
 
@@ -132,7 +133,7 @@ export interface Feature {
 export const FEATURES: readonly Feature[] = [
   {
     title: 'A chat for every agent',
-    body: 'Claude Code, Codex and Antigravity open as a chat, like Claude or ChatGPT desktop: answers that blur in word by word, steps with diffs, inline approvals, Claude’s questions as options to pick, attached files. While it thinks, the chat’s own logo pops and turns. The official CLI still does the work underneath; other CLIs open as terminals.',
+    body: 'Claude Code, Codex and Antigravity open as a chat, like Claude or ChatGPT desktop: answers that blur in word by word, steps with diffs, inline approvals, Claude’s questions as options to pick, attached files. While it thinks, the chat’s own logo pops and turns. The official CLI still does the work underneath.',
     group: 'chat',
   },
   {
@@ -177,17 +178,17 @@ export const FEATURES: readonly Feature[] = [
   },
   {
     title: 'Themes, yours too',
-    body: 'Five built-in themes (Wraith, Midnight, Clay, Daylight, Paper) that differ in shape and depth too. Customize… edits any of them live over the whole app, and Browse community… installs themes others share on GitHub. Ctrl+= and Ctrl+- make the whole app bigger or smaller.',
+    body: 'Eleven built-in themes: Graphite, Iris and Sand in dark and light, plus Wraith, Midnight, Clay, Daylight and Paper, which differ in shape and depth too. Customize… edits any of them live over the whole app, and Browse community… installs themes others share on GitHub. Ctrl+= and Ctrl+- make the whole app bigger or smaller.',
     group: 'private',
   },
   {
-    title: 'Seven agent CLIs',
-    body: 'Each account picks the CLI its panes run: Claude Code, Codex, Gemini CLI, Antigravity, opencode, Cursor Agent or Copilot CLI. Mix them in one grid. Wraithgrid finds them on your PATH, or you set the path.',
+    title: 'Three agent CLIs',
+    body: 'Each account picks the CLI its panes run: Claude Code, Codex or Antigravity. Mix them in one grid. Wraithgrid finds them on your PATH, or you set the path.',
     group: 'chat',
   },
   {
     title: 'Logins stay separate',
-    body: 'Every account gets its own config folder, so claude and gemini logins and history never touch another account. The Accounts page groups them in folders, and Add account signs in or reuses the login already in ~/.claude or ~/.codex. Instructions and skills can still be one per provider.',
+    body: 'Every account gets its own config folder, so its settings and history never touch another account’s, and every claude account keeps its own login. The Accounts page groups them in folders, and Add account signs in or reuses the login already in ~/.claude or ~/.codex. Instructions and skills can still be one per provider.',
     group: 'private',
   },
   {
@@ -232,7 +233,7 @@ export const FEATURES: readonly Feature[] = [
   },
   {
     title: 'Your code stays yours',
-    body: 'No telemetry. Your free Wraithgrid account only signs you in; it never sees your agent logins, code or chats. Wraithgrid never reads, copies or proxies what is inside the account folders; it only points each CLI at one.',
+    body: 'Your free Wraithgrid account only signs you in; it never sees your agent logins, code or chats. Wraithgrid never reads, copies or proxies what is inside the account folders; it only points each CLI at one. Usage statistics (since v2.14) are counts only, never prompts, code, file names or output, and Settings → Data and storage turns them off.',
     group: 'private',
   },
 ]
@@ -253,7 +254,7 @@ export const SPOTLIGHTS: readonly Spotlight[] = [
     title: 'A proper chat, with the official CLI underneath',
     body: 'Claude Code, Codex and Antigravity open as a chat, like Claude or ChatGPT desktop. The official CLI still does the work, headless, with your account and folder.',
     points: [
-      'Answers stream in word by word, with each step and its diff',
+      'Answers stream in word by word; steps run down a timeline, then fold to one line',
       'Approve tools inline, and answer Claude’s questions one tab at a time',
       'Model, effort and mode under the message box; Shift+Tab steps through modes',
       'Type / for skills and commands, @ for files, or Reply to part of an answer',
@@ -316,15 +317,137 @@ export const STEPS: readonly Step[] = [
   },
 ]
 
-/** The agent CLIs Wraithgrid runs, as named in the app. */
-export const AGENT_CLIS: readonly string[] = [
-  'Claude Code',
-  'Codex',
-  'Gemini CLI',
-  'Antigravity',
-  'opencode',
-  'Cursor Agent',
-  'Copilot CLI',
+export interface Spec {
+  label: string
+  value: string
+  note: string
+}
+
+/** The facts under the hero's live grid. Each one is stated elsewhere on the page. */
+export const SPECS: readonly Spec[] = [
+  { label: 'CLIs', value: '3 agent CLIs', note: 'run unchanged' },
+  { label: 'Logins', value: 'One login folder', note: 'per account' },
+  { label: 'Host', value: '~5 MB', note: 'Rust host while idle' },
+  { label: 'License', value: 'MIT', note: 'licensed, free' },
+]
+
+/** The hero's live grid (lib/demo.ts): chat panes as the app shows them. Only Claude Code,
+    Codex and Antigravity open as chats, and only Claude asks before a tool. */
+export const DEMO_PANES: readonly DemoPane[] = [
+  {
+    logo: 'claude',
+    title: 'Rate-limit /login',
+    account: 'work',
+    branch: 'feat/login-limit',
+    prompt: 'Rate-limit POST /login: five attempts a minute per IP',
+    steps: [
+      ['Read', 'src/routes/auth.ts'],
+      ['Ran', 'pnpm add express-rate-limit'],
+      ['Edited', 'src/routes/auth.ts +13 −1'],
+      ['Ran', 'pnpm test auth'],
+    ],
+    answer:
+      'Done. `/login` now allows five attempts a minute per IP; the sixth gets a `429`. All 23 auth tests pass.',
+  },
+  {
+    logo: 'codex',
+    title: 'Fix the theme flash',
+    account: 'personal',
+    branch: 'fix/theme-flash',
+    prompt: 'The settings page flashes white before going dark',
+    steps: [
+      ['Searched', '"useTheme" in src'],
+      ['Read', 'src/app/layout.tsx'],
+      ['Edited', 'src/app/layout.tsx +11 −1'],
+    ],
+    answer:
+      'The theme was read in a `useEffect`, after the first paint. An inline script in `<head>` now sets it before anything is drawn.',
+  },
+  {
+    logo: 'claude',
+    title: 'Move staging to n2',
+    account: 'client-acme',
+    branch: 'infra/n2-pool',
+    prompt: 'Move the staging cluster to the new n2 node pool',
+    steps: [
+      ['Read', 'terraform/staging/nodes.tf'],
+      ['Edited', 'terraform/staging/nodes.tf +6 −2'],
+      ['Ran', 'terraform plan -out=staging.plan'],
+    ],
+    answer:
+      'The plan adds the n2 pool before destroying n1, so pods can move over first. Apply `staging.plan` now?',
+    needsYou: true,
+  },
+  {
+    logo: 'agy',
+    title: 'Flaky sync test',
+    account: 'oss',
+    branch: 'test/sync-queue',
+    prompt: 'One test in the sync suite is flaky. Find it and fix it',
+    steps: [
+      ['Ran', 'flutter test test/sync ×20'],
+      ['Read', 'lib/sync/merge.dart'],
+      ['Edited', 'lib/sync/merge.dart +4 −1'],
+      ['Ran', 'flutter test test/sync ×20'],
+    ],
+    answer:
+      'The merge stamped edits with `DateTime.now()` twice, so a tick in between failed the test. It reads the clock once now: 20 runs, all green.',
+  },
+]
+
+export interface HeroTab {
+  /** For 'grid-dark' the light theme shows 'grid-light' instead. */
+  shot: ShotName
+  label: string
+  caption: string
+}
+
+/** The product viewer under the hero headline: one screenshot per tab. */
+export const HERO_TABS: readonly HeroTab[] = [
+  {
+    shot: 'grid-dark',
+    label: 'Grid',
+    caption: 'Four chats in one project, each on its own account, folder and branch.',
+  },
+  {
+    shot: 'new-pane',
+    label: 'First screen',
+    caption: 'A new chat starts from its folder: uncommitted files, latest commits, earlier chats.',
+  },
+  {
+    shot: 'slash',
+    label: '/ commands',
+    caption: 'Type / for the account’s skills and commands, each with what it does.',
+  },
+  {
+    shot: 'palette',
+    label: 'Search',
+    caption: 'Ctrl+Shift+P finds any chat in any project, or runs an app command.',
+  },
+  {
+    shot: 'accounts',
+    label: 'Accounts',
+    caption:
+      'Claude Code, Codex and Antigravity logins, grouped, with sign-in state and open panes.',
+  },
+  {
+    shot: 'mods',
+    label: 'Mods',
+    caption: 'Install a claude mod once and every claude account has it.',
+  },
+]
+
+export interface Provider {
+  name: string
+  /** A file in public/logos. */
+  logo: 'claude' | 'codex' | 'agy'
+}
+
+/** The "Works with" strip, in the app's order. */
+export const PROVIDERS: readonly Provider[] = [
+  { name: 'Claude Code', logo: 'claude' },
+  { name: 'Codex', logo: 'codex' },
+  { name: 'Antigravity', logo: 'agy' },
 ]
 
 export interface PaneExample {
@@ -351,8 +474,8 @@ export const HOW_EXAMPLES: readonly PaneExample[] = [
   {
     pane: 'web-app',
     account: 'personal',
-    env: 'GEMINI_CLI_HOME=~/.wraithgrid/accounts/personal',
-    cli: 'gemini',
+    env: 'CODEX_HOME=~/.wraithgrid/accounts/personal',
+    cli: 'codex',
   },
 ]
 
@@ -382,7 +505,7 @@ export interface Faq {
 export const FAQS: readonly Faq[] = [
   {
     q: 'Is Wraithgrid official?',
-    a: 'No. It is an independent project, not affiliated with Anthropic, Google, OpenAI, GitHub or Cursor. It runs the official agent CLIs unchanged.',
+    a: 'No. It is an independent project, not affiliated with Anthropic, OpenAI or Google. It runs the official agent CLIs unchanged.',
   },
   {
     q: 'Do I need a Wraithgrid account?',
@@ -390,11 +513,11 @@ export const FAQS: readonly Faq[] = [
   },
   {
     q: 'Does it see my login or my code?',
-    a: 'No. For each pane it points the CLI at that account’s folder through the CLI’s own variable (CLAUDE_CONFIG_DIR, GEMINI_CLI_HOME, CODEX_HOME, CURSOR_CONFIG_DIR or COPILOT_HOME) and starts it. It never reads, copies or proxies anything inside those folders, except one conversation when you continue a chat as another account yourself.',
+    a: 'No. For each pane it points the CLI at that account’s folder through the CLI’s own variable (CLAUDE_CONFIG_DIR or CODEX_HOME) and starts it. It never reads, copies or proxies anything inside those folders, except one conversation when you continue a chat as another account yourself.',
   },
   {
     q: 'Does every CLI keep a separate login per account?',
-    a: 'Claude and Gemini accounts do. Antigravity and opencode have no per-account folder, so their accounts share one login on a computer. Codex, Cursor and Copilot keep settings and history per account, but may keep the sign-in in the system keyring, and then their accounts share it too.',
+    a: 'Claude accounts do. Codex keeps settings and history per account, but may keep the sign-in in the system keyring, and then its accounts share it. Antigravity has no per-account folder and keeps its Google sign-in in the keyring, so its accounts share one login on a computer.',
   },
   {
     q: 'Does it work with claude mods?',
@@ -410,11 +533,11 @@ export const FAQS: readonly Faq[] = [
   },
   {
     q: 'Can I chat with an agent instead of using its terminal?',
-    a: 'Yes. Claude Code, Codex and Antigravity (agy) always open as a chat: streamed answers, steps, inline approvals and a model, effort and mode picker. It runs the official CLI headless with your account and folder. agy can’t ask before a tool in a chat, so it says what it skipped and how to allow it. Gemini CLI, opencode, Cursor and Copilot open as terminals, as do plain shells and panes on another machine.',
+    a: 'Yes. Claude Code, Codex and Antigravity (agy) always open as a chat: streamed answers, steps, inline approvals and a model, effort and mode picker. It runs the official CLI headless with your account and folder. agy can’t ask before a tool in a chat, so it says what it skipped and how to allow it. Plain shells and panes on another machine open as terminals.',
   },
   {
     q: 'Do I need a terminal to sign in?',
-    a: 'Not for claude (since v1.12) or codex (since v1.15): Login on an account opens a dialog that runs the CLI’s own sign-in in that account’s folder. For claude, open the sign-in page and paste the code if it shows one; for codex, enter the one-time code on the page. Other CLIs still sign in from a terminal the first time a pane starts.',
+    a: 'Not for claude (since v1.12) or codex (since v1.15): Login on an account opens a dialog that runs the CLI’s own sign-in in that account’s folder. For claude, open the sign-in page and paste the code if it shows one; for codex, enter the one-time code on the page. Antigravity asks you to sign in with Google the first time it starts.',
   },
   {
     q: 'Can I carry on a chat on another account when I hit a limit?',

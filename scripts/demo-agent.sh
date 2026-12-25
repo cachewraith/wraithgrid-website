@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Stand-in for claude / gemini / agy in scripts/screenshots.cjs: prints a scripted session
-# for the pane's folder, then waits. api-server keeps a spinner going so it reads as running.
+# Stand-in for every agent CLI in scripts/screenshots.cjs (claude, codex, agy, …), so
+# the app never finds a real one. Chat panes get claude's stream-json handshake and a scripted
+# reply; terminal panes get a scripted session for the pane's folder.
 cli=$(basename "$0")
 [ "$1" = "--version" ] && { echo "2.4.1 ($cli)"; exit 0; }
 # `claude plugin list`: what the Mods screen asks each account for. The catalog is the eight
@@ -39,6 +40,34 @@ if [[ " $* " == *" --input-format "* ]]; then
   models="[{\"value\":\"default\",\"displayName\":\"Default (recommended)\",\"description\":\"Opus 5.5 · Best for everyday, complex tasks\",\"supportsAutoMode\":true,\"supportsEffort\":true,\"supportedEffortLevels\":$efforts},{\"value\":\"sonnet\",\"displayName\":\"Sonnet 5.5\",\"description\":\"Most efficient for simpler tasks\",\"supportsEffort\":true,\"supportedEffortLevels\":$efforts},{\"value\":\"haiku\",\"displayName\":\"Haiku 5.5\",\"description\":\"Fastest for quick answers\",\"supportsEffort\":true,\"supportedEffortLevels\":$efforts}]"
   cmd() { printf '{"name":"%s","description":"%s","argumentHint":"%s","aliases":[],"builtin":%s}' "$1" "$2" "$3" "$4"; }
   commands="[$(cmd superpowers:brainstorming '(superpowers) Explore an idea before you build it' '<idea>' false),$(cmd superpowers:writing-plans '(superpowers) Write a step-by-step plan for a feature' '<feature>' false),$(cmd superpowers:test-driven-development '(superpowers) Red, green, refactor with tests first' '' false),$(cmd code-review:code-review '(code-review) Review the current changes with several agents' '' false),$(cmd frontend-design:frontend-design '(frontend-design) Design and build a distinctive interface' '<screen>' false),$(cmd skill-creator:skill-creator '(skill-creator) Create or improve a skill' '' false),$(cmd compact 'Clear conversation history but keep a summary in context' '<instructions>' true),$(cmd init 'Write a CLAUDE.md for this project' '' true),$(cmd security-review 'Review the pending changes for security issues' '' true),$(cmd doctor 'Check the claude installation' '' true)]"
+  n=0
+  # One assistant message streamed in parts ($@: JSON string bodies, already escaped).
+  text() {
+    n=$((n + 1))
+    say "{\"type\":\"stream_event\",\"event\":{\"type\":\"message_start\",\"message\":{\"id\":\"m$n\"}},\"parent_tool_use_id\":null}"
+    for part in "$@"; do
+      say "{\"type\":\"stream_event\",\"event\":{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"$part\"}},\"parent_tool_use_id\":null}"
+      sleep 0.03
+    done
+    say "{\"type\":\"assistant\",\"message\":{\"id\":\"m$n\",\"content\":[{\"type\":\"text\",\"text\":\"(full copy)\"}]},\"parent_tool_use_id\":null}"
+  }
+  # A tool call ($1 id, $2 name, $3 input JSON), its result when given ($4), then a pause ($5).
+  tool() {
+    say "{\"type\":\"assistant\",\"message\":{\"id\":\"t$1\",\"content\":[{\"type\":\"tool_use\",\"id\":\"$1\",\"name\":\"$2\",\"input\":$3}]},\"parent_tool_use_id\":null}"
+    [ -n "$4" ] && say "{\"type\":\"user\",\"message\":{\"role\":\"user\",\"content\":[{\"type\":\"tool_result\",\"tool_use_id\":\"$1\",\"content\":\"$4\"}]},\"parent_tool_use_id\":null}"
+    sleep "${5:-0.4}"
+  }
+  # The hero shot's one busy chat: a few steps land, then the last command keeps running.
+  flaky() {
+    text "I'll run the whole suite a few times to catch the flaky one."
+    tool f1 Bash '{"command":"flutter test --reporter compact","description":"Run the full suite"}' '00:41 +212 -1: test/sync/merge_test.dart: merges edits made offline [E]'
+    tool f2 Read '{"file_path":"test/sync/merge_test.dart"}' 'Read 88 lines'
+    tool f3 Grep '{"pattern":"DateTime.now","path":"lib/sync"}' 'lib/sync/merge.dart:41'
+    text 'Found it: the merge stamps edits with `DateTime.now()` twice, so the test fails when the clock ticks in between. ' 'I will pass one clock through instead.'
+    tool f4 Edit '{"file_path":"lib/sync/merge.dart","old_string":"final at = DateTime.now();","new_string":"final at = clock.now();"}' 'Updated lib/sync/merge.dart'
+    tool f5 Bash '{"command":"for i in $(seq 20); do flutter test test/sync || break; done","description":"Run the sync tests 20 times"}'
+    while read -r _; do :; done  # until the app stops the chat
+  }
   while IFS= read -r line; do
     case "$line" in
     *'"subtype":"initialize"'*)
@@ -50,6 +79,7 @@ if [[ " $* " == *" --input-format "* ]]; then
       say "{\"type\":\"system\",\"subtype\":\"status\",\"status\":null,\"permissionMode\":\"$mode\",\"session_id\":\"$sid\"}" ;;
     *'"subtype":'*)
       say "{\"type\":\"control_response\",\"response\":{\"subtype\":\"success\",\"request_id\":\"$(field request_id "$line")\"}}" ;;
+    *'"type":"user"'*flaky*) flaky ;;
     *'"type":"user"'*)
       say '{"type":"stream_event","event":{"type":"message_start","message":{"id":"m1"}},"parent_tool_use_id":null}'
       say '{"type":"stream_event","event":{"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"On it."}},"parent_tool_use_id":null}'
@@ -77,16 +107,6 @@ api-server)
     printf '\r\e[2K%s%s Writing tests…%s %s(%ss · esc to interrupt)%s' "$O" "${frames[i%8]}" "$R" "$D" "$s" "$R"
     i=$((i+1)); [ $((i%3)) = 0 ] && s=$((s+1)); sleep 0.3
   done ;;
-web-app)
-  printf '%s ███ GEMINI%s\n\n' "$BL" "$R"
-  user "Why does the settings page flash on load?"
-  printf ' %s✓%s  %sSearchText%s \x27useTheme\x27 in src  %s→ 6 matches%s\n' "$G" "$R" "$B" "$R" "$D" "$R"
-  printf ' %s✓%s  %sReadFile%s src/app/providers.tsx\n' "$G" "$R" "$B" "$R"
-  printf ' %s✓%s  %sEdit%s src/app/layout.tsx  %s+9%s\n\n' "$G" "$R" "$B" "$R" "$G" "$R"
-  printf '%s✦%s The theme was read in %suseEffect%s, so the first paint used the\n  default. It is now set by an inline script before React hydrates.\n\n' "$M" "$R" "$BL" "$R"
-  printf '%s>%s %sType your message or @path/to/file%s\n\n' "$BL" "$R" "$D" "$R"
-  printf '%s~/code/web-app (main*) · gemini-2.5-pro%s\n' "$D" "$R"
-  while read -r _; do :; done ;;
 infra)
   user "Bump the staging cluster to the new node pool"
   tool Read "terraform/staging/main.tf"; res "Read 211 lines"

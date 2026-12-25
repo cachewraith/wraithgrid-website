@@ -9,8 +9,7 @@ export function FinalCta({ os, release }: { os: OS; release: Release | null }) {
   return (
     <section className="section final" aria-labelledby="final-title">
       <div className="container">
-        <div className="final-card" data-reveal="">
-          <div className="final-grid" aria-hidden="true" />
+        <div className="final-card">
           <h2 id="final-title">Open your first grid</h2>
           <p>
             Free for Windows, macOS and Linux. Install one agent CLI, add an account, open a

@@ -16,7 +16,7 @@ export function Footer() {
             <span>Wraithgrid</span>
           </a>
           <p>
-            Every agent session you run, side by side. Free and open source, for Windows, macOS and
+            All your coding agents, side by side. Free and open source, for Windows, macOS and
             Linux.
           </p>
         </div>
@@ -82,10 +82,12 @@ export function Footer() {
       </div>
       <div className="container footer-notes">
         <p>
-          No tracking: this site has no analytics, trackers or cookies, and the app has no
-          telemetry.
+          This site has no analytics, trackers or cookies. The app’s usage statistics are counts
+          only, and Settings → Data and storage turns them off.
         </p>
-        <p>Wraithgrid is an independent project, not affiliated with Anthropic or Google.</p>
+        <p>
+          Wraithgrid is an independent project, not affiliated with Anthropic, OpenAI or Google.
+        </p>
       </div>
     </footer>
   )

@@ -1,88 +1,89 @@
-/* Design tokens, taken from the Wraithgrid app (src/renderer/styles/tokens.css): neutral greys,
-   quiet borders, a monochrome primary button, and the violet accent kept for links, labels and
-   focus. Dark is the default; public/theme-init.js sets data-theme="light" before first paint
-   when the visitor (or their OS) prefers it. */
+/* Design tokens. The page is quiet so the product can be loud: the hero is the app running (a
+   live grid of chat panes), everything else is near-black, hairlines, real screenshots and one
+   solid neutral button. Color is kept for state (working green, needs-you amber) and provider
+   marks; violet only for links and focus. Dark is the default; public/theme-init.js sets
+   data-theme="light" before first paint when the visitor (or their OS) prefers it. */
 :root {
   color-scheme: dark;
 
-  --bg: #121212;
-  --bg2: #171717;
-  --panel: #1a1a1a;
-  --raise: #262626;
-  --line: #262626;
-  --line-strong: #363636;
-  --text: #ededed;
-  --muted: #a8a8a8;
-  --faint: #8a8a8a;
-  --accent: #7c5cff;
-  --accent-text: #a996ff;
-  --accent-soft: rgb(124 92 255 / 14%);
-  --solid: #ededed;
+  --bg: #09090a;
+  --bg2: #0e0e10;
+  --panel: #111113;
+  --panel-head: #151518;
+  --raise: #1c1c20;
+  --line: #222226;
+  --line-strong: #34343a;
+  --text: #ececee;
+  --muted: #a0a0a8;
+  --faint: #74747c;
+  --accent: #8b6cff;
+  --accent-text: #ad9bff;
+  --accent-soft: rgb(139 108 255 / 16%);
+  --solid: #ececee;
   --solid-hover: #ffffff;
-  --on-solid: #121212;
+  --on-solid: #09090a;
   --ok: #4ade80;
   --warn: #fbbf24;
   --danger: #f87171;
-  --terminal: #161616;
-  --focus: #a996ff;
-  --nav-bg: rgb(18 18 18 / 72%);
-  --grid-line: rgb(255 255 255 / 4.5%);
+  --terminal: #0e0e10;
+  --bubble: #222227;
+  --focus: #ad9bff;
+  --nav-bg: rgb(9 9 10 / 78%);
 
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
-  --shadow-lg: 0 24px 64px -16px rgb(0 0 0 / 60%), 0 0 0 1px rgb(255 255 255 / 3%);
-  --highlight: inset 0 1px 0 rgb(255 255 255 / 5%);
+  --shadow-sm: none;
+  --shadow-lg: 0 40px 80px -40px rgb(0 0 0 / 80%);
+  --highlight: none;
 
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --fast: 160ms;
-  --slow: 600ms;
+  --fast: 150ms;
+  --slow: 500ms;
 
   --radius-sm: 6px;
-  --radius: 10px;
-  --radius-lg: 16px;
+  --radius: 8px;
+  --radius-lg: 12px;
   --container: 1200px;
+  --container-wide: 1440px;
   --gutter: 20px;
-  --nav-h: 60px;
+  --nav-h: 56px;
   --section-y: 80px;
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
 
-  --bg: #ffffff;
-  --bg2: #fafaf9;
+  --bg: #fbfbfa;
+  --bg2: #f4f4f2;
   --panel: #ffffff;
-  --raise: #f0f0ee;
-  --line: #e8e8e5;
-  --line-strong: #d6d6d2;
-  --text: #171717;
-  --muted: #4a4a4a;
-  --faint: #6b6b6b;
+  --panel-head: #f7f7f5;
+  --raise: #efefec;
+  --line: #e6e6e2;
+  --line-strong: #d2d2cc;
+  --text: #111113;
+  --muted: #52525a;
+  --faint: #76767e;
   --accent: #6a4cf0;
   --accent-text: #5a3de0;
-  --accent-soft: rgb(106 76 240 / 9%);
-  --solid: #171717;
+  --accent-soft: rgb(106 76 240 / 10%);
+  --solid: #111113;
   --solid-hover: #000000;
   --on-solid: #ffffff;
-  --ok: #15803d;
-  --warn: #a16207;
+  --ok: #16a34a;
+  --warn: #b45309;
   --danger: #b91c1c;
   --terminal: #ffffff;
+  --bubble: #efefec;
   --focus: #5a3de0;
-  --nav-bg: rgb(255 255 255 / 76%);
-  --grid-line: rgb(0 0 0 / 5%);
-
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 6%);
-  --shadow-lg: 0 24px 64px -20px rgb(0 0 0 / 18%), 0 0 0 1px rgb(0 0 0 / 3%);
-  --highlight: inset 0 1px 0 rgb(255 255 255 / 70%);
+  --nav-bg: rgb(251 251 250 / 82%);
+  --shadow-lg: 0 40px 80px -48px rgb(0 0 0 / 25%);
 }
 
 @media (min-width: 720px) {
   :root {
     --gutter: 32px;
-    --section-y: 120px;
+    --section-y: 112px;
   }
 }

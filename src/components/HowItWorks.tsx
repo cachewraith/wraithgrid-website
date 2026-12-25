@@ -17,7 +17,7 @@ export function HowItWorks() {
 
         <ol className="steps">
           {STEPS.map((s, i) => (
-            <li key={s.title} className="step card" data-reveal="">
+            <li key={s.title} className="step">
               <span className="step-num" aria-hidden="true">
                 {String(i + 1).padStart(2, '0')}
               </span>
@@ -27,7 +27,7 @@ export function HowItWorks() {
           ))}
         </ol>
 
-        <div className="runs-wrap" data-reveal="">
+        <div className="runs-wrap">
           <div className="runs-intro">
             <h3>What a pane actually runs</h3>
             <p>
@@ -36,11 +36,6 @@ export function HowItWorks() {
             </p>
           </div>
           <div className="runs" role="table" aria-label="What each pane runs">
-            <div className="runs-bar" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </div>
             <div className="runs-row runs-headrow" role="row">
               <span role="columnheader">Pane</span>
               <span role="columnheader">Account</span>
@@ -57,10 +52,8 @@ export function HowItWorks() {
             ))}
           </div>
           <p className="runs-note">
-            Codex, Cursor and Copilot get <code>CODEX_HOME</code>, <code>CURSOR_CONFIG_DIR</code> or{' '}
-            <code>COPILOT_HOME</code> the same way. Wraithgrid never reads, copies or proxies
-            anything in those folders. Antigravity and opencode have no per-account folder, so their
-            accounts on one computer share a single login.
+            Wraithgrid never reads, copies or proxies anything in those folders. Antigravity has no
+            per-account folder, so its accounts on one computer share a single login.
           </p>
         </div>
       </div>

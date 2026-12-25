@@ -1,6 +1,7 @@
 /**
- * The app's five built-in themes, for the theme cards on the page and in the docs. Copied
- * from the app (src/shared/themes.ts, v1.11): only the colors a card draws.
+ * The app's eleven built-in themes, for the theme cards on the page and in the docs. Copied
+ * from the app (src/shared/themes.ts, v2.15; Graphite, Iris and Sand are wg-* there): only the
+ * colors a card draws.
  */
 export interface AppTheme {
   id: string
@@ -20,10 +21,100 @@ export interface AppTheme {
 
 export const APP_THEMES: readonly AppTheme[] = [
   {
+    id: 'graphite-dark',
+    name: 'Graphite',
+    mode: 'dark',
+    tagline: 'Neutral graphite, blue accent. New installs start here.',
+    colors: {
+      frame: '#151516',
+      sidebar: '#151516',
+      bg: '#1f2021',
+      raised: '#323334',
+      text: '#f2f3f5',
+      faint: '#9c9d9f',
+      accent: '#3874cc',
+    },
+  },
+  {
+    id: 'graphite-light',
+    name: 'Graphite Light',
+    mode: 'light',
+    tagline: 'Soft grey sidebar, blue accent. The light default.',
+    colors: {
+      frame: '#eaeaec',
+      sidebar: '#eaeaec',
+      bg: '#fdfdfd',
+      raised: '#f0f0f0',
+      text: '#1d1e1f',
+      faint: '#626365',
+      accent: '#3370c7',
+    },
+  },
+  {
+    id: 'iris-dark',
+    name: 'Iris',
+    mode: 'dark',
+    tagline: 'Cool grey, violet accent.',
+    colors: {
+      frame: '#151419',
+      sidebar: '#151419',
+      bg: '#201f24',
+      raised: '#333237',
+      text: '#f3f3f5',
+      faint: '#9c9ca5',
+      accent: '#7757e1',
+    },
+  },
+  {
+    id: 'iris-light',
+    name: 'Iris Light',
+    mode: 'light',
+    tagline: 'Lavender-grey, violet accent.',
+    colors: {
+      frame: '#eae9f1',
+      sidebar: '#eae9f1',
+      bg: '#fdfdff',
+      raised: '#f0f0f2',
+      text: '#1e1d24',
+      faint: '#63626c',
+      accent: '#7352dc',
+    },
+  },
+  {
+    id: 'sand-dark',
+    name: 'Sand',
+    mode: 'dark',
+    tagline: 'Warm brown-black, rust accent.',
+    colors: {
+      frame: '#191410',
+      sidebar: '#191410',
+      bg: '#241f1a',
+      raised: '#37322d',
+      text: '#f5f3f1',
+      faint: '#a59b92',
+      accent: '#b8542a',
+    },
+  },
+  {
+    id: 'sand-light',
+    name: 'Sand Light',
+    mode: 'light',
+    tagline: 'Warm off-white, rust accent.',
+    colors: {
+      frame: '#f0e9e3',
+      sidebar: '#f0e9e3',
+      bg: '#fefdfb',
+      raised: '#f1f0ed',
+      text: '#231d17',
+      faint: '#6b6158',
+      accent: '#b35025',
+    },
+  },
+  {
     id: 'wraith',
     name: 'Wraith',
     mode: 'dark',
-    tagline: 'Neutral grey, violet accent. The default.',
+    tagline: 'Neutral grey, violet accent. The classic default.',
     colors: {
       frame: '#121212',
       sidebar: '#171717',

@@ -94,3 +94,73 @@ export function internalLinks(pages: readonly DocPage[]): string[] {
     parseInline(t).flatMap((i) => (i.t === 'link' && i.href.startsWith('/') ? [i.href] : [])),
   )
 }
+
+export interface DocGroup {
+  title: string
+  slugs: readonly string[]
+}
+
+/** The pages of each group, in the group's order; slugs with no page are skipped. */
+export function groupPages<T extends { slug: string }>(
+  groups: readonly DocGroup[],
+  pages: readonly T[],
+): { title: string; pages: T[] }[] {
+  return groups.map((g) => ({
+    title: g.title,
+    pages: g.slugs.flatMap((s) => pages.filter((p) => p.slug === s)),
+  }))
+}
+
+/** The group a page is in, for the breadcrumb. */
+export function groupOf(groups: readonly DocGroup[], slug: string): string | null {
+  return groups.find((g) => g.slugs.includes(slug))?.title ?? null
+}
+
+/** All the words a reader reads on a page (inline markers stripped). */
+function pageText(page: DocPage): string {
+  const blocks = page.sections.flatMap((s) => [
+    s.title,
+    ...s.blocks.flatMap((b) => {
+      if ('p' in b) return [b.p]
+      if ('list' in b) return [...b.list]
+      if ('steps' in b) return [...b.steps]
+      if ('note' in b) return [b.note]
+      if ('table' in b) return [...b.table.head, ...b.table.rows.flat()]
+      if ('code' in b) return [b.code]
+      return []
+    }),
+  ])
+  return [page.title, page.description, ...blocks].join(' ')
+}
+
+/** Minutes to read a page at 220 words a minute, at least 1. */
+export function readingMinutes(page: DocPage): number {
+  const words = pageText(page).split(/\s+/).filter(Boolean).length
+  return Math.max(1, Math.round(words / 220))
+}
+
+export interface DocMatch<T> {
+  page: T
+  /** Sections whose title matches; empty when only the page's own name does. */
+  sections: { id: string; title: string }[]
+}
+
+/**
+ * The sidebar filter: pages whose name, title or description has every word of the query, and
+ * the sections whose title does. Case-insensitive; an empty query matches nothing.
+ */
+export function filterDocs<T extends DocPage>(pages: readonly T[], query: string): DocMatch<T>[] {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean)
+  if (words.length === 0) return []
+  const hit = (s: string) => {
+    const low = s.toLowerCase()
+    return words.every((w) => low.includes(w))
+  }
+  return pages.flatMap((page) => {
+    const sections = page.sections
+      .filter((s) => hit(s.title))
+      .map((s) => ({ id: s.id, title: s.title }))
+    const own = hit(`${page.nav} ${page.title} ${page.description}`)
+    return own || sections.length > 0 ? [{ page, sections }] : []
+  })
+}

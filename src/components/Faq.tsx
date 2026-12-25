@@ -26,7 +26,7 @@ export function Faq() {
             </ExternalLink>
           </p>
         </div>
-        <div className="faq" data-reveal="">
+        <div className="faq">
           {FAQS.map((f) => (
             <details key={f.q}>
               <summary>
