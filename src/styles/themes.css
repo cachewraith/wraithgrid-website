@@ -1,5 +1,59 @@
 /* The app's built-in themes as cards (components/ThemeCards.tsx). One class per theme holds
    its colors: the CSP allows no inline styles. Kept equal to src/lib/app-themes.ts by a test. */
+.tc-graphite-dark {
+  --tc-frame: #151516;
+  --tc-sidebar: #151516;
+  --tc-bg: #1f2021;
+  --tc-raised: #323334;
+  --tc-text: #f2f3f5;
+  --tc-faint: #9c9d9f;
+  --tc-accent: #3874cc;
+}
+.tc-graphite-light {
+  --tc-frame: #eaeaec;
+  --tc-sidebar: #eaeaec;
+  --tc-bg: #fdfdfd;
+  --tc-raised: #f0f0f0;
+  --tc-text: #1d1e1f;
+  --tc-faint: #626365;
+  --tc-accent: #3370c7;
+}
+.tc-iris-dark {
+  --tc-frame: #151419;
+  --tc-sidebar: #151419;
+  --tc-bg: #201f24;
+  --tc-raised: #333237;
+  --tc-text: #f3f3f5;
+  --tc-faint: #9c9ca5;
+  --tc-accent: #7757e1;
+}
+.tc-iris-light {
+  --tc-frame: #eae9f1;
+  --tc-sidebar: #eae9f1;
+  --tc-bg: #fdfdff;
+  --tc-raised: #f0f0f2;
+  --tc-text: #1e1d24;
+  --tc-faint: #63626c;
+  --tc-accent: #7352dc;
+}
+.tc-sand-dark {
+  --tc-frame: #191410;
+  --tc-sidebar: #191410;
+  --tc-bg: #241f1a;
+  --tc-raised: #37322d;
+  --tc-text: #f5f3f1;
+  --tc-faint: #a59b92;
+  --tc-accent: #b8542a;
+}
+.tc-sand-light {
+  --tc-frame: #f0e9e3;
+  --tc-sidebar: #f0e9e3;
+  --tc-bg: #fefdfb;
+  --tc-raised: #f1f0ed;
+  --tc-text: #231d17;
+  --tc-faint: #6b6158;
+  --tc-accent: #b35025;
+}
 .tc-wraith {
   --tc-frame: #121212;
   --tc-sidebar: #171717;
@@ -48,27 +102,67 @@
 
 .themes {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 16px;
-  margin: 48px 0 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 20px;
+  margin: 32px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.theme-card {
-  padding: 8px 8px 14px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--bg2);
-  box-shadow: var(--highlight);
-  transition:
-    transform 240ms var(--ease-out),
-    border-color var(--fast) var(--ease);
+@media (min-width: 640px) {
+  .themes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
-.theme-card:hover {
-  border-color: var(--line-strong);
-  transform: translateY(-3px);
+.theme-card {
+  min-width: 0;
+}
+
+@media (min-width: 1000px) {
+  .section .themes {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.theme-card-extra {
+  display: flex;
+  padding: 14px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+}
+
+.theme-make {
+  display: grid;
+  align-content: end;
+  gap: 6px;
+  width: 100%;
+  min-height: 100%;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.theme-make:hover {
+  color: var(--text);
+}
+
+.theme-make-title {
+  font-weight: 600;
+}
+
+.theme-make-body {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.theme-make svg {
+  color: var(--accent-text);
+  transition: transform var(--fast) var(--ease);
+}
+
+.theme-make:hover svg {
+  transform: translateX(3px);
 }
 
 .tc-win {
@@ -136,7 +230,7 @@
 }
 
 .tc-name {
-  margin: 12px 6px 0;
+  margin: 14px 0 0;
   font-weight: 600;
 }
 
@@ -148,12 +242,19 @@
 }
 
 .tc-tag {
-  margin: 2px 6px 0;
+  margin: 2px 0 0;
   color: var(--muted);
   font-size: 14px;
 }
 
-.themes + .more-link,
-[data-reveal]:has(> .themes) + .more-link {
-  margin-top: 24px;
+/* In the docs' narrower column: four across. */
+@media (min-width: 1000px) {
+  .docs-body .themes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.docs-body .tc-tag {
+  font-size: 13.5px;
+  line-height: 1.45;
 }

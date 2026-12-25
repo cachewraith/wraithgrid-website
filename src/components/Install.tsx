@@ -81,8 +81,7 @@ function Panel({ tab, release }: { tab: InstallTab; release: Release | null }) {
       )}
       <p className="install-req">
         {tab.requirement} Needs at least one agent CLI installed: <code>claude</code>,{' '}
-        <code>codex</code>, <code>gemini</code>, <code>agy</code>, <code>opencode</code>,{' '}
-        <code>cursor-agent</code> or <code>copilot</code>.
+        <code>codex</code> or <code>agy</code>.
       </p>
     </>
   )
@@ -121,7 +120,7 @@ export function Install({ os, release }: { os: OS; release: Release | null }) {
           Kali, Fedora and Arch, on X11 or Wayland, including Hyprland and sway.
         </SectionHead>
 
-        <div className="tabs card" data-reveal="">
+        <div className="tabs">
           <div className="seg tablist" role="tablist" aria-label="Platform" onKeyDown={onKeyDown}>
             {INSTALL_TABS.map((t) => (
               <button
@@ -160,7 +159,7 @@ export function Install({ os, release }: { os: OS; release: Release | null }) {
         </div>
 
         <div className="install-more">
-          <div className="verify card" data-reveal="">
+          <div className="verify">
             <h3>Or in one line</h3>
             <p>
               On Linux or macOS, this picks the package for your system, checks it against{' '}
@@ -169,7 +168,7 @@ export function Install({ os, release }: { os: OS; release: Release | null }) {
             <CodeBlock code={INSTALL_SCRIPT} label="One-line install command" />
           </div>
 
-          <div className="verify card" data-reveal="">
+          <div className="verify">
             <h3>Verify the download</h3>
             <p>
               Every release ships a <code>SHA256SUMS.txt</code>.{' '}

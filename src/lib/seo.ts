@@ -21,7 +21,7 @@ import { REPO_URL, RELEASES_URL, SOURCE_URL } from './release'
 
 export const SITE_NAME = 'Wraithgrid'
 export const SUMMARY =
-  'Wraithgrid is a free desktop app for running many Claude Code, Codex, Gemini CLI, Antigravity, opencode, Cursor Agent and Copilot CLI sessions side by side, each with its own account, project folder and git branch. It runs on Windows, macOS and Linux.'
+  'Wraithgrid is a free desktop app for running many Claude Code, Codex and Antigravity sessions side by side, each with its own account, project folder and git branch. It runs on Windows, macOS and Linux.'
 const AUTHOR = { name: 'cachewraith', url: 'https://github.com/cachewraith' }
 
 /** Crawlers of AI search and assistant products, welcomed by name in robots.txt. */
@@ -62,7 +62,7 @@ export function buildJsonLd(site: string, version: string | null): object {
     downloadUrl: RELEASES_URL,
     installUrl: `${site}install`,
     softwareRequirements:
-      'At least one of: Claude Code (claude), Codex (codex), Gemini CLI (gemini), Antigravity CLI (agy), opencode, Cursor Agent (cursor-agent), Copilot CLI (copilot)',
+      'At least one of: Claude Code (claude), Codex (codex), Antigravity CLI (agy)',
     featureList: FEATURES.map((f) => `${f.title}: ${f.body}`),
     screenshot: [
       {
@@ -208,21 +208,18 @@ export function buildLlmsTxt(site: string, version: string | null): string {
     version
       ? `Latest release: v${version} (${REPO_URL}/releases/tag/v${version}).`
       : `Latest release: ${RELEASES_URL}.`,
-    'Free and open source (MIT). Independent project, not affiliated with Anthropic or Google.',
+    'Free and open source (MIT). Independent project, not affiliated with Anthropic, OpenAI or Google.',
     '',
     '## How it works',
     '',
     'Wraithgrid runs the official agent CLIs unchanged. For each pane it sets one environment variable that points the CLI at that account’s own config folder, so every account stays signed in at the same time:',
     '',
     '- Claude Code: `CLAUDE_CONFIG_DIR=~/.wraithgrid/accounts/<account> claude`',
-    '- Gemini CLI: `GEMINI_CLI_HOME=~/.wraithgrid/accounts/<account> gemini`',
     '- Codex: `CODEX_HOME=~/.wraithgrid/accounts/<account> codex`',
-    '- Cursor Agent: `CURSOR_CONFIG_DIR=~/.wraithgrid/accounts/<account> cursor-agent`',
-    '- Copilot CLI: `COPILOT_HOME=~/.wraithgrid/accounts/<account> copilot`',
-    '- Codex, Cursor and Copilot may keep the sign-in in the system keyring, so their accounts can share one login.',
-    '- Antigravity CLI (`agy`) and opencode have no per-account folder: all their accounts on one computer share one login.',
+    '- Codex may keep the sign-in in the system keyring, so its accounts can share one login.',
+    '- Antigravity CLI (`agy`) has no per-account folder: all its accounts on one computer share one Google login.',
     '',
-    'It never reads, copies or proxies anything inside those folders, and it has no telemetry.',
+    'It never reads, copies or proxies anything inside those folders, and its usage statistics are counts only, with an off switch.',
     '',
     '## Features',
     '',

@@ -1,4 +1,4 @@
-import { AGENT_CLIS, HERO_ALT } from '../content'
+import { PROVIDERS, SPECS } from '../content'
 import type { OS } from '../lib/os'
 import { downloadHref, releaseAnchor, type Release } from '../lib/release'
 import { docsPath } from '../lib/docs'
@@ -7,7 +7,8 @@ import { formatUsers } from '../lib/stats'
 import { sectionPath } from '../lib/sections'
 import { ExternalLink } from './ExternalLink'
 import { ArrowIcon, DownloadIcon } from './icons'
-import { Screenshot } from './Screenshot'
+import { ProviderMark } from './ProviderMark'
+import { LiveGrid } from './LiveGrid'
 
 interface Props {
   os: OS
@@ -40,73 +41,54 @@ export function PrimaryDownload({ os, release }: Pick<Props, 'os' | 'release'>) 
 }
 
 export function Hero({ os, release, users }: Props) {
+  const whatsNew = release ? `${CHANGELOG}#${releaseAnchor(release.version)}` : CHANGELOG
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="hero-bg" aria-hidden="true" />
-      <div className="container hero-copy">
-        <p className="hero-release" data-intro="1">
-          {release ? (
-            <a className="pill" href={`${CHANGELOG}#${releaseAnchor(release.version)}`}>
-              <span className="pill-tag">v{release.version}</span>
-              <span className="pill-text">See what’s new in this release</span>
+      <div className="container hero-head">
+        <div>
+          <p className="hero-release">
+            <a href={whatsNew}>
+              <span className="tag">{release ? `v${release.version}` : 'Latest'}</span>
+              <span>What’s new in this release</span>
               <ArrowIcon />
             </a>
-          ) : (
-            <a className="pill" href={CHANGELOG}>
-              <span className="pill-tag">Latest</span>
-              <span className="pill-text">See what’s new in the latest release</span>
-              <ArrowIcon />
+          </p>
+          <h1 id="hero-title">All your coding agents, side by side.</h1>
+          <p className="lede">
+            Run many Claude Code, Codex and Antigravity sessions at once. Each pane has its own
+            account, its own project folder and its own git branch.
+          </p>
+        </div>
+        <div className="hero-cta">
+          <div className="cta">
+            <PrimaryDownload os={os} release={release} />
+            <a className="btn btn-secondary btn-lg" href={docsPath('', BASE)}>
+              Read the docs
             </a>
-          )}
-        </p>
-        <h1 id="hero-title" data-intro="2">
-          Every agent session you run, <span className="h1-soft">side by side.</span>
-        </h1>
-        <p className="lede" data-intro="3">
-          Wraithgrid is a desktop app for running many Claude Code, Codex, Gemini CLI and other
-          agent sessions at once. Each pane has its own account, its own project folder and its own
-          git branch.
-        </p>
-        <div className="cta" data-intro="4">
-          <PrimaryDownload os={os} release={release} />
-          <a className="btn btn-secondary btn-lg" href={docsPath('', BASE)}>
-            Read the docs
-            <ArrowIcon />
-          </a>
-        </div>
-        <p className="hero-foot" data-intro="4">
-          <span>Windows, macOS and Linux</span>
-          <span>Free and open source</span>
-          <span>No telemetry</span>
-          {users !== null && users > 0 && (
-            <span title="People with a Wraithgrid account">{formatUsers(users)}</span>
-          )}
-        </p>
-      </div>
-      <div className="container hero-shot" data-intro="5">
-        <div className="hero-glow" aria-hidden="true" />
-        <div className="frame frame-window">
-          {/* Both themes are in the HTML and CSS shows one; the hidden one is lazy, so it
-              never loads. public/theme-init.js preloads the visible one. */}
-          <Screenshot
-            className="only-dark"
-            name="grid-dark"
-            alt={HERO_ALT}
-            sizes="(min-width: 1260px) 1200px, calc(100vw - 32px)"
-          />
-          <Screenshot
-            className="only-light"
-            name="grid-light"
-            alt={HERO_ALT}
-            sizes="(min-width: 1260px) 1200px, calc(100vw - 32px)"
-          />
+          </div>
+          <p className="hero-foot">
+            Free and open source · Windows, macOS and Linux
+            {users !== null && users > 0 && <> · {formatUsers(users)}</>}
+          </p>
         </div>
       </div>
-      <div className="container clis" data-intro="5">
-        <p className="clis-label">Runs the official CLIs, unchanged</p>
-        <ul className="clis-list">
-          {AGENT_CLIS.map((c) => (
-            <li key={c}>{c}</li>
+      <div className="container container-wide">
+        <LiveGrid />
+      </div>
+      <div className="container hero-under">
+        <ul className="providers" aria-label="Agent CLIs Wraithgrid runs">
+          {PROVIDERS.map((p) => (
+            <li key={p.name}>
+              <ProviderMark id={p.logo} size={16} />
+              {p.name}
+            </li>
+          ))}
+        </ul>
+        <ul className="facts">
+          {SPECS.map((f) => (
+            <li key={f.label}>
+              <span className="fact-value">{f.value}</span> {f.note}
+            </li>
           ))}
         </ul>
       </div>

@@ -6,10 +6,12 @@ interface Props {
   label: string
   /** A `$` before a one-line shell command; off for files and multi-line examples. */
   prompt?: boolean
+  /** Shown in a header bar over the code, with the copy button in it (the docs). */
+  title?: string
 }
 
 /** A shell command that scrolls inside itself, with a copy button that announces success. */
-export function CodeBlock({ code, label, prompt = true }: Props) {
+export function CodeBlock({ code, label, prompt = true, title }: Props) {
   const [copied, setCopied] = useState(false)
   const timer = useRef<number | undefined>(undefined)
 
@@ -33,8 +35,20 @@ export function CodeBlock({ code, label, prompt = true }: Props) {
     }
   }
 
+  const button = (
+    <button type="button" className="code-copy" onClick={() => void copy()}>
+      {copied ? <CheckIcon /> : <CopyIcon />}
+      <span className="visually-hidden">{copied ? 'Copied' : `Copy: ${label}`}</span>
+    </button>
+  )
   return (
-    <div className="code">
+    <div className={title ? 'code has-title' : 'code'}>
+      {title && (
+        <div className="code-head">
+          <span className="code-title">{title}</span>
+          {button}
+        </div>
+      )}
       <pre tabIndex={0} aria-label={label}>
         <code>
           {prompt ? (
@@ -45,10 +59,7 @@ export function CodeBlock({ code, label, prompt = true }: Props) {
           {code}
         </code>
       </pre>
-      <button type="button" className="code-copy" onClick={() => void copy()}>
-        {copied ? <CheckIcon /> : <CopyIcon />}
-        <span className="visually-hidden">{copied ? 'Copied' : `Copy: ${label}`}</span>
-      </button>
+      {!title && button}
       <span className="visually-hidden" role="status">
         {copied ? 'Copied to clipboard' : ''}
       </span>

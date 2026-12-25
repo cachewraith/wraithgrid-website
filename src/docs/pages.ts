@@ -2,7 +2,7 @@
  * The docs pages. Facts come from the app (README, docs/WHATS-NEW.md, docs/THEMES.md, v2.4.0;
  * Git repositories is v2.5.0); don't add any the app doesn't have. Inline text: `code`, **bold**, [label](/path), ⟦key⟧.
  */
-import type { DocPage } from '../lib/docs'
+import type { DocGroup, DocPage } from '../lib/docs'
 import { THEME_EXAMPLE } from '../lib/app-themes'
 
 export const DOCS: readonly DocPage[] = [
@@ -11,7 +11,7 @@ export const DOCS: readonly DocPage[] = [
     nav: 'Getting started',
     title: 'Getting started with Wraithgrid',
     description:
-      'Install Wraithgrid, sign in, add an account, open a project and start your first chat with Claude Code, Codex, Gemini CLI or another agent CLI.',
+      'Install Wraithgrid, sign in, add an account, open a project and start your first chat with Claude Code, Codex or Antigravity.',
     sections: [
       {
         id: 'install',
@@ -25,7 +25,7 @@ export const DOCS: readonly DocPage[] = [
             label: 'Linux',
           },
           {
-            p: 'Wraithgrid runs the official agent CLIs, so install at least one of them first: Claude Code (`claude`), Codex, Gemini CLI, Antigravity (`agy`), opencode, Cursor Agent or Copilot CLI. It finds them on your PATH, or you set a path in **Settings → Agents & CLIs**.',
+            p: 'Wraithgrid runs the official agent CLIs, so install at least one of them first: Claude Code (`claude`), Codex (`codex`) or Antigravity (`agy`). It finds them on your PATH, or you set a path in **Settings → Agents & CLIs**.',
           },
           {
             note: 'The macOS app is not notarized yet: the first launch needs right-click → Open.',
@@ -64,7 +64,7 @@ export const DOCS: readonly DocPage[] = [
           {
             steps: [
               'Open the **Accounts** page and press **Add account**.',
-              'Pick the provider, then sign in. To keep a login you already have, reuse the one in `~/.claude` or `~/.codex` (or any folder): nothing is copied. For claude and codex the sign-in runs in a dialog; other CLIs sign in from a terminal the first time a pane starts.',
+              'Pick the provider, then sign in. To keep a login you already have, reuse the one in `~/.claude` or `~/.codex` (or any folder): nothing is copied. For claude and codex the sign-in runs in a dialog; Antigravity asks you to sign in with Google the first time it starts.',
               'Confirm the name, filled in from your email. Leaving before this step adds nothing.',
             ],
           },
@@ -85,7 +85,7 @@ export const DOCS: readonly DocPage[] = [
             ],
           },
           {
-            p: 'New claude, codex and agy panes open as a chat; other CLIs open as terminals. Click a project in the sidebar for its screen: open chats, and the History of closed ones, with search.',
+            p: 'New claude, codex and agy panes open as a chat. Click a project in the sidebar for its screen: open chats, and the History of closed ones, with search.',
           },
         ],
       },
@@ -97,7 +97,7 @@ export const DOCS: readonly DocPage[] = [
             list: [
               '[The chat view](/docs/chat): model, effort, modes, approvals and / commands.',
               '[Git repositories](/docs/git): clone a repository as a project, or open one from a link.',
-              '[Themes](/docs/themes): the five built-in themes, the editor, community themes, and how to make your own.',
+              '[Themes](/docs/themes): the eleven built-in themes, the editor, community themes, and how to make your own.',
               '[Scheduled chats, teams and preview](/docs/scheduled): chats on a schedule, Send later, a team per project, the web preview.',
               '[Usage](/docs/usage): your plan limits and what chats cost.',
               '[Accounts and mods](/docs/accounts): separate logins, a shared claude setup, mods.',
@@ -142,7 +142,7 @@ export const DOCS: readonly DocPage[] = [
             p: 'When the agent leaves a command or another agent running after its turn, the chat shows **Running in background** with each task and how long it has run, and the pane and sidebar say **in background** until it ends. Closing the chat asks first.',
           },
           {
-            note: 'Chat is for Claude Code, Codex and Antigravity; other CLIs open as terminals. Chat agents stop when Wraithgrid quits and carry on the same conversation when it opens again.',
+            note: 'Claude Code, Codex and Antigravity all open as a chat. Chat agents stop when Wraithgrid quits and carry on the same conversation when it opens again.',
           },
         ],
       },
@@ -299,7 +299,7 @@ export const DOCS: readonly DocPage[] = [
     nav: 'Themes',
     title: 'Themes',
     description:
-      'Wraithgrid’s five built-in themes (Wraith, Midnight, Clay, Daylight, Paper), following the OS light or dark setting, interface zoom, the theme editor, community themes, and how to make and share your own theme file.',
+      'Wraithgrid’s eleven built-in themes, following the OS light or dark setting, interface zoom, the theme editor, community themes, and how to make and share your own theme file.',
     sections: [
       {
         id: 'built-in',
@@ -307,7 +307,7 @@ export const DOCS: readonly DocPage[] = [
         blocks: [
           { themes: true },
           {
-            p: 'Pick one in **Settings → Appearance**: each card is a live preview in that theme’s colors. They differ in shape too: Midnight is compact and flat, Clay round and deep with a soft glow on the frame, Paper flat with firmer borders. Terminals follow the theme too when **Terminal colors** is **Match app**.',
+            p: 'Pick one in **Settings → Appearance**: each card is a live preview in that theme’s colors. New installs start on Graphite (dark) or Graphite Light. The classic five differ in shape too: Midnight is compact and flat, Clay round and deep with a soft glow on the frame, Paper flat with firmer borders. Terminals follow the theme too when **Terminal colors** is **Match app**.',
           },
         ],
       },
@@ -597,15 +597,8 @@ export const DOCS: readonly DocPage[] = [
               head: ['CLI', 'Variable', 'Login'],
               rows: [
                 ['Claude Code', '`CLAUDE_CONFIG_DIR`', 'Per account'],
-                ['Gemini CLI', '`GEMINI_CLI_HOME`', 'Per account'],
                 ['Codex', '`CODEX_HOME`', 'Per account, or shared through the keyring'],
-                [
-                  'Cursor Agent',
-                  '`CURSOR_CONFIG_DIR`',
-                  'Per account, or shared through the keyring',
-                ],
-                ['Copilot CLI', '`COPILOT_HOME`', 'Per account, or shared through the keyring'],
-                ['Antigravity, opencode', 'none', 'One login per computer'],
+                ['Antigravity', 'none', 'One Google login per computer'],
               ],
             },
           },
@@ -729,4 +722,11 @@ wraithgrid stop                        # stop every agent`,
       },
     ],
   },
+]
+
+/** The sidebar's groups, in order; every page is in exactly one (docs.test.ts checks). */
+export const DOC_GROUPS: readonly DocGroup[] = [
+  { title: 'Start', slugs: [''] },
+  { title: 'Using Wraithgrid', slugs: ['chat', 'git', 'scheduled', 'usage'] },
+  { title: 'Set up', slugs: ['accounts', 'terminal', 'themes', 'shortcuts'] },
 ]

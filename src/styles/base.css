@@ -166,6 +166,15 @@ ol {
   padding-inline: var(--gutter);
 }
 
+/* The hero's live grid gets more room than the text. */
+.container-wide {
+  max-width: calc(var(--container-wide) + 2 * var(--gutter));
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
 /* ---------- Buttons: one solid near-white/near-black primary, like the app ---------- */
 .btn {
   display: inline-flex;
@@ -176,7 +185,7 @@ ol {
   padding: 8px 16px;
   border: 1px solid transparent;
   border-radius: var(--radius);
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 500;
   line-height: 1.2;
   text-decoration: none;
@@ -189,9 +198,9 @@ ol {
 }
 
 .btn-lg {
-  min-height: 46px;
-  padding: 10px 20px;
-  font-size: 15.5px;
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: 15px;
 }
 
 .btn:hover {
@@ -213,7 +222,6 @@ ol {
 .btn-primary {
   background: var(--solid);
   color: var(--on-solid);
-  box-shadow: var(--shadow-sm);
 }
 
 .btn-primary:hover {
@@ -223,7 +231,7 @@ ol {
 
 .btn-secondary {
   border-color: var(--line-strong);
-  background: var(--panel);
+  background: transparent;
   color: var(--text);
 }
 
@@ -261,18 +269,13 @@ ol {
   box-shadow: var(--highlight);
 }
 
-/* Screenshot frame: a hairline, the way a window sits on a desktop. */
+/* Screenshot frame: a hairline, the way a window sits on a desktop. No tilt, no glow. */
 .frame {
   display: block;
   overflow: hidden;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   background: var(--terminal);
-}
-
-.frame-window {
-  border-radius: 12px;
-  box-shadow: var(--shadow-lg);
 }
 
 .frame img {
@@ -285,15 +288,36 @@ ol {
 }
 
 .eyebrow {
+  color: var(--faint);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.eyebrow-num {
+  color: var(--text);
+}
+
+/* A small mono tag, as on the version. */
+.tag {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: var(--accent-text);
+  padding: 2px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text);
   font-family: var(--font-mono);
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* A screenshot: a hairline and a soft drop, the way a window sits on a desktop. */
+.shot img,
+img.shot {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--terminal);
+  box-shadow: var(--shadow-lg);
 }
 
 .more-link a {
@@ -359,13 +383,55 @@ ol {
   padding: 14px 56px 14px 16px;
   overflow-x: auto;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   background: var(--terminal);
   color: var(--text);
-  font-size: 13.5px;
-  line-height: 1.6;
+  font-size: 13px;
+  line-height: 1.65;
   white-space: pre;
   scrollbar-width: thin;
+}
+
+/* With a title: a header bar like a pane's, the copy button in it. */
+.code.has-title {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--terminal);
+}
+
+.code.has-title pre {
+  padding-right: 16px;
+  border: 0;
+  border-radius: 0;
+}
+
+.code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 38px;
+  padding: 3px 4px 3px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel-head);
+}
+
+.code-title {
+  overflow: hidden;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.code-head .code-copy {
+  position: static;
+  width: 30px;
+  height: 30px;
+  border-color: transparent;
+  background: none;
 }
 
 .code-prompt {
@@ -424,9 +490,8 @@ kbd kbd {
 }
 
 /* ---------- Motion ----------
-   Everything moves on transform and opacity only, so it runs on the compositor.
-   Scroll reveals use CSS scroll-driven animations: no JavaScript, no scroll listeners, and
-   browsers without them just show the content as it is. */
+   Restrained: a fade when a tab swaps its content, nothing on scroll. Content is never hidden
+   waiting for an animation. */
 .fade-in {
   animation: fade-in 360ms var(--ease-out) both;
 }
@@ -434,23 +499,6 @@ kbd kbd {
 @keyframes fade-in {
   from {
     opacity: 0;
-  }
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    [data-reveal] {
-      animation: rise var(--ease-out) both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 70%;
-    }
   }
 }
 

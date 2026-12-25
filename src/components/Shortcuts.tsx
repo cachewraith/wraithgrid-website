@@ -12,7 +12,7 @@ export function Shortcuts() {
             Settings → Keyboard shortcuts rebinds the app’s own.
           </SectionHead>
         </div>
-        <ul className="shortcuts" aria-label="Wraithgrid keyboard shortcuts" data-reveal="">
+        <ul className="shortcuts" aria-label="Wraithgrid keyboard shortcuts">
           {SHORTCUTS.map((s) => (
             <li key={s.action}>
               <span>{s.action}</span>

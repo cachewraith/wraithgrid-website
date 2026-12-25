@@ -1,9 +1,18 @@
 /// <reference types="node" />
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { DOCS } from '../docs/pages'
+import { DOCS, DOC_GROUPS } from '../docs/pages'
 import { APP_THEMES } from './app-themes'
-import { docFromPath, docsPath, internalLinks, parseInline } from './docs'
+import {
+  docFromPath,
+  docsPath,
+  filterDocs,
+  groupOf,
+  groupPages,
+  internalLinks,
+  parseInline,
+  readingMinutes,
+} from './docs'
 import { PAGE_IDS } from './pages'
 import { SECTION_IDS } from './sections'
 
@@ -82,5 +91,32 @@ describe('theme cards', () => {
       for (const [k, v] of Object.entries(t.colors))
         expect(block, `${t.id} ${k}`).toContain(`${v};`)
     }
+  })
+})
+
+describe('docs sidebar', () => {
+  it('puts every page in exactly one group', () => {
+    const slugs = DOC_GROUPS.flatMap((g) => g.slugs)
+    expect(new Set(slugs).size).toBe(slugs.length)
+    expect([...slugs].sort()).toEqual(DOCS.map((d) => d.slug).sort())
+    expect(groupPages(DOC_GROUPS, DOCS).flatMap((g) => g.pages)).toHaveLength(DOCS.length)
+    expect(groupOf(DOC_GROUPS, 'themes')).toBe('Set up')
+    expect(groupOf(DOC_GROUPS, 'nope')).toBeNull()
+  })
+
+  it('filters by every word, in page names and section titles', () => {
+    expect(filterDocs(DOCS, '')).toEqual([])
+    expect(filterDocs(DOCS, '   ')).toEqual([])
+    const themes = filterDocs(DOCS, 'THEME').map((m) => m.page.slug)
+    expect(themes).toContain('themes')
+    const custom = filterDocs(DOCS, 'customize theme').find((m) => m.page.slug === 'themes')
+    expect(custom?.sections.map((s) => s.id)).toContain('editor')
+    expect(filterDocs(DOCS, 'zzzz-nothing')).toEqual([])
+  })
+
+  it('estimates reading time in whole minutes, at least one', () => {
+    for (const d of DOCS) expect(readingMinutes(d)).toBeGreaterThanOrEqual(1)
+    const tiny = { slug: 'x', nav: 'x', title: 'x', description: 'x', sections: [] }
+    expect(readingMinutes(tiny)).toBe(1)
   })
 })
