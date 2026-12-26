@@ -8,14 +8,22 @@
     />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Send feedback · Wraithgrid</title>
-    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <meta name="theme-color" content="#151516" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#eaeaec" media="(prefers-color-scheme: light)" />
+    <title>Send feedback · Beekumi</title>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <!-- Sets data-theme before first paint, same as the main site; no hero image here. -->
     <script src="%BASE_URL%theme-init.js" data-no-preload></script>
   </head>
   <body>
     <main>
-      <a class="back" href="%BASE_URL%">← Back to Wraithgrid</a>
+      <a class="back" href="%BASE_URL%">
+        <img class="only-dark" src="/logos/beekumi-dark.svg" width="22" height="22" alt="" />
+        <img class="only-light" src="/logos/beekumi-light.svg" width="22" height="22" alt="" />
+        Beekumi
+      </a>
       <h1>Send feedback</h1>
       <p class="lede">
         Found a bug, or have an idea for the UI? Tell us what you saw.
@@ -83,7 +91,7 @@
 
         <div>
           <label id="rating-label"
-            >How is Wraithgrid so far? <span class="optional">(optional)</span></label
+            >How is Beekumi so far? <span class="optional">(optional)</span></label
           >
           <div class="stars" id="stars" role="radiogroup" aria-labelledby="rating-label">
             <button type="button" role="radio" aria-checked="false" aria-label="1 of 5">
@@ -126,13 +134,13 @@
 
         <div class="row">
           <div>
-            <label for="version">Wraithgrid version <span class="optional">(optional)</span></label>
+            <label for="version">Beekumi version <span class="optional">(optional)</span></label>
             <input
               type="text"
               id="version"
               name="version"
               maxlength="40"
-              placeholder="e.g. 1.23.0"
+              placeholder="e.g. 2.19.0"
             />
           </div>
           <div>

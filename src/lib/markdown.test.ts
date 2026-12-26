@@ -14,7 +14,7 @@ import {
 const V2_2_0 = [
   '## The 1.26 look is back',
   '',
-  'Wraithgrid now draws its window with the same interface as 1.26, on a Rust core: the sidebar, panes, chats, Settings and every screen look and work exactly as they did before 2.0, while terminals, chats, git, usage and updates run in Rust.',
+  'Beekumi now draws its window with the same interface as 1.26, on a Rust core: the sidebar, panes, chats, Settings and every screen look and work exactly as they did before 2.0, while terminals, chats, git, usage and updates run in Rust.',
   '',
   '| New | What changed |',
   '|---|---|',
@@ -25,7 +25,7 @@ const V2_2_0 = [
   '| Fix | What changed |',
   '|---|---|',
   '| Keys in order | Typing fast or pasting into a terminal or chat always arrives in order |',
-  "| claude found | Chats and terminals find claude and the other CLIs on your login shell's PATH, also when Wraithgrid starts from a launcher |",
+  "| claude found | Chats and terminals find claude and the other CLIs on your login shell's PATH, also when Beekumi starts from a launcher |",
   '',
 ].join('\n')
 
@@ -49,7 +49,7 @@ const V1_18 = [
 const V1_10 = [
   '## Agents that keep running',
   '',
-  'Agents no longer stop when you close Wraithgrid. A new `wraithgrid` command lets scripts, and',
+  'Agents no longer stop when you close Beekumi. A new `beekumi` command lets scripts, and',
   'agents in other panes, drive your panes, and a workspace can run its panes on another',
   'computer over ssh.',
   '',
@@ -59,9 +59,9 @@ const V1_10 = [
   '| Feature | How to use it |',
   '|---|---|',
   '| Keep agents running after closing | Close the window, pick **Keep running** (or **Settings → When the window closes**) |',
-  '| Stop them later | Tray icon → **Stop all agents and quit**, or open Wraithgrid and quit with **Stop** |',
-  '| Drive panes from a terminal | **Settings → Command line**, then `wraithgrid list`, `send`, `wait`, `read`, `new`, `split` |',
-  '| Watch one pane in a terminal | `wraithgrid attach <pane>`; Ctrl+] leaves it running |',
+  '| Stop them later | Tray icon → **Stop all agents and quit**, or open Beekumi and quit with **Stop** |',
+  '| Drive panes from a terminal | **Settings → Command line**, then `beekumi list`, `send`, `wait`, `read`, `new`, `split` |',
+  '| Watch one pane in a terminal | `beekumi attach <pane>`; Ctrl+] leaves it running |',
   '| Run a workspace on another computer | **Settings → Machines → Add machine**, then right-click an empty workspace → **Run on …** |',
   '',
   '',
@@ -73,38 +73,38 @@ const V1_10 = [
   'its exit code. **Stop agents and quit** works as before. A crashed window no longer takes the',
   'agents with it either.',
   '',
-  '## 2. The `wraithgrid` command',
+  '## 2. The `beekumi` command',
   '',
   'Off until you turn on **Settings → Command line**. Then:',
   '',
   '```sh',
-  'wraithgrid list',
-  'wraithgrid send alpha "run the tests and fix what fails"',
-  'wraithgrid wait alpha --until idle',
-  'wraithgrid read alpha --lines 40',
+  'beekumi list',
+  'beekumi send alpha "run the tests and fix what fails"',
+  'beekumi wait alpha --until idle',
+  'beekumi read alpha --lines 40',
   '```',
   '',
   '`wait --until blocked` returns when the agent asks for approval. Inside a pane,',
-  '`$WRAITHGRID_PANE` is its own id, so an agent can open a helper pane with `wraithgrid split`',
+  '`$BEEKUMI_PANE` is its own id, so an agent can open a helper pane with `beekumi split`',
   'and prompt it.',
   '',
   '## 3. Attach from any terminal',
   '',
-  '`wraithgrid attach alpha` shows the pane in your terminal, keys go to it, and **Ctrl+]**',
+  '`beekumi attach alpha` shows the pane in your terminal, keys go to it, and **Ctrl+]**',
   'leaves it running. Over ssh, use `ssh -t`.',
   '',
   '## 4. Other machines',
   '',
   'Add a computer under **Settings → Machines** (a host from `~/.ssh/config`), then set an empty',
   "workspace to **Run on** it. Its panes start there, with that computer's CLIs, folders and",
-  'logins, and keep running when you disconnect or quit. It needs Wraithgrid installed there',
+  'logins, and keep running when you disconnect or quit. It needs Beekumi installed there',
   'and ssh with a key or agent.',
   '',
 ].join('\n')
 
 /** A GitHub release body as the app's workflow writes it: notes, the marker, the PR list. */
 const GITHUB_BODY = [
-  '**Wraithgrid 2.2.1: Windows fixes.** A small fix release on top of 2.2.',
+  '**Beekumi 2.2.1: Windows fixes.** A small fix release on top of 2.2.',
   '',
   'Fixed:',
   '- **Remove worktree works on Windows again.** Git couldn’t use the folder path.',
@@ -177,8 +177,8 @@ describe('parseMarkdown on WHATS-NEW sections', () => {
     const first = blocks[1]
     expect(first?.t).toBe('p')
     expect(first?.t === 'p' && first.c).toEqual([
-      text('Agents no longer stop when you close Wraithgrid. A new '),
-      { t: 'code', v: 'wraithgrid' },
+      text('Agents no longer stop when you close Beekumi. A new '),
+      { t: 'code', v: 'beekumi' },
       text(
         ' command lets scripts, and agents in other panes, drive your panes, and a workspace can run its panes on another computer over ssh.',
       ),
@@ -189,19 +189,19 @@ describe('parseMarkdown on WHATS-NEW sections', () => {
       'Agents that keep running',
       'At a glance',
       '1. Agents keep running',
-      '2. The wraithgrid command',
+      '2. The beekumi command',
       '3. Attach from any terminal',
       '4. Other machines',
     ])
-    expect(ofType(blocks, 'h')[3]?.c).toContainEqual({ t: 'code', v: 'wraithgrid' })
+    expect(ofType(blocks, 'h')[3]?.c).toContainEqual({ t: 'code', v: 'beekumi' })
 
     const code = ofType(blocks, 'code')[0]
     expect(code?.lang).toBe('sh')
     expect(code?.v.split('\n')).toEqual([
-      'wraithgrid list',
-      'wraithgrid send alpha "run the tests and fix what fails"',
-      'wraithgrid wait alpha --until idle',
-      'wraithgrid read alpha --lines 40',
+      'beekumi list',
+      'beekumi send alpha "run the tests and fix what fails"',
+      'beekumi wait alpha --until idle',
+      'beekumi read alpha --lines 40',
     ])
     // "## 1. Agents…" is a heading, not an ordered list.
     expect(ofType(blocks, 'list')).toHaveLength(0)
@@ -214,7 +214,7 @@ describe('parseMarkdown on a GitHub release body', () => {
     expect(blocks.map((b) => b.t)).toEqual(['p', 'p', 'list', 'p', 'list'])
     expect(blocks[0]?.t === 'p' && blocks[0].c[0]).toEqual({
       t: 'b',
-      c: [text('Wraithgrid 2.2.1: Windows fixes.')],
+      c: [text('Beekumi 2.2.1: Windows fixes.')],
     })
     const notes = ofType(blocks, 'list')[1]
     expect(notes?.items[0]?.[0]).toEqual({

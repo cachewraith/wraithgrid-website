@@ -1,0 +1,397 @@
+/* The frame around every page (components/Shell.tsx, Sidebar.tsx), after the app's own window:
+   the project tree, one sheet with the content, a line of status. */
+.shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.sheet {
+  min-width: 0;
+  background: var(--bg);
+}
+
+.sheet main {
+  display: block;
+}
+
+/* ---------- Brand ---------- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+/* ---------- Phone: a bar with the name and the menu button ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--nav-h);
+  padding: 0 8px 0 var(--gutter);
+  border-bottom: 1px solid var(--line);
+  background: var(--frame);
+}
+
+.side {
+  position: fixed;
+  inset: var(--nav-h) 0 0;
+  z-index: 19;
+  display: flex;
+  visibility: hidden;
+  flex-direction: column;
+  padding: 16px var(--gutter) 24px;
+  overflow-y: auto;
+  background: var(--frame);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 180ms var(--ease),
+    transform 180ms var(--ease),
+    visibility 0s 180ms;
+}
+
+.is-open .side {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+.side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.side-head .brand {
+  display: none;
+}
+
+/* ---------- Search ---------- */
+.side-search {
+  position: relative;
+  display: block;
+  margin: 14px 0 18px;
+}
+
+.side-search svg {
+  position: absolute;
+  top: 50%;
+  left: 11px;
+  color: var(--faint);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.side-search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 10px 7px 36px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  transition: border-color var(--fast) var(--ease);
+}
+
+.side-search input::placeholder {
+  color: var(--faint);
+  opacity: 1;
+}
+
+.side-search input:hover {
+  border-color: var(--line);
+}
+
+.side-search input:focus-visible {
+  border-color: var(--faint);
+  border-radius: var(--radius);
+  outline: none;
+}
+
+.side-empty {
+  padding-inline: 8px;
+  color: var(--faint);
+  font-size: 14.5px;
+}
+
+/* ---------- The tree: a folder, and its rows on a cable ---------- */
+.side-nav {
+  flex: 1;
+}
+
+.tree-folder {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 5px 8px;
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--fast) var(--ease);
+}
+
+.tree-folder:hover {
+  background: color-mix(in srgb, var(--selected) 55%, transparent);
+}
+
+.tree-branch {
+  margin-bottom: 4px;
+}
+
+.tree-group > p {
+  padding: 10px 0 2px 32px;
+  color: var(--faint);
+  font-size: 13px;
+}
+
+.tree-rows {
+  margin-left: 16px;
+}
+
+.tree-rows > li {
+  position: relative;
+  padding: 1px 0 1px 14px;
+}
+
+/* The cable: down the left of every row but the last, and a short arm to each. */
+.tree-rows > li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 9px;
+  height: 50%;
+  border-bottom: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line-strong);
+  content: '';
+}
+
+.tree-rows > li:last-child::before {
+  border-bottom-left-radius: 5px;
+}
+
+.tree-rows > li:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  bottom: 0;
+  left: 0;
+  border-left: 1px solid var(--line-strong);
+  content: '';
+}
+
+.tree-rows a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.35;
+  text-decoration: none;
+  transition:
+    background-color 220ms var(--ease),
+    color var(--fast) var(--ease);
+}
+
+.tree-rows a:hover {
+  color: var(--text);
+}
+
+.tree-rows a[aria-current] {
+  background: var(--selected);
+  color: var(--text);
+}
+
+/* ---------- Below the tree ---------- */
+.side-foot {
+  display: grid;
+  gap: 14px;
+  padding-top: 20px;
+}
+
+.side-foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.side-foot li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--faint);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.side-foot li a:hover {
+  color: var(--text);
+}
+
+.theme-toggle {
+  display: flex;
+  gap: 2px;
+}
+
+.theme-toggle button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--faint);
+  cursor: pointer;
+  transition:
+    background-color var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+.theme-toggle button:hover {
+  color: var(--text);
+}
+
+.theme-toggle button[aria-pressed='true'] {
+  background: var(--selected);
+  color: var(--text);
+}
+
+/* ---------- The end of the sheet ---------- */
+.foot {
+  display: grid;
+  gap: 16px 48px;
+  max-width: calc(1100px + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 32px var(--gutter) 40px;
+  color: var(--faint);
+  font-size: 14px;
+}
+
+.foot p {
+  max-width: 62ch;
+}
+
+.foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+
+.foot a {
+  text-decoration: none;
+}
+
+.foot a:hover {
+  color: var(--text);
+}
+
+.status {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .shell {
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+  }
+
+  .topbar {
+    display: none;
+  }
+
+  .side {
+    position: sticky;
+    inset: auto;
+    top: 0;
+    visibility: visible;
+    grid-row: 1;
+    height: calc(100vh - 30px);
+    height: calc(100dvh - 30px);
+    padding: 14px 12px 12px;
+    opacity: 1;
+    transform: none;
+    transition: none;
+    scrollbar-width: thin;
+  }
+
+  .side-head {
+    padding-left: 6px;
+  }
+
+  .side-head .brand {
+    display: inline-flex;
+  }
+
+  .theme-toggle button {
+    width: 28px;
+    height: 28px;
+  }
+
+  .side-search input {
+    min-height: 34px;
+    font-size: 14.5px;
+  }
+
+  .tree-folder,
+  .tree-rows a {
+    min-height: 32px;
+    font-size: 14.5px;
+  }
+
+  .sheet {
+    margin: 8px 8px 0 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+
+  .foot {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  /* Always at the bottom of the window, as in the app. */
+  .status {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 22px;
+    height: 30px;
+    padding-inline: 18px;
+    background: var(--frame);
+    color: var(--faint);
+    font-size: 13px;
+  }
+
+  .status a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .status a:hover {
+    text-decoration: underline;
+  }
+
+  .status-end {
+    margin-left: auto;
+  }
+}

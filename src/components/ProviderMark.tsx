@@ -1,38 +1,34 @@
-/** The CLIs whose marks the app bundles; files in public/logos (see its README). */
-export type ProviderId = 'claude' | 'codex' | 'agy'
+/** The tools whose marks the app bundles; files in public/logos (see its README). */
+export type ProviderId =
+  'claude' | 'codex' | 'gemini' | 'qwen' | 'copilot' | 'cursor' | 'opencode' | 'agy'
 
 const BASE = import.meta.env.BASE_URL
 
-/** Monochrome marks have one file per site theme; CSS shows the matching one. */
-const MONO: readonly ProviderId[] = ['codex']
+/** Marks in one color have a file per site theme; CSS shows the matching one. */
+const PER_THEME: readonly ProviderId[] = ['codex', 'qwen', 'cursor', 'opencode']
 
 export function ProviderMark({ id, size = 20 }: { id: ProviderId; size?: number }) {
-  if (MONO.includes(id))
+  // Copilot's own mark may not be bundled: a letter, as in the app.
+  if (id === 'copilot')
     return (
-      <>
-        <img
-          className="provider-mark only-dark"
-          src={`${BASE}logos/${id}-dark.svg`}
-          alt=""
-          width={size}
-          height={size}
-        />
-        <img
-          className="provider-mark only-light"
-          src={`${BASE}logos/${id}-light.svg`}
-          alt=""
-          width={size}
-          height={size}
-        />
-      </>
+      <span className="provider-letter" aria-hidden="true">
+        C
+      </span>
     )
-  return (
+  const img = (file: string, className = '') => (
     <img
-      className="provider-mark"
-      src={`${BASE}logos/${id}.svg`}
+      className={`provider-mark ${className}`.trim()}
+      src={`${BASE}logos/${file}.svg`}
       alt=""
       width={size}
       height={size}
     />
+  )
+  if (!PER_THEME.includes(id)) return img(id)
+  return (
+    <>
+      {img(`${id}-dark`, 'only-dark')}
+      {img(`${id}-light`, 'only-light')}
+    </>
   )
 }

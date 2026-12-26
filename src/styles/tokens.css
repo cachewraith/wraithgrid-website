@@ -1,89 +1,79 @@
-/* Design tokens. The page is quiet so the product can be loud: the hero is the app running (a
-   live grid of chat panes), everything else is near-black, hairlines, real screenshots and one
-   solid neutral button. Color is kept for state (working green, needs-you amber) and provider
-   marks; violet only for links and focus. Dark is the default; public/theme-init.js sets
-   data-theme="light" before first paint when the visitor (or their OS) prefers it. */
+/* Design tokens: the app's own Graphite theme, dark and light, so a screenshot and the page
+   around it are one surface. No accent color: color is for state (working green, needs-you
+   amber), diffs and the tools' own marks. Dark is the default; public/theme-init.js sets
+   data-theme before first paint when the visitor (or their OS) prefers light. */
 :root {
   color-scheme: dark;
 
-  --bg: #09090a;
-  --bg2: #0e0e10;
-  --panel: #111113;
-  --panel-head: #151518;
-  --raise: #1c1c20;
-  --line: #222226;
-  --line-strong: #34343a;
-  --text: #ececee;
-  --muted: #a0a0a8;
-  --faint: #74747c;
-  --accent: #8b6cff;
-  --accent-text: #ad9bff;
-  --accent-soft: rgb(139 108 255 / 16%);
-  --solid: #ececee;
+  /* The window behind everything, and the sheet the content is on. */
+  --frame: #151516;
+  --bg: #1f2021;
+  --panel: #252627;
+  --raise: #323334;
+  /* A selected row on the frame. */
+  --selected: #323334;
+  --terminal: #19191a;
+  --line: #333436;
+  --line-strong: #4a4b4e;
+  --text: #f2f3f5;
+  --muted: #bbbcbf;
+  --faint: #9c9d9f;
+  --solid: #f2f3f5;
   --solid-hover: #ffffff;
-  --on-solid: #09090a;
+  --on-solid: #151516;
+  /* The shaded underside of the logo's hexagon, under the solid button. */
+  --under: #8a8a8a;
   --ok: #4ade80;
   --warn: #fbbf24;
   --danger: #f87171;
-  --terminal: #0e0e10;
-  --bubble: #222227;
-  --focus: #ad9bff;
-  --nav-bg: rgb(9 9 10 / 78%);
-
-  --shadow-sm: none;
-  --shadow-lg: 0 40px 80px -40px rgb(0 0 0 / 80%);
-  --highlight: none;
+  --focus: #f2f3f5;
 
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --fast: 150ms;
-  --slow: 500ms;
+  --fast: 160ms;
 
   --radius-sm: 6px;
   --radius: 8px;
   --radius-lg: 12px;
-  --container: 1200px;
-  --container-wide: 1440px;
   --gutter: 20px;
   --nav-h: 56px;
-  --section-y: 80px;
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
 
-  --bg: #fbfbfa;
-  --bg2: #f4f4f2;
-  --panel: #ffffff;
-  --panel-head: #f7f7f5;
-  --raise: #efefec;
-  --line: #e6e6e2;
-  --line-strong: #d2d2cc;
-  --text: #111113;
-  --muted: #52525a;
-  --faint: #76767e;
-  --accent: #6a4cf0;
-  --accent-text: #5a3de0;
-  --accent-soft: rgb(106 76 240 / 10%);
-  --solid: #111113;
+  --frame: #eaeaec;
+  --bg: #fdfdfd;
+  --panel: #f6f6f7;
+  --raise: #ececee;
+  --selected: #fdfdfd;
+  --terminal: #f5f5f6;
+  --line: #e2e2e5;
+  --line-strong: #c9c9ce;
+  --text: #1d1e1f;
+  --muted: #4b4c4f;
+  --faint: #626365;
+  --solid: #1d1e1f;
   --solid-hover: #000000;
   --on-solid: #ffffff;
-  --ok: #16a34a;
-  --warn: #b45309;
+  --under: #8a8a8a;
+  --ok: #0f7a3d;
+  --warn: #9a5a00;
   --danger: #b91c1c;
-  --terminal: #ffffff;
-  --bubble: #efefec;
-  --focus: #5a3de0;
-  --nav-bg: rgb(251 251 250 / 82%);
-  --shadow-lg: 0 40px 80px -48px rgb(0 0 0 / 25%);
+  --focus: #1d1e1f;
 }
 
 @media (min-width: 720px) {
   :root {
-    --gutter: 32px;
-    --section-y: 112px;
+    --gutter: 40px;
+  }
+}
+
+@media (min-width: 1000px) {
+  :root {
+    --nav-h: 0px;
   }
 }

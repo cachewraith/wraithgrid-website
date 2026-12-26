@@ -11,7 +11,7 @@ import {
   pageUrl,
 } from './seo'
 
-const SITE = 'https://wraithgrid.example.org/'
+const SITE = 'https://beekumi.example.org/'
 
 type Node = Record<string, unknown> & { '@type': string }
 const graph = (version: string | null) =>
@@ -61,7 +61,7 @@ describe('jsonLdScript', () => {
 describe('buildLlmsTxt', () => {
   it('starts with the name and a summary quote, and links back to the site', () => {
     const txt = buildLlmsTxt(SITE, '1.6.0')
-    expect(txt.startsWith('# Wraithgrid\n\n> ')).toBe(true)
+    expect(txt.startsWith('# Beekumi\n\n> ')).toBe(true)
     expect(txt).toContain('v1.6.0')
     expect(txt).toContain(`[Website](${SITE})`)
     for (const f of FAQS) expect(txt).toContain(`### ${f.q}`)
@@ -105,6 +105,6 @@ describe('buildSitemap', () => {
     expect(xml).toContain(`<loc>${SITE}docs/themes</loc>`)
     expect(xml).toContain(`<loc>${SITE}</loc>`)
     expect(xml).toContain('<lastmod>2026-10-08</lastmod>')
-    expect(xml).toContain(`<image:loc>${SITE}screenshots/grid-dark.png</image:loc>`)
+    expect(xml).toContain(`<image:loc>${SITE}screenshots/chat-dark-2880.webp</image:loc>`)
   })
 })

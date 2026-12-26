@@ -90,7 +90,7 @@ for (const doc of ssr.DOCS) {
   const url = ssr.docUrl(site, doc)
   writePage({
     url,
-    title: `${doc.title} · Wraithgrid docs`,
+    title: `${doc.title} · Beekumi docs`,
     description: doc.description,
     body: ssr.render(new URL(url).pathname),
     jsonLd: ssr.docJsonLdScript(site, doc),

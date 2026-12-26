@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { ScreenName } from '../content'
 
 /** 24px stroke icons, drawn in currentColor. Decorative: always paired with visible text. */
 function Svg({ children, size = 24 }: { children: ReactNode; size?: number }) {
@@ -16,17 +17,6 @@ function Svg({ children, size = 24 }: { children: ReactNode; size?: number }) {
       focusable="false"
     >
       {children}
-    </svg>
-  )
-}
-
-export function GitHubIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-      <path
-        fill="currentColor"
-        d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
-      />
     </svg>
   )
 }
@@ -80,20 +70,6 @@ export function ThemeIcon({ mode }: { mode: 'system' | 'dark' | 'light' }) {
   )
 }
 
-export function CloseIcon() {
-  return (
-    <Svg size={20}>
-      <path d="M6 6l12 12M18 6 6 18" />
-    </Svg>
-  )
-}
-
-export function ChevronIcon({ dir }: { dir: 'left' | 'right' }) {
-  return (
-    <Svg size={20}>{dir === 'left' ? <path d="m15 5-7 7 7 7" /> : <path d="m9 5 7 7-7 7" />}</Svg>
-  )
-}
-
 export function ArrowIcon() {
   return (
     <Svg size={16}>
@@ -109,4 +85,63 @@ export function MenuIcon({ open }: { open: boolean }) {
       {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
     </Svg>
   )
+}
+
+/** A folder of the sidebar's tree, open or closed, as in the app. */
+export function FolderIcon({ open }: { open: boolean }) {
+  return (
+    <Svg size={16}>
+      {open ? (
+        <path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" />
+      ) : (
+        <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+      )}
+    </Svg>
+  )
+}
+
+export function SearchIcon() {
+  return (
+    <Svg size={16}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-4-4" />
+    </Svg>
+  )
+}
+
+const SCREEN_ICONS: Record<ScreenName, ReactNode> = {
+  chat: <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />,
+  grid: (
+    <>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="m7 9 3 3-3 3M13 15h4" />
+    </>
+  ),
+  changes: (
+    <>
+      <path d="M12 4v9M7.5 8.5h9M7.5 19h9" />
+    </>
+  ),
+  usage: (
+    <>
+      <path d="M12 14l4-4" />
+      <path d="M3.3 19a10 10 0 1 1 17.4 0" />
+    </>
+  ),
+  accounts: (
+    <>
+      <circle cx="9" cy="8" r="4" />
+      <path d="M2 21a7 7 0 0 1 14 0M16 4.3a4 4 0 0 1 0 7.4M22 21a7 7 0 0 0-4-6.3" />
+    </>
+  ),
+  'new-pane': (
+    <>
+      <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+      <path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4Z" />
+    </>
+  ),
+}
+
+export function ScreenIcon({ name }: { name: ScreenName }) {
+  return <Svg size={16}>{SCREEN_ICONS[name]}</Svg>
 }

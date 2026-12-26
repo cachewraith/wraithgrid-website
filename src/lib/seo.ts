@@ -4,24 +4,27 @@
  * calls these after the build. Pure functions of the site URL and the latest release version.
  */
 import {
+  AGENTS,
   FAQS,
   FEATURES,
-  GALLERY,
-  HERO_ALT,
   INSTALL_TABS,
+  INTRO,
   PAGES,
+  SCREENS,
   SHORTCUTS,
+  SHOT_HEIGHT,
+  SHOT_WIDTH,
   type PageMeta,
-  type ShotName,
+  type Screen,
 } from '../content'
 import { DOCS } from '../docs/pages'
 import { docsPath, type DocPage } from './docs'
 import { pagePath } from './pages'
 import { REPO_URL, RELEASES_URL, SOURCE_URL } from './release'
 
-export const SITE_NAME = 'Wraithgrid'
+export const SITE_NAME = 'Beekumi'
 export const SUMMARY =
-  'Wraithgrid is a free desktop app for running many Claude Code, Codex and Antigravity sessions side by side, each with its own account, project folder and git branch. It runs on Windows, macOS and Linux.'
+  'Beekumi is a free, open source desktop app for coding agents. It runs Claude Code, Codex, Gemini CLI, Qwen Code, Copilot CLI, Cursor Agent, opencode and Antigravity CLI side by side, each under its own account and in its own project folder or git branch, on Windows, macOS and Linux.'
 const AUTHOR = { name: 'cachewraith', url: 'https://github.com/cachewraith' }
 
 /** Crawlers of AI search and assistant products, welcomed by name in robots.txt. */
@@ -41,7 +44,8 @@ export const AI_CRAWLERS = [
   'MistralAI-User',
 ] as const
 
-const shot = (site: string, name: ShotName) => `${site}screenshots/${name}.png`
+const shot = (site: string, screen: Pick<Screen, 'name'>) =>
+  `${site}screenshots/${screen.name}-dark-2880.webp`
 
 /** The schema.org graph for the page. `version` is null when GitHub couldn't be read at build. */
 export function buildJsonLd(site: string, version: string | null): object {
@@ -53,7 +57,7 @@ export function buildJsonLd(site: string, version: string | null): object {
     description: SUMMARY,
     url: site,
     applicationCategory: 'DeveloperApplication',
-    applicationSubCategory: 'Terminal multiplexer for AI coding agents',
+    applicationSubCategory: 'Workspace for AI coding agents',
     operatingSystem: 'Windows 10, Windows 11, macOS, Linux',
     ...(version && {
       softwareVersion: version,
@@ -61,26 +65,16 @@ export function buildJsonLd(site: string, version: string | null): object {
     }),
     downloadUrl: RELEASES_URL,
     installUrl: `${site}install`,
-    softwareRequirements:
-      'At least one of: Claude Code (claude), Codex (codex), Antigravity CLI (agy)',
+    softwareRequirements: `At least one of: ${AGENTS.map((a) => `${a.name} (${a.command})`).join(', ')}`,
     featureList: FEATURES.map((f) => `${f.title}: ${f.body}`),
-    screenshot: [
-      {
-        '@type': 'ImageObject',
-        url: shot(site, 'grid-dark'),
-        caption: HERO_ALT,
-        width: 1920,
-        height: 1080,
-      },
-      ...GALLERY.map((s) => ({
-        '@type': 'ImageObject',
-        url: shot(site, s.name),
-        caption: s.alt,
-        width: 1920,
-        height: 1080,
-      })),
-    ],
-    image: shot(site, 'grid-dark'),
+    screenshot: SCREENS.map((screen) => ({
+      '@type': 'ImageObject',
+      url: shot(site, screen),
+      caption: screen.alt,
+      width: SHOT_WIDTH,
+      height: SHOT_HEIGHT,
+    })),
+    image: `${site}social.png`,
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     author: { '@id': author['@id'] },
@@ -208,18 +202,21 @@ export function buildLlmsTxt(site: string, version: string | null): string {
     version
       ? `Latest release: v${version} (${REPO_URL}/releases/tag/v${version}).`
       : `Latest release: ${RELEASES_URL}.`,
-    'Free and open source (MIT). Independent project, not affiliated with Anthropic, OpenAI or Google.',
+    'Free and open source (MIT). Independent project, not affiliated with the makers of the tools it runs. Called Wraithgrid until December 2026.',
     '',
     '## How it works',
     '',
-    'Wraithgrid runs the official agent CLIs unchanged. For each pane it sets one environment variable that points the CLI at that account’s own config folder, so every account stays signed in at the same time:',
+    ...INTRO.flatMap((text) => [text, '']),
+    'For each account it sets the variable the tool has for its own folder, so all of them stay signed in at the same time, for example:',
     '',
-    '- Claude Code: `CLAUDE_CONFIG_DIR=~/.wraithgrid/accounts/<account> claude`',
-    '- Codex: `CODEX_HOME=~/.wraithgrid/accounts/<account> codex`',
-    '- Codex may keep the sign-in in the system keyring, so its accounts can share one login.',
-    '- Antigravity CLI (`agy`) has no per-account folder: all its accounts on one computer share one Google login.',
+    '- Claude Code: `CLAUDE_CONFIG_DIR=~/.beekumi/accounts/<account> claude`',
+    '- Codex: `CODEX_HOME=~/.beekumi/accounts/<account> codex`',
     '',
-    'It never reads, copies or proxies anything inside those folders, and its usage statistics are counts only, with an off switch.',
+    'It never reads, copies or proxies the sign-ins inside. Its usage statistics are counts only, with an off switch.',
+    '',
+    '## Agents',
+    '',
+    ...AGENTS.map((a) => `- ${a.name} (\`${a.command}\`)`),
     '',
     '## Features',
     '',
@@ -231,7 +228,7 @@ export function buildLlmsTxt(site: string, version: string | null): string {
       (t) =>
         `- ${t.label}: \`${t.filePattern}\`. ${t.requirement}${t.command ? ` Install with \`${t.command(t.filePattern)}\`.` : ''}`,
     ),
-    '- macOS (Intel): `Wraithgrid-*-mac-x64.dmg`.',
+    '- macOS (Intel): `*-mac-x64.dmg`.',
     `- All downloads and SHA256SUMS.txt: ${RELEASES_URL}`,
     '',
     '## Keyboard shortcuts',
@@ -286,15 +283,15 @@ function xml(text: string): string {
  * the docs and the standalone pages. */
 // Google dropped image:caption/title in 2022; only image:loc is read.
 export function buildSitemap(site: string, lastmod: string): string {
-  const shots: ShotName[] = ['grid-dark', ...GALLERY.map((s) => s.name)]
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
     '  <url>',
     `    <loc>${xml(site)}</loc>`,
     `    <lastmod>${lastmod}</lastmod>`,
-    ...shots.map(
-      (name) => `    <image:image><image:loc>${xml(shot(site, name))}</image:loc></image:image>`,
+    ...SCREENS.map(
+      (screen) =>
+        `    <image:image><image:loc>${xml(shot(site, screen))}</image:loc></image:image>`,
     ),
     '  </url>',
     ...[...DOCS.map((d) => docUrl(site, d)), ...PAGES.map((p) => pageUrl(site, p))].flatMap(

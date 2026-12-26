@@ -7,7 +7,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--nav-h) + 16px);
+  background: var(--frame);
+  scroll-padding-top: calc(var(--nav-h) + 24px);
   /* Lets <details> animate to its natural height (see .faq). */
   interpolate-size: allow-keywords;
 }
@@ -31,20 +32,19 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--frame);
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: 'ss01', 'cv11';
   overflow-x: clip;
 }
 
 ::selection {
-  background: var(--accent-soft);
-  color: var(--text);
+  background: var(--text);
+  color: var(--bg);
 }
 
 h1,
@@ -52,14 +52,20 @@ h2,
 h3,
 h4 {
   margin: 0;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
   font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
   text-wrap: balance;
 }
 
-p {
+p,
+dl,
+dd,
+figure {
   margin: 0;
+}
+
+p {
   text-wrap: pretty;
 }
 
@@ -74,14 +80,17 @@ img {
 }
 
 a {
-  color: var(--accent-text);
-  text-underline-offset: 3px;
+  color: inherit;
+  text-decoration-color: var(--line-strong);
   text-decoration-thickness: 1px;
-  transition: color var(--fast) var(--ease);
+  text-underline-offset: 3px;
+  transition:
+    color var(--fast) var(--ease),
+    text-decoration-color var(--fast) var(--ease);
 }
 
 a:hover {
-  text-decoration-thickness: 2px;
+  text-decoration-color: currentcolor;
 }
 
 code,
@@ -92,17 +101,30 @@ pre {
 }
 
 :not(pre) > code {
-  padding: 0.1em 0.38em;
-  border: 1px solid var(--line);
+  padding: 0.12em 0.4em;
   border-radius: 5px;
   background: var(--raise);
   color: var(--text);
   overflow-wrap: anywhere;
 }
 
+kbd {
+  display: inline-block;
+  min-width: 1.9em;
+  padding: 1px 7px;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  color: var(--text);
+  font-size: 12.5px;
+  line-height: 1.55;
+  text-align: center;
+  white-space: nowrap;
+}
+
 button {
-  font: inherit;
   color: inherit;
+  font: inherit;
 }
 
 ul,
@@ -113,9 +135,9 @@ ol {
 }
 
 :focus-visible {
+  border-radius: 4px;
   outline: 2px solid var(--focus);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
 /* Skip-link and in-page-link targets take focus programmatically; no ring around a section. */
@@ -131,12 +153,12 @@ ol {
   padding: 0;
   overflow: hidden;
   clip-path: inset(50%);
-  white-space: nowrap;
   border: 0;
+  white-space: nowrap;
 }
 
 .skip-link {
-  position: absolute;
+  position: fixed;
   top: 8px;
   left: 8px;
   z-index: 100;
@@ -159,74 +181,48 @@ ol {
   padding: 0 var(--gutter);
 }
 
-.container {
-  width: 100%;
-  max-width: calc(var(--container) + 2 * var(--gutter));
-  margin-inline: auto;
-  padding-inline: var(--gutter);
+:root[data-theme='light'] .only-dark,
+:root:not([data-theme='light']) .only-light {
+  display: none;
 }
 
-/* The hero's live grid gets more room than the text. */
-.container-wide {
-  max-width: calc(var(--container-wide) + 2 * var(--gutter));
-}
-
-.nowrap {
-  white-space: nowrap;
-}
-
-/* ---------- Buttons: one solid near-white/near-black primary, like the app ---------- */
+/* ---------- Buttons ----------
+   The solid one stands on an underside like the logo's, and goes down on it when pressed. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 40px;
-  padding: 8px 16px;
+  min-height: 44px;
+  padding: 9px 18px;
   border: 1px solid transparent;
   border-radius: var(--radius);
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 1.2;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   transition:
     background-color var(--fast) var(--ease),
     border-color var(--fast) var(--ease),
-    color var(--fast) var(--ease),
-    transform var(--fast) var(--ease);
-}
-
-.btn-lg {
-  min-height: 44px;
-  padding: 10px 18px;
-  font-size: 15px;
-}
-
-.btn:hover {
-  text-decoration: none;
-}
-
-.btn:active {
-  transform: translateY(1px);
-}
-
-.btn svg:last-child:not(:first-child) {
-  transition: transform var(--fast) var(--ease);
-}
-
-.btn:hover svg:last-child:not(:first-child) {
-  transform: translateX(2px);
+    box-shadow 90ms var(--ease),
+    transform 90ms var(--ease);
 }
 
 .btn-primary {
   background: var(--solid);
+  box-shadow: 0 4px 0 var(--under);
   color: var(--on-solid);
 }
 
 .btn-primary:hover {
   background: var(--solid-hover);
-  color: var(--on-solid);
+}
+
+.btn-primary:active {
+  box-shadow: 0 0 0 var(--under);
+  transform: translateY(4px);
 }
 
 .btn-secondary {
@@ -236,174 +232,94 @@ ol {
 }
 
 .btn-secondary:hover {
-  border-color: var(--faint);
-  color: var(--text);
+  background: var(--raise);
 }
 
 .icon-button {
   display: inline-grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius);
   background: transparent;
-  color: var(--muted);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color var(--fast) var(--ease);
+}
+
+.icon-button:hover {
+  background: var(--raise);
+}
+
+/* ---------- Tabs, as over the app's panes ---------- */
+.tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs [role='tab'] {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 13px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--faint);
+  font-size: 14.5px;
+  font-weight: 500;
   cursor: pointer;
   transition:
     background-color var(--fast) var(--ease),
     color var(--fast) var(--ease);
 }
 
-.icon-button:hover {
+.tabs [role='tab']:hover {
+  color: var(--text);
+}
+
+.tabs [role='tab'][aria-selected='true'] {
   background: var(--raise);
   color: var(--text);
 }
 
-/* ---------- Surfaces ---------- */
-.card {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--bg2);
-  box-shadow: var(--highlight);
-}
-
-/* Screenshot frame: a hairline, the way a window sits on a desktop. No tilt, no glow. */
-.frame {
-  display: block;
-  overflow: hidden;
-  border: 1px solid var(--line-strong);
+.tabs [role='tab']:focus-visible {
   border-radius: var(--radius);
-  background: var(--terminal);
-}
-
-.frame img {
-  width: 100%;
-}
-
-:root[data-theme='light'] .only-dark,
-:root:not([data-theme='light']) .only-light {
-  display: none;
-}
-
-.eyebrow {
-  color: var(--faint);
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.eyebrow-num {
-  color: var(--text);
-}
-
-/* A small mono tag, as on the version. */
-.tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 7px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-/* A screenshot: a hairline and a soft drop, the way a window sits on a desktop. */
-.shot img,
-img.shot {
-  width: 100%;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--terminal);
-  box-shadow: var(--shadow-lg);
-}
-
-.more-link a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.more-link a svg {
-  transition: transform var(--fast) var(--ease);
-}
-
-.more-link a:hover svg {
-  transform: translateX(3px);
-}
-
-/* ---------- Segmented control, as in the app's top bar and settings ---------- */
-.seg {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px;
-}
-
-.seg [role='tab'] {
-  min-height: 34px;
-  padding: 6px 12px;
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: none;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition:
-    background-color var(--fast) var(--ease),
-    color var(--fast) var(--ease),
-    box-shadow var(--fast) var(--ease);
-}
-
-.seg [role='tab']:hover {
-  color: var(--text);
-}
-
-.seg [role='tab'][aria-selected='true'] {
-  background: var(--raise);
-  color: var(--text);
-  box-shadow:
-    var(--highlight),
-    0 0 0 1px var(--line-strong);
+  outline-offset: -2px;
 }
 
 /* ---------- Code block: scrolls inside itself, never the page ---------- */
 .code {
   position: relative;
   min-width: 0;
-  margin-block: 12px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--terminal);
 }
 
 .code pre {
   margin: 0;
-  padding: 14px 56px 14px 16px;
+  padding: 13px 16px;
   overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--terminal);
   color: var(--text);
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.65;
-  white-space: pre;
   scrollbar-width: thin;
 }
 
-/* With a title: a header bar like a pane's, the copy button in it. */
-.code.has-title {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--terminal);
+.code pre:focus-visible {
+  outline-offset: -2px;
 }
 
-.code.has-title pre {
-  padding-right: 16px;
-  border: 0;
-  border-radius: 0;
+.code:not(.has-title) pre {
+  margin-right: 48px;
+  padding-right: 0;
 }
 
 .code-head {
@@ -411,99 +327,119 @@ img.shot {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 38px;
-  padding: 3px 4px 3px 14px;
+  padding: 4px 4px 4px 16px;
   border-bottom: 1px solid var(--line);
-  background: var(--panel-head);
 }
 
 .code-title {
   overflow: hidden;
   color: var(--faint);
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.code-head .code-copy {
-  position: static;
-  width: 30px;
-  height: 30px;
-  border-color: transparent;
-  background: none;
-}
-
 .code-prompt {
-  color: var(--accent-text);
+  color: var(--faint);
   user-select: none;
 }
 
 .code-copy {
   position: absolute;
-  top: 7px;
-  right: 7px;
+  top: 5px;
+  right: 5px;
   display: inline-grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--line);
+  width: 38px;
+  height: 38px;
+  border: 0;
   border-radius: var(--radius-sm);
-  background: var(--panel);
-  color: var(--muted);
+  background: var(--terminal);
+  color: var(--faint);
   cursor: pointer;
   transition:
-    color var(--fast) var(--ease),
-    border-color var(--fast) var(--ease);
+    background-color var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+.code-head .code-copy {
+  position: static;
+  width: 34px;
+  height: 34px;
+  background: none;
 }
 
 .code-copy:hover {
+  background: var(--raise);
   color: var(--text);
-  border-color: var(--line-strong);
 }
 
-.note {
+/* ---------- Rows and tables: hairlines, no boxes ---------- */
+.rows > div {
+  display: grid;
+  gap: 4px 32px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.rows > div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.rows dt {
+  font-weight: 500;
+}
+
+.rows dd {
   color: var(--muted);
 }
 
-.note strong {
-  color: var(--text);
+.table {
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
 
-kbd kbd {
-  display: inline-block;
-  min-width: 1.9em;
-  padding: 2px 7px;
-  border: 1px solid var(--line-strong);
-  border-bottom-width: 2px;
-  border-radius: 6px;
-  background: var(--panel);
-  color: var(--text);
-  font-size: 12.5px;
-  line-height: 1.5;
-  text-align: center;
+.table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
 }
 
-.kbd-plus {
-  margin-inline: 4px;
+.table :is(th, td) {
+  padding: 12px 24px 12px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table :is(th, td):last-child {
+  padding-right: 0;
+}
+
+.table thead th {
+  padding-block: 0 10px;
   color: var(--faint);
+  font-size: 14px;
 }
 
-/* ---------- Motion ----------
-   Restrained: a fade when a tab swaps its content, nothing on scroll. Content is never hidden
-   waiting for an animation. */
+.table tbody :is(th, td:first-child) {
+  color: var(--text);
+}
+
+@media (min-width: 720px) {
+  .rows > div {
+    grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr);
+  }
+}
+
 .fade-in {
-  animation: fade-in 360ms var(--ease-out) both;
+  animation: fade-in 240ms var(--ease-out) both;
 }
 
 @keyframes fade-in {
   from {
     opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fade-in {
-    animation: none;
   }
 }

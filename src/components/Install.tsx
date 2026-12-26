@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import {
   INSTALL_SCRIPT,
   INSTALL_TABS,
@@ -8,10 +8,11 @@ import {
 } from '../content'
 import type { OS } from '../lib/os'
 import { RELEASES_URL, downloadHref, type Platform, type Release } from '../lib/release'
+import { nextTab } from '../lib/tabs'
 import { CodeBlock } from './CodeBlock'
 import { ExternalLink } from './ExternalLink'
 import { DownloadIcon } from './icons'
-import { SectionHead } from './SectionHead'
+import { Block } from './landing/Block'
 
 /** Linux gets the AppImage tab: it runs on any distro, so no distro has to be guessed. */
 function initialTab(os: OS): Platform {
@@ -42,14 +43,14 @@ function MacNote({ release }: { release: Release | null }) {
         <ExternalLink href={downloadHref(release, 'macIntel')}>
           {intel?.name ?? 'the mac-x64 .dmg'}
         </ExternalLink>{' '}
-        instead. Open the .dmg and drag Wraithgrid to Applications.
+        instead. Open the .dmg and drag Beekumi to Applications.
       </p>
       <p className="note">
         <strong>The first launch is blocked by Gatekeeper.</strong> The app is not notarized yet.
-        Right-click Wraithgrid in Applications, choose <b>Open</b>, then <b>Open</b> again. Or run:
+        Right-click Beekumi in Applications, choose <b>Open</b>, then <b>Open</b> again. Or run:
       </p>
       <CodeBlock
-        code="xattr -dr com.apple.quarantine /Applications/Wraithgrid.app"
+        code="xattr -dr com.apple.quarantine /Applications/Beekumi.app"
         label="Remove the quarantine flag"
       />
     </>
@@ -64,9 +65,13 @@ function Panel({ tab, release }: { tab: InstallTab; release: Release | null }) {
       <div className="install-download">
         <ExternalLink className="btn btn-primary" href={downloadHref(release, tab.id)}>
           <DownloadIcon />
-          {asset ? `Download ${asset.name}` : `Download for ${tab.label}`}
+          {asset
+            ? `Download ${asset.name}`
+            : tab.id === 'appimage'
+              ? 'Download the AppImage'
+              : `Download for ${tab.label}`}
         </ExternalLink>
-        {release?.assets[tab.id] && <span className="cta-meta">v{release.version}</span>}
+        <span className="install-req">{tab.requirement}</span>
       </div>
 
       {tab.command ? (
@@ -79,49 +84,42 @@ function Panel({ tab, release }: { tab: InstallTab; release: Release | null }) {
       ) : (
         <WindowsNote file={file} />
       )}
-      <p className="install-req">
-        {tab.requirement} Needs at least one agent CLI installed: <code>claude</code>,{' '}
-        <code>codex</code> or <code>agy</code>.
-      </p>
     </>
   )
 }
 
 export function Install({ os, release }: { os: OS; release: Release | null }) {
-  const [active, setActive] = useState<Platform>(() => initialTab(os))
+  // Until a tab is picked, it follows the visitor's system, which is known after the first render.
+  const [picked, setActive] = useState<Platform | null>(null)
+  const active = picked ?? initialTab(os)
   const tabRefs = useRef(new Map<Platform, HTMLButtonElement>())
+
+  // On a phone the row of tabs is wider than the screen: show the chosen one.
+  useEffect(() => {
+    const tab = tabRefs.current.get(active)
+    const row = tab?.parentElement
+    if (tab && row) row.scrollLeft = tab.offsetLeft - row.offsetLeft - 24
+  }, [active])
 
   function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
     const i = INSTALL_TABS.findIndex((t) => t.id === active)
-    const last = INSTALL_TABS.length - 1
-    const next =
-      e.key === 'ArrowRight'
-        ? (i + 1) % INSTALL_TABS.length
-        : e.key === 'ArrowLeft'
-          ? (i - 1 + INSTALL_TABS.length) % INSTALL_TABS.length
-          : e.key === 'Home'
-            ? 0
-            : e.key === 'End'
-              ? last
-              : null
-    if (next === null) return
-    e.preventDefault()
-    const tab = INSTALL_TABS[next]
+    const next = nextTab(e.key, i, INSTALL_TABS.length)
+    const tab = next === null ? undefined : INSTALL_TABS[next]
     if (!tab) return
+    e.preventDefault()
     setActive(tab.id)
     tabRefs.current.get(tab.id)?.focus()
   }
 
   return (
-    <section id="install" className="section" aria-labelledby="install-title">
-      <div className="container install">
-        <SectionHead id="install-title" eyebrow="Install" title="Up and running in a minute">
-          Builds for Windows 10/11, macOS (Apple silicon and Intel) and x64 Linux: Ubuntu, Debian,
-          Kali, Fedora and Arch, on X11 or Wayland, including Hyprland and sway.
-        </SectionHead>
-
-        <div className="tabs">
-          <div className="seg tablist" role="tablist" aria-label="Platform" onKeyDown={onKeyDown}>
+    <Block
+      id="install"
+      title="Install"
+      intro="Beekumi updates itself after this. To build it yourself, see the source code."
+    >
+      <div className="install">
+        <div>
+          <div className="tabs" role="tablist" aria-label="Platform" onKeyDown={onKeyDown}>
             {INSTALL_TABS.map((t) => (
               <button
                 key={t.id}
@@ -159,7 +157,7 @@ export function Install({ os, release }: { os: OS; release: Release | null }) {
         </div>
 
         <div className="install-more">
-          <div className="verify">
+          <div>
             <h3>Or in one line</h3>
             <p>
               On Linux or macOS, this picks the package for your system, checks it against{' '}
@@ -168,7 +166,7 @@ export function Install({ os, release }: { os: OS; release: Release | null }) {
             <CodeBlock code={INSTALL_SCRIPT} label="One-line install command" />
           </div>
 
-          <div className="verify">
+          <div>
             <h3>Verify the download</h3>
             <p>
               Every release ships a <code>SHA256SUMS.txt</code>.{' '}
@@ -184,6 +182,6 @@ export function Install({ os, release }: { os: OS; release: Release | null }) {
           </div>
         </div>
       </div>
-    </section>
+    </Block>
   )
 }

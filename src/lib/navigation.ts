@@ -8,7 +8,7 @@ import { sectionFromUrl, sectionPath, type SectionId } from './sections'
 const BASE = import.meta.env.BASE_URL
 
 function navOffset(): number {
-  return (document.querySelector('.nav-inner')?.getBoundingClientRect().bottom ?? 0) + 16
+  return (document.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 0) + 16
 }
 
 function prefersReducedMotion(): boolean {

@@ -63,7 +63,7 @@ function itemFromList(blocks: MdBlock[]): ChangeItem | null {
 function oldTitle(p: MdBlock): string | null {
   if (p.t !== 'p' || p.c.length !== 1 || p.c[0]?.t !== 'b') return null
   const text = inlineText(p.c[0].c).trim()
-  const m = /^Wraithgrid\s+\d+\.\d+\.\d+[^:]*:\s*(.+?)\.?$/.exec(text)
+  const m = /^(?:Beekumi|Wraithgrid)\s+\d+\.\d+\.\d+[^:]*:\s*(.+?)\.?$/.exec(text)
   return m?.[1] ?? null
 }
 

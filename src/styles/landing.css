@@ -1,0 +1,637 @@
+/* The landing page (components/landing/). A manual, not a brochure: titles at the left, what
+   they say at the right, a hairline between sections. */
+.hero,
+.features > h2,
+.block {
+  max-width: calc(1100px + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- Top ---------- */
+.hero {
+  padding-block: 48px 56px;
+}
+
+.hero h1 {
+  max-width: 15ch;
+  font-size: clamp(38px, 5.4vw, 68px);
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+
+.hero-lede {
+  max-width: 56ch;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: clamp(17px, 1.5vw, 19px);
+  line-height: 1.55;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.hero-note {
+  margin-top: 20px;
+  color: var(--faint);
+  font-size: 14.5px;
+}
+
+.viewer {
+  margin-top: 48px;
+}
+
+.viewer-shot {
+  margin-top: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--frame);
+}
+
+.viewer-shot img {
+  width: 100%;
+}
+
+.viewer figcaption {
+  max-width: 72ch;
+  min-height: 3.2em;
+  margin-top: 14px;
+  color: var(--faint);
+  font-size: 14.5px;
+}
+
+/* ---------- Sections ---------- */
+.block {
+  display: grid;
+  gap: 28px 56px;
+  padding-block: 56px;
+}
+
+.block::before {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line);
+  margin-bottom: 28px;
+  content: '';
+}
+
+.block-head :is(h2, h3) {
+  font-size: 24px;
+  letter-spacing: -0.025em;
+}
+
+.block-head p {
+  max-width: 44ch;
+  margin-top: 10px;
+  color: var(--faint);
+  font-size: 15px;
+}
+
+.block-body {
+  min-width: 0;
+}
+
+.block-body > * + * {
+  margin-top: 36px;
+}
+
+.prose {
+  max-width: 66ch;
+}
+
+.prose p {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.prose p + p {
+  margin-top: 16px;
+}
+
+.prose p:first-child {
+  color: var(--text);
+}
+
+/* ---------- How it works: window, socket, host, agents ---------- */
+.wire-node {
+  padding: 16px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+}
+
+.wire h3 {
+  font-size: 16px;
+}
+
+.wire-node p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.wire-link {
+  position: relative;
+  height: 44px;
+  margin-left: 26px;
+  padding-left: 16px;
+  border-left: 1px dashed var(--line-strong);
+  color: var(--faint);
+  font-size: 13.5px;
+  line-height: 44px;
+}
+
+/* The agents hang on the host by the same cable as the rows of the sidebar. */
+.wire-tree {
+  margin-left: 26px;
+}
+
+.wire-tree li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding-left: 24px;
+  font-size: 15px;
+}
+
+.wire-tree li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 15px;
+  height: 50%;
+  border-bottom: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line-strong);
+  content: '';
+}
+
+.wire-tree li:last-child::before {
+  border-bottom-left-radius: 6px;
+}
+
+.wire-tree li:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  bottom: 0;
+  left: 0;
+  border-left: 1px solid var(--line-strong);
+  content: '';
+}
+
+.state {
+  margin-left: auto;
+  color: var(--faint);
+  font-size: 13.5px;
+}
+
+.state.is-waiting {
+  color: var(--warn);
+}
+
+/* The light that runs over "Working" in the app. */
+.state.is-working {
+  background: linear-gradient(
+      100deg,
+      var(--ok) 40%,
+      color-mix(in srgb, var(--ok) 45%, var(--text)) 50%,
+      var(--ok) 60%
+    )
+    100% 0 / 250% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: working 2.4s linear infinite;
+}
+
+@keyframes working {
+  to {
+    background-position: -50% 0;
+  }
+}
+
+.steps {
+  counter-reset: step;
+}
+
+.steps > li {
+  position: relative;
+  padding: 0 0 28px 44px;
+  counter-increment: step;
+}
+
+.steps > li:last-child {
+  padding-bottom: 0;
+}
+
+.steps > li::before {
+  position: absolute;
+  top: 1px;
+  left: 0;
+  color: var(--faint);
+  content: counter(step);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.steps h3 {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.steps p {
+  max-width: 64ch;
+  color: var(--muted);
+}
+
+.steps .code {
+  margin-top: 14px;
+}
+
+/* ---------- Agents ---------- */
+.agent-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.table td {
+  white-space: nowrap;
+}
+
+.provider-letter {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--raise);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.notes {
+  max-width: 72ch;
+  color: var(--faint);
+  counter-reset: note;
+  font-size: 14px;
+}
+
+.block-body > .notes {
+  margin-top: 18px;
+}
+
+.notes li {
+  display: flex;
+  gap: 10px;
+  counter-increment: note;
+}
+
+.notes li + li {
+  margin-top: 4px;
+}
+
+.notes li::before {
+  flex: none;
+  width: 1ch;
+  content: counter(note);
+  font-variant-numeric: tabular-nums;
+}
+
+/* On a phone each agent is two lines: its name and command, then the other two facts. */
+@media (max-width: 719px) {
+  .agents-table table,
+  .agents-table tbody {
+    display: block;
+  }
+
+  .agents-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .agents-table tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 16px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .agents-table tbody tr:first-child {
+    border-top: 1px solid var(--line);
+  }
+
+  .agents-table tbody :is(th, td) {
+    padding: 0;
+    border: 0;
+  }
+
+  .agents-table td:nth-child(2),
+  .agents-table td:nth-child(4) {
+    text-align: right;
+  }
+
+  .agents-table td:nth-child(3) {
+    padding-left: 29px;
+  }
+}
+
+/* ---------- Features ---------- */
+.features {
+  padding-top: 24px;
+}
+
+.features > h2 {
+  padding-top: 32px;
+  font-size: clamp(30px, 3.4vw, 40px);
+  letter-spacing: -0.035em;
+}
+
+.features > h2 + .block::before {
+  border-color: transparent;
+  margin-bottom: 0;
+}
+
+.features > h2 + .block {
+  padding-top: 24px;
+}
+
+.features .block-head h3 {
+  font-size: 20px;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  color: var(--text);
+  font-size: 14.5px;
+  text-decoration: none;
+}
+
+.more svg {
+  transition: transform var(--fast) var(--ease);
+}
+
+.more:hover svg {
+  transform: translateX(3px);
+}
+
+/* Cut from the screenshots, on the same background as the page: no frame around them. */
+.closeup-diff {
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.closeup-approval {
+  margin-inline: -4px;
+}
+
+.pairs {
+  display: grid;
+  gap: 26px 40px;
+}
+
+.pairs dt {
+  font-weight: 500;
+}
+
+.pairs dd {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* ---------- Good to know ---------- */
+.plain li {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.plain li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- Install ---------- */
+.tabpanel {
+  padding-top: 20px;
+}
+
+.tabpanel[hidden] {
+  display: none;
+}
+
+.install p {
+  max-width: 66ch;
+  color: var(--muted);
+}
+
+.tabpanel > * + * {
+  margin-top: 14px;
+}
+
+.install .code {
+  margin-top: 14px;
+}
+
+.install-download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  padding-bottom: 6px;
+}
+
+.install-download .btn {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.install p.install-req,
+.install-req {
+  color: var(--faint);
+  font-size: 14px;
+}
+
+.note strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.install-more {
+  display: grid;
+  gap: 36px;
+  margin-top: 40px;
+}
+
+.install-more > div {
+  min-width: 0;
+}
+
+.install-more h3 {
+  margin-bottom: 6px;
+  font-size: 16px;
+}
+
+.install-more .install-req {
+  margin-top: 10px;
+}
+
+/* ---------- Shortcuts ---------- */
+.keys > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.keys dd {
+  display: flex;
+  flex: none;
+  gap: 5px;
+}
+
+/* ---------- Questions ---------- */
+.faq details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq details:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.faq details::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height 240ms var(--ease-out),
+    content-visibility 240ms allow-discrete;
+}
+
+.faq details[open]::details-content {
+  height: auto;
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 0;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-icon {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--faint);
+}
+
+.faq-icon::before,
+.faq-icon::after {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 14px;
+  height: 1.5px;
+  background: currentcolor;
+  content: '';
+  transition: transform 220ms var(--ease-out);
+}
+
+.faq-icon::after {
+  transform: rotate(90deg);
+}
+
+.faq details[open] .faq-icon::after {
+  transform: rotate(0);
+}
+
+.faq details p {
+  max-width: 68ch;
+  padding-bottom: 18px;
+  color: var(--muted);
+}
+
+@media (min-width: 720px) {
+  .hero {
+    padding-block: 76px 72px;
+  }
+
+  .pairs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .keys {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+  }
+
+  /* Window, socket and host in a row; the agents under the host. */
+  .wire {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 124px minmax(0, 1fr);
+  }
+
+  .wire-link {
+    align-self: center;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border-left: 0;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .wire-link::after {
+    display: block;
+    margin-top: 6px;
+    border-top: 1px dashed var(--line-strong);
+    content: '';
+  }
+
+  .wire-tree {
+    grid-column: 3;
+  }
+}
+
+@media (min-width: 1240px) {
+  .block {
+    grid-template-columns: 232px minmax(0, 1fr);
+  }
+
+  .block-head {
+    position: sticky;
+    top: 40px;
+    align-self: start;
+  }
+}

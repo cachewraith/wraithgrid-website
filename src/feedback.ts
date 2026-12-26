@@ -1,5 +1,7 @@
 // The feedback page (feedback.html): plain DOM, no React, so it stays small.
 import './styles/tokens.css'
+import '@fontsource-variable/geist/wght.css'
+import '@fontsource-variable/jetbrains-mono/wght.css'
 import './styles/base.css'
 import './styles/feedback.css'
 import {
