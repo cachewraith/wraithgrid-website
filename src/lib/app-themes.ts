@@ -1,6 +1,6 @@
 /**
- * The app's eleven built-in themes, for the theme cards on the page and in the docs. Copied
- * from the app (src/shared/themes.ts, v2.15; Graphite, Iris and Sand are wg-* there): only the
+ * The app's thirteen built-in themes, for the theme cards on the page and in the docs. Copied
+ * from the app (app-rs/crates/themes/src/theme.rs; Graphite, Iris and Sand are wg-* there): only the
  * colors a card draws.
  */
 export interface AppTheme {
@@ -21,10 +21,40 @@ export interface AppTheme {
 
 export const APP_THEMES: readonly AppTheme[] = [
   {
+    id: 'carbon',
+    name: 'Carbon',
+    mode: 'dark',
+    tagline: 'Black, blue accent.',
+    colors: {
+      frame: '#000000',
+      sidebar: '#000000',
+      bg: '#000000',
+      raised: '#1e1e1e',
+      text: '#f5f5f5',
+      faint: '#969696',
+      accent: '#3b6ff0',
+    },
+  },
+  {
+    id: 'carbon-light',
+    name: 'Carbon Light',
+    mode: 'light',
+    tagline: 'White, blue accent.',
+    colors: {
+      frame: '#fafafa',
+      sidebar: '#fafafa',
+      bg: '#fcfcfc',
+      raised: '#f4f4f5',
+      text: '#18181b',
+      faint: '#63636b',
+      accent: '#1f4fd6',
+    },
+  },
+  {
     id: 'graphite-dark',
     name: 'Graphite',
     mode: 'dark',
-    tagline: 'Neutral graphite, blue accent. New installs start here.',
+    tagline: 'Neutral graphite, blue accent.',
     colors: {
       frame: '#151516',
       sidebar: '#151516',
@@ -39,7 +69,7 @@ export const APP_THEMES: readonly AppTheme[] = [
     id: 'graphite-light',
     name: 'Graphite Light',
     mode: 'light',
-    tagline: 'Soft grey sidebar, blue accent. The light default.',
+    tagline: 'Soft grey sidebar, blue accent.',
     colors: {
       frame: '#eaeaec',
       sidebar: '#eaeaec',
@@ -114,7 +144,7 @@ export const APP_THEMES: readonly AppTheme[] = [
     id: 'wraith',
     name: 'Wraith',
     mode: 'dark',
-    tagline: 'Neutral grey, violet accent. The classic default.',
+    tagline: 'Neutral grey, violet accent.',
     colors: {
       frame: '#121212',
       sidebar: '#171717',

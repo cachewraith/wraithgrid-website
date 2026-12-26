@@ -33,9 +33,9 @@ Work on this computer's projects from any browser.
 
   it('reads the older hand-written shape the same way, keeping Notes after the cards', () => {
     const p = releaseParts(
-      parseMarkdown(`**Wraithgrid 2.4.0: your Wraithgrid account.**
+      parseMarkdown(`**Beekumi 2.4.0: your Beekumi account.**
 
-After this update, Wraithgrid asks you to sign in.
+After this update, Beekumi asks you to sign in.
 
 New:
 - **Sign in.** With your email and password.
@@ -48,7 +48,7 @@ Notes:
 - **Linux** needs WebKitGTK 4.1.
 `),
     )
-    expect(p.title).toBe('your Wraithgrid account')
+    expect(p.title).toBe('your Beekumi account')
     expect(names(p.added)).toEqual(['Sign in', 'Create an account'])
     expect(inlineText(p.added[0]?.text ?? [])).toBe('With your email and password.')
     expect(names(p.fixed)).toEqual(['Window buttons'])

@@ -23,11 +23,11 @@ import {
 const DL = 'https://github.com/cachewraith/wraithgrid/releases/download/v1.1.0/'
 const NAMES = [
   'SHA256SUMS.txt',
-  'wraithgrid-1.1.0-amd64.deb',
-  'wraithgrid-1.1.0-x64.pacman',
-  'Wraithgrid-1.1.0-x86_64.AppImage',
-  'wraithgrid-1.1.0-x86_64.rpm',
-  'Wraithgrid-Setup-1.1.0-x64.exe',
+  'beekumi-1.1.0-amd64.deb',
+  'beekumi-1.1.0-x64.pacman',
+  'Beekumi-1.1.0-x86_64.AppImage',
+  'beekumi-1.1.0-x86_64.rpm',
+  'Beekumi-Setup-1.1.0-x64.exe',
 ]
 
 function payload(names = NAMES, prefix = DL) {
@@ -90,25 +90,25 @@ function jsonResponse(body: unknown, status = 200) {
 
 describe('matchPlatform', () => {
   it.each([
-    ['Wraithgrid-Setup-1.1.0-x64.exe', 'windows'],
-    ['wraithgrid-1.1.0-amd64.deb', 'deb'],
-    ['wraithgrid-1.1.0-x86_64.rpm', 'rpm'],
-    ['wraithgrid-1.1.0-x64.pacman', 'pacman'],
-    ['Wraithgrid-1.1.0-x86_64.AppImage', 'appimage'],
-    ['Wraithgrid-1.6.0-mac-arm64.dmg', 'macArm'],
-    ['Wraithgrid-1.6.0-mac-x64.dmg', 'macIntel'],
+    ['Beekumi-Setup-1.1.0-x64.exe', 'windows'],
+    ['beekumi-1.1.0-amd64.deb', 'deb'],
+    ['beekumi-1.1.0-x86_64.rpm', 'rpm'],
+    ['beekumi-1.1.0-x64.pacman', 'pacman'],
+    ['Beekumi-1.1.0-x86_64.AppImage', 'appimage'],
+    ['Beekumi-1.6.0-mac-arm64.dmg', 'macArm'],
+    ['Beekumi-1.6.0-mac-x64.dmg', 'macIntel'],
   ])('%s → %s', (name, platform) => {
     expect(matchPlatform(name)).toBe(platform)
   })
 
   it.each([
     'SHA256SUMS.txt',
-    'Wraithgrid-1.1.0-x64.exe.blockmap',
+    'Beekumi-1.1.0-x64.exe.blockmap',
     'latest.yml',
-    'wraithgrid-1.1.0-arm64.deb',
-    'Wraithgrid-1.1.0.AppImage.zsync',
-    'Wraithgrid-1.6.0-mac-arm64.zip',
-    'Wraithgrid-1.6.0-mac-arm64.dmg.blockmap',
+    'beekumi-1.1.0-arm64.deb',
+    'Beekumi-1.1.0.AppImage.zsync',
+    'Beekumi-1.6.0-mac-arm64.zip',
+    'Beekumi-1.6.0-mac-arm64.dmg.blockmap',
     'latest-mac.yml',
   ])('ignores %s', (name) => {
     expect(matchPlatform(name)).toBeNull()
@@ -117,12 +117,12 @@ describe('matchPlatform', () => {
 
 describe('isAllowedDownloadUrl', () => {
   it('accepts files on this repo’s releases', () => {
-    expect(isAllowedDownloadUrl(`${DL}wraithgrid-1.1.0-amd64.deb`)).toBe(true)
+    expect(isAllowedDownloadUrl(`${DL}beekumi-1.1.0-amd64.deb`)).toBe(true)
   })
 
   it.each([
     'http://github.com/cachewraith/wraithgrid/releases/download/v1/x.deb',
-    'https://github.com/someone-else/wraithgrid/releases/download/v1/x.deb',
+    'https://github.com/someone-else/beekumi/releases/download/v1/x.deb',
     'https://github.com.evil.example/cachewraith/wraithgrid/releases/download/v1/x.deb',
     'https://evil.example/https://github.com/cachewraith/wraithgrid/releases/download/x.deb',
     'https://github.com/cachewraith/wraithgrid/releases/download/../../../../evil/x.deb',
@@ -140,19 +140,19 @@ describe('parseRelease', () => {
     expect(release).not.toBeNull()
     expect(release?.version).toBe('1.1.0')
     expect(release?.publishedAt).toBe('2026-09-29T16:08:05Z')
-    expect(release?.assets.windows?.name).toBe('Wraithgrid-Setup-1.1.0-x64.exe')
-    expect(release?.assets.deb?.url).toBe(`${DL}wraithgrid-1.1.0-amd64.deb`)
-    expect(release?.assets.rpm?.name).toBe('wraithgrid-1.1.0-x86_64.rpm')
-    expect(release?.assets.pacman?.name).toBe('wraithgrid-1.1.0-x64.pacman')
-    expect(release?.assets.appimage?.name).toBe('Wraithgrid-1.1.0-x86_64.AppImage')
+    expect(release?.assets.windows?.name).toBe('Beekumi-Setup-1.1.0-x64.exe')
+    expect(release?.assets.deb?.url).toBe(`${DL}beekumi-1.1.0-amd64.deb`)
+    expect(release?.assets.rpm?.name).toBe('beekumi-1.1.0-x86_64.rpm')
+    expect(release?.assets.pacman?.name).toBe('beekumi-1.1.0-x64.pacman')
+    expect(release?.assets.appimage?.name).toBe('Beekumi-1.1.0-x86_64.AppImage')
     expect(release?.checksums?.name).toBe('SHA256SUMS.txt')
   })
 
   it('drops assets whose URL is outside the allowlist', () => {
     const data = payload()
     data.assets[1] = {
-      name: 'wraithgrid-1.1.0-amd64.deb',
-      browser_download_url: 'https://evil.example/wraithgrid-1.1.0-amd64.deb',
+      name: 'beekumi-1.1.0-amd64.deb',
+      browser_download_url: 'https://evil.example/beekumi-1.1.0-amd64.deb',
     }
     const release = parseRelease(data)
     expect(release?.assets.deb).toBeUndefined()
@@ -190,16 +190,16 @@ describe('parseReleaseList', () => {
     'latest.yml': 50,
     'latest-linux.yml': 40,
     'SHA256SUMS.txt': 7,
-    'Wraithgrid-Setup-1.3.0-x64.exe.blockmap': 9,
-    'Wraithgrid-Setup-1.3.0-x64.exe': 10,
-    'wraithgrid-1.3.0-amd64.deb': 5,
-    'wraithgrid-1.3.0-x64.pacman': 3,
+    'Beekumi-Setup-1.3.0-x64.exe.blockmap': 9,
+    'Beekumi-Setup-1.3.0-x64.exe': 10,
+    'beekumi-1.3.0-amd64.deb': 5,
+    'beekumi-1.3.0-x64.pacman': 3,
   }
 
   it('picks the newest release and sums installer downloads across all of them', () => {
     const info = parseReleaseList([
       entry('v1.3.0', v13),
-      entry('v1.2.0', { 'wraithgrid-1.2.0-x86_64.rpm': 4, 'SHA256SUMS.txt': 2 }),
+      entry('v1.2.0', { 'beekumi-1.2.0-x86_64.rpm': 4, 'SHA256SUMS.txt': 2 }),
     ])
     expect(info?.latest?.version).toBe('1.3.0')
     expect(info?.totalDownloads).toBe(22)
@@ -207,7 +207,7 @@ describe('parseReleaseList', () => {
 
   it('skips a newer pre-release for latest but still counts its downloads', () => {
     const info = parseReleaseList([
-      entry('v1.4.0-beta.1', { 'wraithgrid-1.4.0-beta.1-amd64.deb': 2 }, { prerelease: true }),
+      entry('v1.4.0-beta.1', { 'beekumi-1.4.0-beta.1-amd64.deb': 2 }, { prerelease: true }),
       entry('v1.3.0', v13),
     ])
     expect(info?.latest?.version).toBe('1.3.0')
@@ -216,7 +216,7 @@ describe('parseReleaseList', () => {
 
   it('ignores drafts entirely', () => {
     const info = parseReleaseList([
-      entry('v9.0.0', { 'wraithgrid-9.0.0-amd64.deb': 100 }, { draft: true }),
+      entry('v9.0.0', { 'beekumi-9.0.0-amd64.deb': 100 }, { draft: true }),
       entry('v1.3.0', v13),
     ])
     expect(info?.latest?.version).toBe('1.3.0')
@@ -226,7 +226,7 @@ describe('parseReleaseList', () => {
   it('does not fall back to an older release when the newest has no installer', () => {
     const info = parseReleaseList([
       entry('v1.3.0', { 'SHA256SUMS.txt': 1 }),
-      entry('v1.2.0', { 'wraithgrid-1.2.0-amd64.deb': 6 }),
+      entry('v1.2.0', { 'beekumi-1.2.0-amd64.deb': 6 }),
     ])
     expect(info?.latest).toBeNull()
     expect(info?.totalDownloads).toBe(6)
@@ -236,17 +236,17 @@ describe('parseReleaseList', () => {
     'skips an invalid download_count %s',
     (count) => {
       const info = parseReleaseList([
-        entry('v1.3.0', { 'wraithgrid-1.3.0-amd64.deb': count, 'wraithgrid-1.3.0-x64.pacman': 3 }),
+        entry('v1.3.0', { 'beekumi-1.3.0-amd64.deb': count, 'beekumi-1.3.0-x64.pacman': 3 }),
       ])
       expect(info?.totalDownloads).toBe(3)
     },
   )
 
   it('does not count assets hosted outside the allowlist', () => {
-    const data = entry('v1.3.0', { 'wraithgrid-1.3.0-amd64.deb': 5 })
+    const data = entry('v1.3.0', { 'beekumi-1.3.0-amd64.deb': 5 })
     data.assets.push({
-      name: 'wraithgrid-1.3.0-x86_64.rpm',
-      browser_download_url: 'https://evil.example/wraithgrid-1.3.0-x86_64.rpm',
+      name: 'beekumi-1.3.0-x86_64.rpm',
+      browser_download_url: 'https://evil.example/beekumi-1.3.0-x86_64.rpm',
       download_count: 1_000_000,
     })
     expect(parseReleaseList([data])?.totalDownloads).toBe(5)
@@ -255,7 +255,7 @@ describe('parseReleaseList', () => {
   it('returns null when a sum would lose precision', () => {
     const huge = Number.MAX_SAFE_INTEGER
     const info = parseReleaseList([
-      entry('v1.3.0', { 'wraithgrid-1.3.0-amd64.deb': huge, 'wraithgrid-1.3.0-x64.pacman': huge }),
+      entry('v1.3.0', { 'beekumi-1.3.0-amd64.deb': huge, 'beekumi-1.3.0-x64.pacman': huge }),
     ])
     expect(info).toBeNull()
   })
@@ -270,12 +270,12 @@ describe('parseReleaseList', () => {
 
 describe('downloadHref', () => {
   it('links the exact file when present', () => {
-    expect(downloadHref(parseRelease(payload()), 'rpm')).toBe(`${DL}wraithgrid-1.1.0-x86_64.rpm`)
+    expect(downloadHref(parseRelease(payload()), 'rpm')).toBe(`${DL}beekumi-1.1.0-x86_64.rpm`)
   })
 
   it('falls back to the releases page without a release or asset', () => {
     expect(downloadHref(null, 'windows')).toBe(RELEASES_URL)
-    const onlyDeb = parseRelease(payload(['wraithgrid-1.1.0-amd64.deb']))
+    const onlyDeb = parseRelease(payload(['beekumi-1.1.0-amd64.deb']))
     expect(downloadHref(onlyDeb, 'windows')).toBe(RELEASES_URL)
   })
 })
@@ -299,7 +299,7 @@ describe('fetchReleaseInfo', () => {
     const again = await fetchReleaseInfo({ fetchImpl, storage })
 
     expect(fetchImpl).toHaveBeenCalledOnce()
-    expect(again?.latest?.assets.appimage?.name).toBe('Wraithgrid-1.1.0-x86_64.AppImage')
+    expect(again?.latest?.assets.appimage?.name).toBe('Beekumi-1.1.0-x86_64.AppImage')
     expect(again?.latest?.checksums?.name).toBe('SHA256SUMS.txt')
   })
 
@@ -322,7 +322,7 @@ describe('fetchReleaseInfo', () => {
   it('caches the download total and refetches when it was tampered with', async () => {
     const storage = new MemoryStorage()
     const fetchImpl = vi.fn(() =>
-      Promise.resolve(jsonResponse([entry('v1.3.0', { 'wraithgrid-1.3.0-amd64.deb': 42 })])),
+      Promise.resolve(jsonResponse([entry('v1.3.0', { 'beekumi-1.3.0-amd64.deb': 42 })])),
     )
     expect((await fetchReleaseInfo({ fetchImpl, storage }))?.totalDownloads).toBe(42)
     expect((await fetchReleaseInfo({ fetchImpl, storage }))?.totalDownloads).toBe(42)
@@ -412,10 +412,10 @@ describe('release notes', () => {
 
   it('keeps every published release, newest first, with its notes', () => {
     const info = parseReleaseList([
-      entry('v1.27.0-beta.1', { 'wraithgrid-1.27.0-beta.1-amd64.deb': 1 }, { prerelease: true }),
-      entry('v1.26.0', { 'wraithgrid-1.26.0-amd64.deb': 2 }, { body: body + footer }),
-      entry('v9.0.0', { 'wraithgrid-9.0.0-amd64.deb': 3 }, { draft: true, body: 'secret' }),
-      entry('v1.25.0', { 'wraithgrid-1.25.0-amd64.deb': 4 }, { body: null }),
+      entry('v1.27.0-beta.1', { 'beekumi-1.27.0-beta.1-amd64.deb': 1 }, { prerelease: true }),
+      entry('v1.26.0', { 'beekumi-1.26.0-amd64.deb': 2 }, { body: body + footer }),
+      entry('v9.0.0', { 'beekumi-9.0.0-amd64.deb': 3 }, { draft: true, body: 'secret' }),
+      entry('v1.25.0', { 'beekumi-1.25.0-amd64.deb': 4 }, { body: null }),
     ])
     expect(info?.notes.map((n) => [n.version, n.prerelease])).toEqual([
       ['1.27.0-beta.1', true],
@@ -476,9 +476,7 @@ describe('release notes', () => {
   it('caches the notes with the rest, and refetches when they were tampered with', async () => {
     const storage = new MemoryStorage()
     const fetchImpl = vi.fn(() =>
-      Promise.resolve(
-        jsonResponse([entry('v1.3.0', { 'wraithgrid-1.3.0-amd64.deb': 1 }, { body })]),
-      ),
+      Promise.resolve(jsonResponse([entry('v1.3.0', { 'beekumi-1.3.0-amd64.deb': 1 }, { body })])),
     )
     expect((await fetchReleaseInfo({ fetchImpl, storage }))?.notes[0]?.version).toBe('1.3.0')
     const again = await fetchReleaseInfo({ fetchImpl, storage })

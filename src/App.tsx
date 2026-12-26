@@ -1,58 +1,35 @@
-import { useEffect, useSyncExternalStore, type ReactNode } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 import { ChangelogPage } from './components/ChangelogPage'
-import { Faq } from './components/Faq'
-import { Features } from './components/Features'
-import { FinalCta } from './components/FinalCta'
-import { Footer } from './components/Footer'
-import { Hero } from './components/Hero'
-import { HowItWorks } from './components/HowItWorks'
-import { Install } from './components/Install'
-import { Nav } from './components/Nav'
-import { Shortcuts } from './components/Shortcuts'
-import { Spotlights } from './components/Spotlights'
-import { Themes } from './components/Themes'
-import { Tour } from './components/Tour'
 import { DocsPage } from './components/docs/DocsPage'
+import { Install } from './components/Install'
+import { Agents } from './components/landing/Agents'
+import { Faq } from './components/landing/Faq'
+import { Features } from './components/landing/Features'
+import { Hero } from './components/landing/Hero'
+import { HowItWorks } from './components/landing/HowItWorks'
+import { Intro } from './components/landing/Intro'
+import { Privacy } from './components/landing/Privacy'
+import { Shortcuts } from './components/landing/Shortcuts'
+import { Shell } from './components/Shell'
 import { pageMeta } from './content'
 import { DOCS } from './docs/pages'
-import { docFromPath } from './lib/docs'
-import { initNavigation } from './lib/navigation'
-import { pageFromPath, type PageId } from './lib/pages'
-import type { ReleaseNote } from './lib/release'
 import { useReleaseInfo } from './hooks/useRelease'
 import { useTheme } from './hooks/useTheme'
 import { useUserCount } from './hooks/useUserCount'
+import { docFromPath } from './lib/docs'
+import { initNavigation } from './lib/navigation'
 import { detectOS, type OS } from './lib/os'
+import { pageFromPath } from './lib/pages'
+import type { ReleaseNote } from './lib/release'
 
 const noSubscribe = () => () => undefined
+const NO_NOTES: readonly ReleaseNote[] = []
 
 interface Props {
   /** The URL path: the landing page, a docs page under /docs, or /changelog. */
   path: string
   /** The release list the build fetched and embedded in /changelog; null elsewhere. */
   releases?: readonly ReleaseNote[] | null
-}
-
-interface ShellProps {
-  current: 'docs' | PageId
-  theme: ReturnType<typeof useTheme>
-  children: ReactNode
-}
-
-/** The chrome around a docs page or a standalone page. */
-function Shell({ current, theme, children }: ShellProps) {
-  return (
-    <>
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
-      <Nav themeMode={theme.mode} onThemeChange={theme.setMode} current={current} />
-      <main id="main" tabIndex={-1}>
-        {children}
-      </main>
-      <Footer />
-    </>
-  )
 }
 
 export function App({ path, releases = null }: Props) {
@@ -65,43 +42,41 @@ export function App({ path, releases = null }: Props) {
   useEffect(initNavigation, [])
   const doc = docFromPath(path, import.meta.env.BASE_URL, DOCS)
   const page = pageFromPath(path, import.meta.env.BASE_URL)
+  const shell = { os, release, users, theme }
 
   if (doc)
     return (
-      <Shell current="docs" theme={theme}>
+      <Shell {...shell} place={{ at: 'docs', page: doc }}>
         <DocsPage page={doc} />
       </Shell>
     )
 
   if (page) {
     const { title, description } = pageMeta(page)
+    const notes = info?.notes.length ? info.notes : (releases ?? NO_NOTES)
     return (
-      <Shell current={page} theme={theme}>
-        <ChangelogPage title={title} description={description} initial={releases} info={info} />
+      <Shell {...shell} place={{ at: 'changelog', notes }}>
+        <ChangelogPage
+          title={title}
+          description={description}
+          notes={notes}
+          failed={info === null}
+        />
       </Shell>
     )
   }
 
   return (
-    <>
-      <a className="skip-link" href="#main">
-        Skip to content
-      </a>
-      <Nav themeMode={theme.mode} onThemeChange={theme.setMode} />
-      <main id="main" tabIndex={-1}>
-        <Hero os={os} release={release} users={users} />
-        <HowItWorks />
-        <Spotlights />
-        <Tour />
-        <Features />
-        <Themes />
-        {/* Keyed so the default tab follows the OS once it's known. */}
-        <Install key={os} os={os} release={release} />
-        <Shortcuts />
-        <Faq />
-        <FinalCta os={os} release={release} />
-      </main>
-      <Footer />
-    </>
+    <Shell {...shell} place={{ at: 'home' }}>
+      <Hero os={os} release={release} />
+      <Intro />
+      <HowItWorks />
+      <Agents />
+      <Features />
+      <Privacy />
+      <Install os={os} release={release} />
+      <Shortcuts />
+      <Faq />
+    </Shell>
   )
 }

@@ -2,9 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "bun install --frozen-lockfile",
   "buildCommand": "bun run build",
+  "redirects": [{ "source": "/docs/scheduled", "destination": "/docs/away", "permanent": true }],
   "rewrites": [
     {
-      "source": "/:section(features|install|shortcuts|faq)",
+      "source": "/:section(how|agents|features|privacy|install|shortcuts|faq)",
       "destination": "/index.html"
     },
     {

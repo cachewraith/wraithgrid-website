@@ -1,5 +1,5 @@
 /**
- * The user counter: how many people have a Wraithgrid account, from the server's public
+ * The user counter: how many people have a Beekumi account, from the server's public
  * `GET /v1/public/stats` (no sign-in, any origin, cached there for 5 minutes).
  *
  * Like the release lookup, every failure (network, timeout, non-200, malformed JSON) resolves to
@@ -9,7 +9,7 @@
 
 export const API_ORIGIN = 'https://api.wraithgrid.cachewraith.com'
 export const STATS_URL = `${API_ORIGIN}/v1/public/stats`
-export const STATS_CACHE_KEY = 'wraithgrid:stats:v1'
+export const STATS_CACHE_KEY = 'beekumi:stats:v1'
 export const STATS_TIMEOUT_MS = 5000
 
 function isCount(value: unknown): value is number {

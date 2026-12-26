@@ -7,7 +7,7 @@
 export type ThemeMode = 'system' | 'light' | 'dark'
 export type ResolvedTheme = 'light' | 'dark'
 
-export const THEME_KEY = 'wraithgrid:theme'
+export const THEME_KEY = 'beekumi:theme'
 export const THEME_MODES: readonly ThemeMode[] = ['system', 'dark', 'light']
 
 function isThemeMode(value: unknown): value is ThemeMode {

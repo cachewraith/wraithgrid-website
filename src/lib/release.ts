@@ -15,7 +15,7 @@
 export const REPO_URL = 'https://github.com/cachewraith/wraithgrid'
 /** The app's source code (MIT). Linked as "Source code" only; never for downloads, because its
  * tags include old development versions. */
-export const SOURCE_URL = 'https://github.com/cachewraith/wraithgrid-app'
+export const SOURCE_URL = 'https://github.com/cachewraith/beekumi-desktop'
 /** The web app: sign in, then chat with the projects on your own computer (wraithgrid-web). */
 export const WEB_APP_URL: string =
   (import.meta.env.VITE_WEB_APP_URL as string | undefined) ??
@@ -24,7 +24,7 @@ export const RELEASES_URL = `${REPO_URL}/releases/latest`
 /** Newest first. Releases past the 100 most recent are not counted. */
 export const API_URL = 'https://api.github.com/repos/cachewraith/wraithgrid/releases?per_page=100'
 export const DOWNLOAD_PREFIX = `${REPO_URL}/releases/download/`
-export const CACHE_KEY = 'wraithgrid:release:v3'
+export const CACHE_KEY = 'beekumi:release:v3'
 export const TIMEOUT_MS = 5000
 /** The PR list the app's release workflow appends after this marker; the notes end there. */
 export const NOTES_FOOTER_MARKER = '<!-- wraithgrid:footer -->'
@@ -53,6 +53,8 @@ const ASSET_PATTERNS: Record<Platform, RegExp> = {
   pacman: /\.pacman$/,
   appimage: /\.AppImage$/,
 }
+/** The app's name before Beekumi. */
+const OLD_NAME = /^wraithgrid/i
 const CHECKSUMS_PATTERN = /^SHA256SUMS\.txt$/
 const VERSION_PATTERN = /^v?(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)$/
 
@@ -143,7 +145,11 @@ export function parseRelease(data: unknown): Release | null {
       continue
     }
     const platform = matchPlatform(asset.name)
-    if (platform) release.assets[platform] ??= asset
+    if (!platform) continue
+    // Releases carry each file twice: under its own name, and under the old one that installed
+    // Wraithgrid 2.x versions look for. People get the first.
+    const taken = release.assets[platform]
+    if (!taken || OLD_NAME.test(taken.name)) release.assets[platform] = asset
   }
   return Object.keys(release.assets).length > 0 ? release : null
 }

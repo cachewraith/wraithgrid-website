@@ -1,5 +1,23 @@
 /* The app's built-in themes as cards (components/ThemeCards.tsx). One class per theme holds
    its colors: the CSP allows no inline styles. Kept equal to src/lib/app-themes.ts by a test. */
+.tc-carbon {
+  --tc-frame: #000000;
+  --tc-sidebar: #000000;
+  --tc-bg: #000000;
+  --tc-raised: #1e1e1e;
+  --tc-text: #f5f5f5;
+  --tc-faint: #969696;
+  --tc-accent: #3b6ff0;
+}
+.tc-carbon-light {
+  --tc-frame: #fafafa;
+  --tc-sidebar: #fafafa;
+  --tc-bg: #fcfcfc;
+  --tc-raised: #f4f4f5;
+  --tc-text: #18181b;
+  --tc-faint: #63636b;
+  --tc-accent: #1f4fd6;
+}
 .tc-graphite-dark {
   --tc-frame: #151516;
   --tc-sidebar: #151516;
@@ -103,15 +121,12 @@
 .themes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 20px;
-  margin: 32px 0 0;
-  padding: 0;
-  list-style: none;
+  gap: 24px 18px;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 720px) {
   .themes {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -119,56 +134,10 @@
   min-width: 0;
 }
 
-@media (min-width: 1000px) {
-  .section .themes {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-}
-
-.theme-card-extra {
-  display: flex;
-  padding: 14px;
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius-lg);
-}
-
-.theme-make {
-  display: grid;
-  align-content: end;
-  gap: 6px;
-  width: 100%;
-  min-height: 100%;
-  color: var(--text);
-  text-decoration: none;
-}
-
-.theme-make:hover {
-  color: var(--text);
-}
-
-.theme-make-title {
-  font-weight: 600;
-}
-
-.theme-make-body {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.45;
-}
-
-.theme-make svg {
-  color: var(--accent-text);
-  transition: transform var(--fast) var(--ease);
-}
-
-.theme-make:hover svg {
-  transform: translateX(3px);
-}
-
 .tc-win {
   display: flex;
   gap: 5px;
-  height: 108px;
+  height: 100px;
   padding: 6px;
   border-radius: 8px;
   background: var(--tc-frame);
@@ -230,8 +199,8 @@
 }
 
 .tc-name {
-  margin: 14px 0 0;
-  font-weight: 600;
+  margin-top: 10px;
+  font-weight: 500;
 }
 
 .tc-name span {
@@ -242,19 +211,7 @@
 }
 
 .tc-tag {
-  margin: 2px 0 0;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-/* In the docs' narrower column: four across. */
-@media (min-width: 1000px) {
-  .docs-body .themes {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.docs-body .tc-tag {
+  color: var(--faint);
   font-size: 13.5px;
   line-height: 1.45;
 }

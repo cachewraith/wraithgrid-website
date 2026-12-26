@@ -46,7 +46,7 @@ function verificationTags(): string {
  */
 function siteMeta(): Plugin {
   return {
-    name: 'wraithgrid-site-meta',
+    name: 'beekumi-site-meta',
     transformIndexHtml(html, ctx) {
       const out = html
         .replaceAll('%SITE_URL%', siteUrl)

@@ -1,4 +1,4 @@
-/** The feedback page's rules and requests (`POST /v1/feedback` on the Wraithgrid server). */
+/** The feedback page's rules and requests (`POST /v1/feedback` on the Beekumi server). */
 import type { OS } from './os'
 import { API_ORIGIN } from './stats'
 

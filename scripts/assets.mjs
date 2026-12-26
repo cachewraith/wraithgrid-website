@@ -1,55 +1,41 @@
-// Copies the icon from the app repo (or GitHub) into public/, then writes WebP versions of
-// public/screenshots/*.png (made by scripts/screenshots.cjs) at 960 px and full width.
+// Writes public/screenshots/*.webp from the app's own screenshots: PNGs of a 1440×900 window
+// at twice the pixels (2880×1800), one per screen and theme (chat-dark.png, chat-light.png, …).
+// The app draws that way with GPUI_X11_SCALE_FACTOR=2 on a 2880×1800 screen. Made-up data only.
 // Needs ImageMagick (`magick`) on PATH.
 //
-//   bun run assets                   # uses ../wraithgrid if present, else GitHub
-//   WRAITHGRID_DIR=/path bun run assets # explicit local checkout
+//   bun run assets /path/to/pngs
 import { execFileSync } from 'node:child_process'
-import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const source = resolve(root, process.env.WRAITHGRID_DIR ?? '../wraithgrid')
-const raw = 'https://raw.githubusercontent.com/cachewraith/wraithgrid/main/'
-const shots = [
-  'grid-dark',
-  'grid-light',
-  'chat',
-  'slash',
-  'usage',
-  'diff',
-  'palette',
-  'new-pane',
-  'accounts',
-  'mods',
-  'settings',
-  'scheduled',
-]
-const files = [
-  ['build/icon.svg', 'icon.svg'],
-  ['build/icon.png', 'icon.png'],
+const from = process.argv[2]
+if (!from || !existsSync(from)) throw new Error('Usage: bun run assets <folder with the PNGs>')
+const out = join(root, 'public/screenshots')
+mkdirSync(out, { recursive: true })
+
+const WEBP = ['-quality', '88', '-define', 'webp:method=6', '-define', 'webp:use-sharp-yuv=1']
+/** Whole windows: src/content.ts SCREENS. */
+const SCREENS = ['chat', 'grid', 'changes', 'usage', 'accounts', 'new-pane']
+/** Close-ups cut from them: name, screen, ImageMagick geometry. Sizes are in src/content.ts too. */
+const CLOSEUPS = [
+  ['approval', 'chat', '1090x440+1745+1300'],
+  ['diff', 'changes', '848x668+2002+166'],
+  ['limits', 'usage', '1720x716+654+282'],
 ]
 
-async function fetchTo(url, dest) {
-  const res = await fetch(url)
-  if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`)
-  writeFileSync(dest, Buffer.from(await res.arrayBuffer()))
+for (const theme of ['dark', 'light']) {
+  for (const name of SCREENS) {
+    const png = join(from, `${name}-${theme}.png`)
+    const to = (w) => join(out, `${name}-${theme}-${w}.webp`)
+    execFileSync('magick', [png, ...WEBP, to(2880)])
+    execFileSync('magick', [png, '-resize', '1440x', ...WEBP, to(1440)])
+  }
+  for (const [name, screen, geometry] of CLOSEUPS) {
+    const png = join(from, `${screen}-${theme}.png`)
+    const to = join(out, `${name}-${theme}.webp`)
+    execFileSync('magick', [png, '-crop', geometry, '+repage', ...WEBP, to])
+  }
 }
-
-const local = existsSync(join(source, 'build/icon.svg'))
-console.log(local ? `Copying from ${source}` : `Downloading from ${raw}`)
-for (const [from, to] of files) {
-  const dest = join(root, 'public', to)
-  mkdirSync(dirname(dest), { recursive: true })
-  if (local) copyFileSync(join(source, from), dest)
-  else await fetchTo(raw + from, dest)
-}
-
-for (const s of shots) {
-  const png = join(root, 'public/screenshots', `${s}.png`)
-  const out = (w) => join(root, 'public/screenshots', `${s}-${w}.webp`)
-  execFileSync('magick', [png, '-quality', '82', '-define', 'webp:method=6', out('full')])
-  execFileSync('magick', [png, '-resize', '960x', '-quality', '80', out('960')])
-}
-console.log('Done. If a screenshot changed size, update SHOT_WIDTH/SHOT_HEIGHT in src/content.ts.')
+console.log(`Wrote ${out}`)

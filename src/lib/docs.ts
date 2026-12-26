@@ -111,34 +111,6 @@ export function groupPages<T extends { slug: string }>(
   }))
 }
 
-/** The group a page is in, for the breadcrumb. */
-export function groupOf(groups: readonly DocGroup[], slug: string): string | null {
-  return groups.find((g) => g.slugs.includes(slug))?.title ?? null
-}
-
-/** All the words a reader reads on a page (inline markers stripped). */
-function pageText(page: DocPage): string {
-  const blocks = page.sections.flatMap((s) => [
-    s.title,
-    ...s.blocks.flatMap((b) => {
-      if ('p' in b) return [b.p]
-      if ('list' in b) return [...b.list]
-      if ('steps' in b) return [...b.steps]
-      if ('note' in b) return [b.note]
-      if ('table' in b) return [...b.table.head, ...b.table.rows.flat()]
-      if ('code' in b) return [b.code]
-      return []
-    }),
-  ])
-  return [page.title, page.description, ...blocks].join(' ')
-}
-
-/** Minutes to read a page at 220 words a minute, at least 1. */
-export function readingMinutes(page: DocPage): number {
-  const words = pageText(page).split(/\s+/).filter(Boolean).length
-  return Math.max(1, Math.round(words / 220))
-}
-
 export interface DocMatch<T> {
   page: T
   /** Sections whose title matches; empty when only the page's own name does. */

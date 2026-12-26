@@ -1,11 +1,10 @@
-import type { ReactNode } from 'react'
 import { APP_THEMES } from '../lib/app-themes'
 
 /**
  * The app's built-in themes as small windows in their own colors. Colors live in
  * styles/themes.css (one class per theme): the CSP allows no inline styles.
  */
-export function ThemeCards({ extra }: { extra?: ReactNode }) {
+export function ThemeCards() {
   return (
     <ul className="themes" aria-label="Built-in themes">
       {APP_THEMES.map((t) => (
@@ -29,7 +28,6 @@ export function ThemeCards({ extra }: { extra?: ReactNode }) {
           <p className="tc-tag">{t.tagline}</p>
         </li>
       ))}
-      {extra && <li className="theme-card theme-card-extra">{extra}</li>}
     </ul>
   )
 }

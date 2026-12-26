@@ -3,7 +3,15 @@
  * scrolled to that section. Pure functions, so the mapping is unit-tested.
  */
 
-export const SECTION_IDS = ['features', 'install', 'shortcuts', 'faq'] as const
+export const SECTION_IDS = [
+  'how',
+  'agents',
+  'features',
+  'privacy',
+  'install',
+  'shortcuts',
+  'faq',
+] as const
 export type SectionId = (typeof SECTION_IDS)[number]
 
 function isSectionId(value: string): value is SectionId {

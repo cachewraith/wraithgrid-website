@@ -6,11 +6,9 @@ import {
   formatReleaseDate,
   releaseAnchor,
   releaseTagUrl,
-  type ReleaseInfo,
   type ReleaseNote,
 } from '../lib/release'
 import { ExternalLink } from './ExternalLink'
-import { ArrowIcon } from './icons'
 import { Inlines, Markdown } from './Markdown'
 
 const BASE = import.meta.env.BASE_URL
@@ -19,44 +17,37 @@ const ALL_RELEASES = `${REPO_URL}/releases`
 /** The downloads list belongs on GitHub's release page, which each version links to. */
 const DOWNLOADS = /^(?:downloads?|assets|installers?|checksums?)\b/i
 
-/** "New" as a grid of cards and "Fixed" as rows, like the app's About. */
+function Rows({ items }: { items: ChangeItem[] }) {
+  return (
+    <dl className="rows">
+      {items.map((it, i) => (
+        <div key={i}>
+          <dt>
+            <Inlines nodes={it.name} />
+          </dt>
+          <dd>
+            <Inlines nodes={it.text} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+/** "New" and "Fixed" as rows: the name at the left, what it does at the right. */
 function Changes({ added, fixed }: { added: ChangeItem[]; fixed: ChangeItem[] }) {
   return (
     <>
       {added.length > 0 && (
         <section className="release-group" aria-label="New">
-          <p className="release-label is-new">New</p>
-          <ul className="release-cards">
-            {added.map((it, i) => (
-              <li key={i} className="release-card">
-                {it.name.length > 0 && (
-                  <h4>
-                    <Inlines nodes={it.name} />
-                  </h4>
-                )}
-                <p>
-                  <Inlines nodes={it.text} />
-                </p>
-              </li>
-            ))}
-          </ul>
+          <p className="release-label">New</p>
+          <Rows items={added} />
         </section>
       )}
       {fixed.length > 0 && (
         <section className="release-group" aria-label="Fixed">
-          <p className="release-label is-fixed">Fixed</p>
-          <dl className="release-fixes">
-            {fixed.map((it, i) => (
-              <div key={i}>
-                <dt>
-                  <Inlines nodes={it.name} />
-                </dt>
-                <dd>
-                  <Inlines nodes={it.text} />
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <p className="release-label">Fixed</p>
+          <Rows items={fixed} />
         </section>
       )}
     </>
@@ -108,70 +99,47 @@ function Entry({ note, latest }: { note: ReleaseNote; latest: boolean }) {
 interface Props {
   title: string
   description: string
-  /** The list fetched at build time and embedded in the page; null when GitHub didn't answer. */
-  initial: readonly ReleaseNote[] | null
-  /** The browser's own fetch: undefined while loading, null when it failed. */
-  info: ReleaseInfo | null | undefined
+  /** The browser's own list, else the one fetched at build time; empty while neither is there. */
+  notes: readonly ReleaseNote[]
+  /** GitHub didn't answer the browser. */
+  failed: boolean
 }
 
-/** "/changelog": every published version's notes, newest first, each with its own anchor. */
-export function ChangelogPage({ title, description, initial, info }: Props) {
-  const fresh = info?.notes
-  const notes = fresh && fresh.length > 0 ? fresh : (initial ?? [])
+/** "/changelog": every published version's notes, newest first, each with its own anchor. The
+ * list of versions is in the site's sidebar. */
+export function ChangelogPage({ title, description, notes, failed }: Props) {
   const latest = notes.find((n) => !n.prerelease)?.version
 
   let status: string | null = null
   if (notes.length === 0) {
-    status =
-      info === null
-        ? 'GitHub didn’t answer, so the release notes can’t be shown here right now.'
-        : 'Loading the release notes from GitHub…'
-  } else if (info === null) {
+    status = failed
+      ? 'GitHub didn’t answer, so the release notes can’t be shown here right now.'
+      : 'Loading the release notes from GitHub…'
+  } else if (failed) {
     status = 'GitHub didn’t answer just now, so this is the list from the last site update.'
   }
 
   return (
-    <div className="container page changelog">
-      <header className="page-head">
-        <p className="eyebrow">Changelog</p>
+    <div className="changelog">
+      <header className="docs-head">
         <h1>{title}</h1>
-        <p className="page-lede">{description}</p>
-        <p className="more-link">
-          <ExternalLink href={ALL_RELEASES}>
-            All releases and downloads on GitHub
-            <ArrowIcon />
-          </ExternalLink>
+        <p className="docs-lede">{description}</p>
+        <p className="changelog-status" role="status">
+          {status}
+          {status && (
+            <>
+              {' '}
+              <ExternalLink href={ALL_RELEASES}>See them on GitHub</ExternalLink>.
+            </>
+          )}
         </p>
       </header>
-
-      <p className="changelog-status" role="status">
-        {status}
-        {status && (
-          <>
-            {' '}
-            <ExternalLink href={ALL_RELEASES}>See them on GitHub</ExternalLink>.
-          </>
-        )}
-      </p>
-
       {notes.length > 0 && (
-        <div className="changelog-layout">
-          <nav className="changelog-toc" aria-label="Versions">
-            <p className="docs-nav-h">Versions</p>
-            <ul>
-              {notes.map((n) => (
-                <li key={n.tag}>
-                  <a href={`${PATH}#${releaseAnchor(n.version)}`}>v{n.version}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <ol className="releases">
-            {notes.map((n) => (
-              <Entry key={n.tag} note={n} latest={n.version === latest} />
-            ))}
-          </ol>
-        </div>
+        <ol className="releases">
+          {notes.map((n) => (
+            <Entry key={n.tag} note={n} latest={n.version === latest} />
+          ))}
+        </ol>
       )}
     </div>
   )
